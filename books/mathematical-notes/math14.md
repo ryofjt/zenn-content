@@ -1,0 +1,905 @@
+---
+title: "math14"
+---
+
+Triangulated Categories in The Representation of Finite Dimensional Algebras
+
+https://zenn.dev/link/comments/f82219d6d38fcd
+
+# 前三角圏と三角関手
+
+$C$: 加法圏
+$T: C \xrightarrow{\sim} C$: 加法圏の圏同型
+$X[n] \coloneqq T^n C \quad (X \in C, n \in \mathbb{Z})$
+
+$$
+X \to Y \to Z \to X[1]
+$$
+
+を三角という。三角の射とは
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow{\scriptsize{f}} && \downarrow && \downarrow && \downarrow{\scriptsize{f[1]}} \\
+  X' &\to& Y' &\to& Z' &\to& X'[1]
+\end{array}
+$$
+
+特三角と呼ばれる三角たちの部分クラス $\mathcal{T}$ があって、以下の (TR1) 〜 (TR3) を満たす時、$(C, T, \mathcal{T})$ を前三角圏という
+
+(TR1)
+
+- 特三角と同型な三角は特三角
+- $X \to Y$ は特三角に延長できる
+- $X = X \to 0 \to X[1]$ は特三角
+
+(TR2)
+
+$$
+X \xrightarrow{u} Y \to Z \xrightarrow{w} X[1]
+$$
+
+が特三角ならば
+
+$$
+\begin{aligned}
+  Y \to Z \to X[1] \xrightarrow{-u[1]} Y[1] \\
+  Z[-1] \xrightarrow{-w[-1]} X \to Y \to Z
+\end{aligned}
+$$
+
+も特三角
+
+(TR3)
+行が特三角の図式
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow && \downarrow && && \\
+  X' &\to& Y' &\to& Z' &\to& X'[1]
+\end{array}
+$$
+
+は三角の射に延長できる
+
+$C, C'$: 前三角圏
+関手 $F: C \to C'$ と自然同型 $\alpha: F \circ T \xrightarrow{\sim} T' \circ F$ の組で、$X \to Y \to Z \to X[1]$ が $C$ の特三角ならば、$FX \to FY \to FZ \to F(X[1]) \simeq (FX)[1]$ が特三角になるものを三角関手という
+
+$F$ は圏同値で、$G: C' \to C$ を逆関手とする。$\varepsilon: F \circ G \to \mathrm{Id}_{C'}$ とする。自然同型 $\beta: G \circ T' \xrightarrow{\sim} T \circ G$ を、$F$ の忠実充満性を使って
+
+$$
+F\beta \coloneqq F \circ G \circ T' \xrightarrow{\varepsilon T'} T' \xrightarrow{T'\varepsilon^{-1}} T' \circ F \circ G \xrightarrow{\alpha^{-1}G} F \circ T \circ G
+$$
+
+で定義する。$(G, \beta)$ が三角関手になることを示す。$X' \to Y' \to Z' \xrightarrow{w'} X'[1]$ を $C'$ の特三角とする。$GX' \to GY' \to GZ' \xrightarrow{\beta_{X'} \circ Gw'} (GX')[1]$ が特三角を示せば良い。特三角 $GX' \to GY' \xrightarrow{v} Z \xrightarrow{w} (GX')[1]$ が存在する。$FGX' \to FGY' \xrightarrow{Fv} FZ \xrightarrow{\alpha_{GX'} \circ Fw} (FGX')[1]$ は特三角。$h: FZ \to Z'$ が存在して
+
+$$
+\begin{array}{ccccccc}
+  FGX' &\to& FGY' &\xrightarrow{Fv}& FZ &\xrightarrow{\alpha_{GX'} \circ Fw}& (FGX')[1] \\
+  \downarrow{\scriptsize{\varepsilon_{X'}}} && \downarrow{\scriptsize{\varepsilon_{Y'}}} && \downarrow{\scriptsize{h}} && \downarrow{\scriptsize{\varepsilon_{X'}[1]}} \\
+  X' &\to& Y' &\to& Z' &\xrightarrow{w'}& X'[1]
+\end{array}
+$$
+
+5 項補題から、$h$ は同型
+
+$$
+\begin{array}{ccccccc}
+  FGX' &\to& FGY' &\xrightarrow{Fv}& FZ &\xrightarrow{Fw}& F((GX')[1]) \\
+  \parallel && \parallel && \downarrow{\scriptsize{\varepsilon_{Z'}^{-1} \circ h}} && \downarrow{\scriptsize{\varepsilon_{X'[1]}^{-1} \circ \varepsilon_{X'}[1] \circ \alpha_{GX'} = F\beta_{X'}^{-1}}} \\
+  FGX' &\to& FGY' &\to& FGZ' &\xrightarrow{FGw'}& FG(X'[1])
+\end{array}
+$$
+
+よって
+
+$$
+\begin{array}{ccccccc}
+  FGX' &\to& FGY' &\xrightarrow{Fv}& FZ &\xrightarrow{Fw}& F((GX')[1]) \\
+  \parallel && \parallel && \downarrow{\scriptsize{\varepsilon_{Z'}^{-1} \circ h}} && \parallel \\
+  FGX' &\to& FGY' &\to& FGZ' &\xrightarrow{F(\beta_{X'} \circ Gw')}& F((GX')[1])
+\end{array}
+$$
+
+あとは、$F$ の忠実充満性から従う
+
+# (TR2')
+
+(TR2) は以下の (TR2') に置き換えることができる
+
+(TR2')
+
+$$
+X \xrightarrow{u} Y \to Z \to X[1]
+$$
+
+が特三角ならば
+
+$$
+Y \to Z \to X[1] \xrightarrow{-u[1]} Y[1]
+$$
+
+も特三角
+
+$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ は特三角とする。$Z[-1] \xrightarrow{-w[-1]} X \to Y \to Z$ は特三角を示せば良い。まず、$Z \to X[1] \xrightarrow{-u[1]} Y[1] \xrightarrow{-v[1]} Z[1]$ は特三角。また、特三角 $Z[-1] \xrightarrow{-w[-1]} X \xrightarrow{a} P \xrightarrow{b} Z$ が存在する。よって、$Z \to X[1] \xrightarrow{-a[1]} P[1] \xrightarrow{-b[1]} Z[1]$ は特三角。よって、$f: Y[1] \to P[1]$ が存在して
+
+$$
+\begin{array}{ccccccc}
+  Z &\to& X[1] &\xrightarrow{-u[1]}& Y[1] &\xrightarrow{-v[1]}& Z[1] \\
+  \parallel && \parallel && \downarrow{\scriptsize{f}} && \parallel \\
+  Z &\to& X[1] &\xrightarrow{-a[1]}& P[1] &\xrightarrow{-b[1]}& Z[1]
+\end{array}
+$$
+
+下の補題から、任意の $M$ に対して、$f \circ -: \mathrm{Hom}_C(M, Y[1]) \to \mathrm{Hom}_C(M, P[1])$ は同型。よって、$f$ は同型。$T^{-1}$ を適用して、符号を調整すれば
+
+$$
+\begin{array}{ccccccc}
+  Z[-1] &\xrightarrow{-w[-1]}& X &\to& Y &\to& Z \\
+  \parallel && \parallel && \downarrow{\scriptsize{f[-1]}} && \parallel \\
+  Z[-1] &\xrightarrow{-w[-1]}& X &\to& P &\to& Z
+\end{array}
+$$
+
+[Lem]
+(TR2) の代わりに (TR2') を仮定する。$X \xrightarrow{u} Y \xrightarrow{v} Z \to X[1]$ が特三角ならば、任意の $M \in C$ に対して
+
+$$
+\mathrm{Hom}_C(M, X) \to \mathrm{Hom}_C(M, Y) \to \mathrm{Hom}_C(M, Z)
+$$
+
+は完全
+
+[前半]
+$f: M \to X$ とする
+
+$$
+\begin{array}{ccccccc}
+  M &=& M &\to& 0 &\to& M[1] \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{u \circ f}} && \downarrow && \downarrow{\scriptsize{f[1]}} \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+と延長できることから従う
+
+[後半]
+$g: M \to Y$ は $v \circ g = 0$ とする
+
+$$
+\begin{array}{ccccccc}
+  M &\to& 0 &\to& M[1] &\xrightarrow{-1}& M[1] \\
+  \downarrow{\scriptsize{g}} && \downarrow && \downarrow && \downarrow{\scriptsize{g[1]}} \\
+  Y &\to& Z &\to& X[1] &\xrightarrow{-u[1]}& Y[1]
+\end{array}
+$$
+
+あとは、$T^{-1}$ を適用すれば良い
+
+# $T$ が圏同値の場合
+
+$(C, T, \mathcal{T})$ は $T$ が加法圏の圏同値で、(TR1), (TR2'), (TR3) を満たすとする。このとき、$\tilde{T}$ が加法圏の圏同型となる前三角圏 $(\tilde{C}, \tilde{T}, \tilde{\mathcal{T}})$ と前三角圏の圏同値 $(C, T, \mathcal{T}) \simeq (\tilde{C}, \tilde{T}, \tilde{\mathcal{T}})$ が存在する
+
+まず、$\mathrm{ob}\tilde{C} \coloneqq \{ X_n \in C, \varphi_n: X_n[1] \xrightarrow{\sim} X_{n + 1} \ (n \in \mathbb{Z}) \}$ で圏 $\tilde{C}$ を定義する。$\tilde{T}$ は $\tilde{T}(X_\cdot) \coloneqq X_{\cdot + 1}$ で定義する。$F: \tilde{C} \ni X_\cdot \mapsto X_0 \in C$ と定義する。$F$ の逆関手を定義する。$S$ を $T$ の逆関手とし、$\varepsilon: T \circ S \xrightarrow{\sim} \mathrm{Id}_C$ とする。$G: C \to \tilde{C}$ を
+
+$$
+G(X)_n \coloneqq \begin{cases}
+  X[n] &\quad (n \ge 0) \\
+  S^{-n}X &\quad (n < 0)
+\end{cases}
+$$
+
+$$
+(G(X)_n[1] \to G(X)_{n + 1}) \coloneqq \begin{cases}
+  \mathrm{id}_{X[n + 1]} &\quad (n \ge 0) \\
+  \varepsilon_{S^{-n - 1}X} &\quad (n < 0)
+\end{cases}
+$$
+
+で定義する。$F \circ G = \mathrm{Id}_C$。$G \circ F \xrightarrow{\sim} \mathrm{Id}_{\tilde{C}}$ を構成する。$X_\cdot \in \tilde{C}$ に対して、$f_\cdot: G(X_0)_\cdot \xrightarrow{\sim} X_\cdot$ を構成する。$f_0 = \mathrm{id}_{X_0}$。$f_n \ (n \ge 0)$ まで構成できたとする。$f_{n + 1}: G(X_0)_{n + 1} = G(X_0)_n[1] \xrightarrow{f_n[1]} X_n[1] \xrightarrow{\varphi_n} X_{n + 1}$ とすれば良い。また、$f_n \ (n \le 0)$ まで構成できたとする。$f_{n - 1}: G(X_0)_{n - 1} = SG(X_0)_n \xrightarrow{Sf_n} SX_n \xrightarrow{S\varphi_{n - 1}^{-1}} STX_{n - 1} \xrightarrow{\eta_{X_{n - 1}}} X_{n - 1}$。ただし、$\eta: S \circ T \xrightarrow{\sim} \mathrm{Id}_C$ は $T$ の忠実充満性を用いて $T\eta \coloneqq T \circ S \circ T \xrightarrow{\varepsilon T} T$ で定義する。以上から、$F, G$ は互いに逆関手。$F \circ \tilde{T} \simeq T \circ F$ は容易。$G \circ T \xrightarrow{\sim} \tilde{T} \circ G$ を構成する。$X \in C$ に対して、$p_\cdot: G(X[1])_\cdot \xrightarrow{\sim} G(X)_{\cdot + 1}$ を構成する。$p_n \coloneqq \mathrm{id}_{X[n + 1]} \ (n \ge 0)$, $p_n \coloneqq S^{-n - 1}\eta \ (n < 0)$ とすれば良い。$\tilde{C}$ の特三角を、$F$ で送ると $C$ の特三角になるものと定義する。$C$ の特三角を $G$ で送ると $\tilde{C}$ の特三角になることは容易。$\tilde{C}$ が前三角圏になることも $C$ が前三角圏なことから従う
+
+# 特三角の直和
+
+特三角 $X \to Y \to Z \to X[1]$, $X' \to Y' \to Z' \to X'[1]$ に対して
+
+$$
+X \oplus X' \to Y \oplus Y' \to Z \oplus Z' \to X[1] \oplus X'[1]
+$$
+
+は特三角
+
+特三角 $X \oplus X' \to Y \oplus Y' \to W \to X[1] \oplus X'[1]$ が存在する。(TR3) から
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow && \downarrow && \downarrow && \downarrow \\
+  X \oplus X' &\to& Y \oplus Y' &\to& W &\to& X[1] \oplus X'[1]
+\end{array}
+$$
+
+と
+
+$$
+\begin{array}{ccccccc}
+  X' &\to& Y' &\to& Z' &\to& X'[1] \\
+  \downarrow && \downarrow && \downarrow && \downarrow \\
+  X \oplus X' &\to& Y \oplus Y' &\to& W &\to& X[1] \oplus X'[1]
+\end{array}
+$$
+
+が存在する。よって
+
+$$
+\begin{array}{ccccccc}
+  X \oplus X' &\to& Y \oplus Y' &\to& Z \oplus Z' &\to& X[1] \oplus X'[1] \\
+  \parallel && \parallel && \downarrow && \parallel \\
+  X \oplus X' &\to& Y \oplus Y' &\to& W &\to& X[1] \oplus X'[1]
+\end{array}
+$$
+
+あとは、5 項補題から従う
+
+特に、$X = X \to 0 \to X[1]$ と $0 \to Y = Y \to 0$ を直和すると
+
+$$
+X \to X \oplus Y \to Y \xrightarrow{0} X[1]
+$$
+
+は特三角なことがわかる
+
+逆に、三角 $X \to Y \to Z \to X[1]$, $X' \to Y' \to Z' \to X'[1]$ に対して
+
+$$
+X \oplus X' \to Y \oplus Y' \to Z \oplus Z' \to X[1] \oplus X'[1]
+$$
+
+が特三角ならば、元の三角たちは特三角
+
+$X \to Y \to Z \to X[1]$ が特三角を示す。特三角 $X \to Y \to W \to X[1]$ が存在する
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& W &\to& X[1] \\
+  \downarrow && \downarrow && \downarrow && \downarrow \\
+  X \oplus X' &\to& Y \oplus Y' &\to& Z \oplus Z' &\to& X[1] \oplus X'[1]
+\end{array}
+$$
+
+が取れる。よって
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& W &\to& X[1] \\
+  \parallel && \parallel && \downarrow && \parallel \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+# 分裂三角
+
+特三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ に対して、以下は同値
+
+(1) $w = 0$
+(2) $u': Y \to X$ が存在して、$u' \circ u = \mathrm{id}_X$
+(3) $v': Z \to Y$ が存在して、$v \circ v' = \mathrm{id}_Z$
+(4) 特三角 $X \to X \oplus Z \to Z \xrightarrow{0} X[1]$ に同型
+
+(1) $\Rightarrow$ (2)
+$\mathrm{Hom}_C(-, X)$ を適用すれば、$\mathrm{Hom}_C(Y, X) \xrightarrow{- \circ u} \mathrm{Hom}_C(X, X)$ は全射
+
+(1) $\Rightarrow$ (3)
+$\mathrm{Hom}_C(Z, -)$ を適用すれば、$\mathrm{Hom}_C(Z, Y) \xrightarrow{v \circ -} \mathrm{Hom}_C(Z, Z)$ は全射
+
+(2) $\Rightarrow$ (4)
+まず、$w = (u' \circ u)[1] \circ w = 0$
+
+$$
+\begin{array}{ccccccc}
+  X &\to& X \oplus Z &\to& Z &\xrightarrow{0}& X[1] \\
+  \parallel && \uparrow{\scriptsize{\begin{pmatrix}
+    u' \\
+    v
+  \end{pmatrix}}} && \parallel && \parallel \\
+  X &\xrightarrow{u}& Y &\xrightarrow{v}& Z &\xrightarrow{w}& X[1]
+\end{array}
+$$
+
+(3) $\Rightarrow$ (4)
+まず、$w = w \circ v \circ v' = 0$
+
+$$
+\begin{array}{ccccccc}
+  X &\to& X \oplus Z &\to& Z &\xrightarrow{0}& X[1] \\
+  \parallel && \downarrow{\scriptsize{(u, v')}} && \parallel && \parallel \\
+  X &\xrightarrow{u}& Y &\xrightarrow{v}& Z &\xrightarrow{w}& X[1]
+\end{array}
+$$
+
+(4) $\Rightarrow$ (1)
+明らか
+
+# 八面体公理
+
+$C$: 前三角圏
+以下の同値な公理を満たすとき、$C$ を三角圏という
+
+(TR4)
+
+$$
+\begin{aligned}
+  X &\xrightarrow{u} Y \xrightarrow{a_1} Z' \to X[1] \\
+  Y &\xrightarrow{v} Z \xrightarrow{a_2} X' \xrightarrow{b_2} Y[1] \\
+  X &\xrightarrow{v \circ u} Z \xrightarrow{a_3} Y' \xrightarrow{b_3} X[1]
+\end{aligned}
+$$
+
+を特三角とすると、$Z' \to Y'$ と $Y' \to X'$ が存在して、$Z' \to Y' \to X' \xrightarrow{a_1[1] \circ b_2} Z'[1]$ は特三角かつ
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow && \downarrow && \parallel \\
+  X &\xrightarrow{v \circ u}& Z &\to& Y' &\to& X[1] \\
+  \downarrow && \parallel && \downarrow && \downarrow{\scriptsize{u[1]}} \\
+  Y &\to& Z &\to& X' &\to& Y[1]
+\end{array}
+$$
+
+が可換
+
+(MV)
+$X \xrightarrow{u} Y \xrightarrow{a_1} Z' \xrightarrow{b_1} X[1]$ を特三角とし、$v: Y \to Z$ とする。行が特三角の図式
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow && \downarrow{\scriptsize{f}} && \parallel \\
+  X &\xrightarrow{v \circ u}& Z &\xrightarrow{a_2}& Y' &\xrightarrow{b_2}& X[1]
+\end{array}
+$$
+
+が存在して、$Y \to Z \oplus Z' \xrightarrow{(a_2, -f)} Y' \xrightarrow{u[1] \circ b_2} Y[1]$ は特三角
+
+(TR4) $\Rightarrow$ (MV)
+まず、$(Y \to Z' \oplus Z) = (Y \xrightarrow{p \coloneqq \begin{pmatrix} \mathrm{id}_Y \\ v \end{pmatrix}} Y \oplus Z \xrightarrow{q \coloneqq \begin{pmatrix} a_1 & 0 \\ 0 & \mathrm{id}_Z \end{pmatrix}} Z' \oplus Z)$ と分解する
+
+$$
+\begin{array}{ccccccc}
+  Y &\xrightarrow{p}& Y \oplus Z &\xrightarrow{(-v, \mathrm{id}_Z)}& Z &\xrightarrow{0}& Y[1] \\
+  \parallel && \downarrow{\scriptsize{\begin{pmatrix}
+    1 & 0 \\
+    -v & 1
+  \end{pmatrix}}} && \parallel && \parallel \\
+  Y &\to& Y \oplus Z &\to& Z &\xrightarrow{0}& Y[1]
+\end{array}
+$$
+
+であり、直和を考えれば、$Y \oplus Z \xrightarrow{q} Z' \oplus Z \xrightarrow{(b_1, 0)} X[1] \xrightarrow{\begin{pmatrix} -u[1] \\ 0 \end{pmatrix}} Y[1] \oplus Z[1]$。また、$Y \to Z' \oplus Z \xrightarrow{(f, g)} W \to Y[1]$ が存在する。よって、特三角 $Z \to W \xrightarrow{\alpha} X[1] \xrightarrow{(v \circ u)[1]} Z[1]$ が存在して
+
+$$
+\begin{array}{ccccccc}
+  Y &\xrightarrow{p}& Y \oplus Z &\xrightarrow{(-v, \mathrm{id}_Z)}& Z &\xrightarrow{0}& Y[1] \\
+  \parallel && \downarrow{\scriptsize{q}} && \downarrow && \parallel \\
+  Y &\to& Z' \oplus Z &\to& W &\to& Y[1] \\
+  \downarrow{\scriptsize{p}} && \parallel && \downarrow && \downarrow{\scriptsize{p}[1]} \\
+  Y \oplus Z &\xrightarrow{q}& Z' \oplus Z &\xrightarrow{(b_1, 0)}& X[1] &\xrightarrow{\begin{pmatrix}
+    -u[1] \\
+    0
+  \end{pmatrix}}& Y[1] \oplus Z[1]
+\end{array}
+$$
+
+よって
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow && \downarrow{\scriptsize{-f}} && \parallel \\
+  X &\xrightarrow{v \circ u}& Z &\to& W &\xrightarrow{-\alpha}& X[1]
+\end{array}
+$$
+
+かつ $Y \to Z \oplus Z' \to W \xrightarrow{-u[1] \circ \alpha} Y[1]$ は特三角
+
+(MV) $\Rightarrow$ (TR4)
+$X \to Y \to Z' \to X[1]$ と $Y \to Z$ に (MV) を適用して
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow && \downarrow{\scriptsize{f}} && \parallel \\
+  X &\xrightarrow{v \circ u}& Z &\to& Y' &\to& X[1]
+\end{array}
+$$
+
+が存在して、$Y \to Z \oplus Z' \xrightarrow{(a_3, -f)} Y' \xrightarrow{u[1] \circ b_3} Y[1]$ は特三角。この特三角と $Z \oplus Z' \to Z$ に再度 (MV) を適用して
+
+$$
+\begin{array}{ccccccc}
+  Y &\to& Z \oplus Z' &\xrightarrow{(a_3, -f)}& Y' &\xrightarrow{u[1] \circ b_3}& Y[1] \\
+  \parallel && \downarrow && \downarrow{\scriptsize{g}} && \parallel \\
+  Y &\to& Z &\to& X' &\to& Y[1]
+\end{array}
+$$
+
+かつ $Z \oplus Z' \xrightarrow{\begin{pmatrix} \mathrm{id}_Z & 0 \\ a_3 & -f \end{pmatrix}} Z \oplus Y' \xrightarrow{(a_2, -g)} X' \xrightarrow{\begin{pmatrix} 0 \\ a_1[1] \circ b_2 \end{pmatrix}} Z[1] \oplus Z'[1]$ は特三角。この特三角は
+
+$$
+\begin{array}{ccccccc}
+  Z \oplus Z' &\xrightarrow{\begin{pmatrix}
+    \mathrm{id}_Z & 0 \\
+    a_3 & -f
+  \end{pmatrix}}& Z \oplus Y' &\xrightarrow{(a_2, -g)}& X' &\xrightarrow{\begin{pmatrix}
+    0 \\
+    a_1[1] \circ b_2
+  \end{pmatrix}}& Z[1] \oplus Z'[1] \\
+  \parallel && \downarrow{\scriptsize{\begin{pmatrix}
+    \mathrm{id}_Z & 0 \\
+    -a_3 & \mathrm{id}_{Y'}
+  \end{pmatrix}}} && \parallel && \parallel \\
+  Z \oplus Z' &\xrightarrow{\begin{pmatrix}
+    \mathrm{id}_Z & 0 \\
+    0 & -f
+  \end{pmatrix}}& Z \oplus Y' &\xrightarrow{(0, -g)}& X' &\xrightarrow{\begin{pmatrix}
+    0 \\
+    a_1[1] \circ b_2
+  \end{pmatrix}}& Z[1] \oplus Z'[1]
+\end{array}
+$$
+
+で三角 $Z = Z \to 0 \to Z[1]$ と $Z' \xrightarrow{-f} Y' \xrightarrow{-g} X' \xrightarrow{a_1[1] \circ b_2} Z'[1]$ の直和に同型。よって、$Z' \to Y' \to X' \to Z'[1]$ は特三角
+
+# Exact category
+
+https://www.esi.ac.at/preprints/esi2063.pdf
+
+$B$: 加法圏
+
+$X \xrightarrow{i} Y \xrightarrow{p} Z$ が kernel-cokernel pair とは、$i$ が $p$ の kernel かつ $p$ が $i$ の cokernel になることをいう。$S$ を同型で閉じた kernel-cokernel pair たちの部分クラスとする。$X \to Y$ が $S$-単射とは、$(X \to Y \to Z) \in S$ と延長できることをいう。また、$Y \to Z$ が $S$-全射とは、$(X \to Y \to Z) \in S$ と延長できることをいう
+
+$(B, S)$ が exact category とは、以下の条件を満たすことをいう
+
+(E0) $\mathrm{id}_X$ は $S$-単射かつ $S$-全射
+(E1) $S$-単射の合成は $S$-単射であり、$S$-全射の合成は $S$-全射
+(E2) $S$-単射 $X \to Y$ と射 $X \to M$ に対して、pushout
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow && \downarrow \\
+  M &\to& E
+\end{array}
+$$
+
+が存在して、$M \to E$ は $S$-単射。また、$S$-全射 $Y \to Z$ と射 $N \to Z$ に対して、pullback
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \uparrow && \uparrow \\
+  F &\to& N
+\end{array}
+$$
+
+が存在して、$F \to N$ は $S$-全射
+
+$A$: Abel 圏
+$B \subset A$ は充満加法部分圏で、$0 \to X \to Y \to Z \to 0$ が $A$ の短完全列で $X, Z \in B$ ならば $Y \in B$ だとする。$B$ の対象で構成された短完全列たちを $S$ とする。$(B, S)$ は exact category
+
+(E2) の後半のみ示す。$B$ の完全列 $0 \to X \to Y \to Z \to 0$ がある
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \uparrow && \uparrow \\
+  F &\to& N
+\end{array}
+$$
+
+を $A$ 内での pullback とする
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \uparrow && \uparrow \\
+  X &\xrightarrow{0}& N
+\end{array}
+$$
+
+だから $X \to F$ が取れる
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \parallel && \uparrow && \uparrow && \\
+  0 &\to& X &\to& F &\to& N &\to& 0
+\end{array}
+$$
+
+は可換だが、下の行も完全列になる。$B$ は拡大で閉じているから、$F \in B$
+
+$P \in B$ が $S$-射影的とは、以下の同値な条件を満たすことをいう
+
+(1) 任意の $S$-全射 $Y \to Z$ と射 $P \to Z$ が
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \uparrow & \nearrow & \\
+  P &&
+\end{array}
+$$
+
+と分解できる
+
+(2) 任意の $S$ の列 $X \to Y \to P$ が分裂する
+
+[(1) $\Rightarrow$ (2)]
+
+$$
+\begin{array}{ccc}
+  Y &\to& P \\
+  \uparrow & \nearrow{\scriptsize{=}} & \\
+  P &&
+\end{array}
+$$
+
+[(2) $\Rightarrow$ (1)]
+$S$ の列 $X \to Y \to Z$ がある
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \uparrow && \uparrow \\
+  F &\to& P
+\end{array}
+$$
+
+を pullback とする。$F \to P$ は $S$-全射だから、section を持つ
+
+$I \in B$ が $S$-単射的とは、以下の同値な条件を満たすことをいう
+
+(1) 任意の $S$-単射 $X \to Y$ と射 $X \to I$ が
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow & \swarrow & \\
+  I &&
+\end{array}
+$$
+
+と拡張できる
+
+(2) 任意の $S$ の列 $I \to Y \to Z$ が分裂する
+
+# 埋め込み定理
+
+$(B, S)$ が小さな exact category ならば、小さな Abel 圏 $A$ と忠実充満関手 $i: B \to A$ が存在して、以下を満たす
+
+- $B$ の列 $X \to Y \to Z$ に対して、$(X \to Y \to Z) \in S$ $\Leftrightarrow$ $0 \to i(X) \to i(Y) \to i(Z) \to 0$ が完全
+- $X, Z \in B$ と $A$ の完全列 $0 \to i(X) \to M \to i(Z) \to 0$ に対して、$Y \in B$ が存在して、$M \simeq i(Y)$
+
+$A$ が小さな Abel 圏ならば、単位的環 $R$ と忠実充満関手 $i: A \to R\text{--}\mathrm{Mod}$ が存在して、以下を満たす
+
+- $A$ の列 $X \to Y \to Z$ に対して、$0 \to X \to Y \to Z \to 0$ が完全 $\Leftrightarrow$ $0 \to i(X) \to i(Y) \to i(Z) \to 0$ が完全
+
+# Frobenius 圏
+
+$(B, S)$: exact category
+
+$(B, S)$ が充分 $S$-射影的対象を持つとは、任意の $Z \in B$ に対して、$S$-射影的な $P$ と $S$-全射 $P \to Z$ が存在することをいう。同様に、$(B, S)$ が充分 $S$-単射的対象を持つとは、任意の $X \in B$ に対して、$S$-単射的な $I$ と $S$-単射 $X \to I$ が存在することをいう
+
+$(B, S)$ が Frobenius 圏とは、充分 $S$-射影的対象と $S$-単射的対象を持ち、$S$-射影的なことと $S$-単射的なことが同値になることをいう
+
+# $R\text{--}\mathrm{Mod}$ が Frobenius 圏になる例
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E5%AF%BE%E7%A7%B0%E4%BB%A3%E6%95%B0
+
+この節では、単位的な環を考える
+
+半単純環 $R$ に対して、$R\text{--}\mathrm{Mod}$ は Frobenius 圏
+
+任意の短完全列が分裂することから従う
+
+体 $K$ 上の有限次元代数 $A$ が Frobenius とは、非退化双線形形式 $(-, -): A \times A \to K$ で結合的なものを持つことをいう。さらに $(-, -)$ が対称なら、対称代数という
+
+$K$: 体
+$G$: 有限群
+$K[G]$ は対称代数
+
+$K$: 体
+$n \ge 1$
+$A \coloneqq K[x] / (x^n)$
+$(f, g)$ を $fg$ の $x^{n - 1}$ の係数で定めれば、対称代数になる
+
+体 $K$ 上の有限次元 Frobenius 代数 $A$ に対して、$A\text{--}\mathrm{Mod}$ は Frobenius 圏
+
+[射影加群は単射的]
+自由加群が単射的なことを示せば良い。自由加群は $K$ 線形空間 $V$ を用いて、$A \otimes_K V$ と表せる。$\mathrm{Hom}_K(A, V)$ は $af \coloneqq f(- \cdot a)$ で左 $A$ 加群になる。$A$ 加群の準同型 $A \otimes_K V \ni a \otimes v \mapsto (-, a)v \in \mathrm{Hom}_K(A, V)$ があるが、$\mathrm{Hom}_K(A, V) \simeq \mathrm{Hom}_K(A, K) \otimes_K V$ だから同型。よって、$\mathrm{Hom}_K(A, V)$ が単射的を示せば良い。$A\text{--}\mathrm{Mod}$ から $\mathsf{Ab}$ への関手として、$\mathrm{Hom}_A(-, \mathrm{Hom}_K(A, V)) \simeq \mathrm{Hom}_K(-, V)$。右辺は完全関手だから、$\mathrm{Hom}_K(A, V)$ は単射的
+
+[単射加群は射影的]
+$I$ を単射加群とする。$I \ni x \mapsto (a \mapsto ax) \in \mathrm{Hom}_K(A, I)$ は $A$ 加群の準同型で単射。よって、$I$ は自由加群 $\mathrm{Hom}_K(A, I) \simeq A \otimes_K I$ の直和因子
+
+# $T(A)$
+
+$K$: 体
+$A$: 有限次元 $K$ 代数
+$Q \coloneqq \mathrm{Hom}_K(A, K)$
+$Q$ は $aqb \coloneqq q(b \cdot - \cdot a)$ で両側 $A$ 加群
+$K$ 線形空間として $T(A) \coloneqq A \oplus Q$ とし、積を
+
+$$
+(a, q)(a', q') \coloneqq (aa', aq' + qa')
+$$
+
+で定めれば、$T(A)$ は $K$ 代数になる。$K$ 線形写像 $\lambda: T(A) \ni (a, q) \mapsto q(1) \in K$ を用いて
+
+$$
+((a, q), (a', q')) \coloneqq \lambda((a, q)(a', q'))
+$$
+
+と定義すれば、$((a, q), (a', q')) = q'(a) + q(a')$ だから、$T(A)$ は対称代数になる
+
+# $C^\star(A)$
+
+$A$: 加法圏
+$\star \in \{ b, -, +, \sqcup \}$
+$C^\star(A)$ も加法圏。$k$ シフトでは微分に符号 $(-1)^k$ を入れることに注意
+
+$S$ を $C^\star(A)$ の kernel-cokernel pair で各次数で分裂するものたちとする
+
+$(C^\star(A), S)$ は Frobenius 圏
+
+Exact category になることは容易。$C \in A$ に対して、$M^k(C) \coloneqq (\cdots \to 0 \to \overset{k}{C} = \overset{k + 1}{C} \to 0 \to \cdots)$ とする。$C^\star(A)$ から $\mathsf{Ab}$ への関手として、$\mathrm{Hom}_{C^\star(A)}(M^k(C), -) \simeq \mathrm{Hom}_A(C, -^k)$, $\mathrm{Hom}_{C^\star(A)}(-, M^k(C)) \simeq \mathrm{Hom}_A(-^{k + 1}, C)$。右辺は共に $S$-完全関手だから、$M^k(C)$ は $S$-射影的かつ $S$-単射的。$X \in C^\star(A)$ に対して
+
+$$
+M(X) \coloneqq \bigoplus_n M^n(X^n) \in C^\star(A)
+$$
+
+とすれば、$M(X)$ も $S$-射影的かつ $S$-単射的。$S$-完全列
+
+$$
+X[-1] \xrightarrow{a} M(X) \xrightarrow{b} X
+$$
+
+が構成できる。$a^n: X^{n - 1} \xrightarrow{\begin{pmatrix} 1 \\ -d_X^{n - 1} \end{pmatrix}} X^{n - 1} \oplus X^n$, $b^n: X^{n - 1} \oplus X^n \xrightarrow{(d_X^{n - 1}, 1)} X^n$ とすれば良い。よって、充分 $S$-射影的対象と $S$-単射的対象を持つことは明らか。また、$P \in C^\star(A)$ が $S$-射影的ならば、$P$ は $M(P)$ の直和因子だから、$S$-単射的。同様に、$I \in C^\star(A)$ が $S$-単射的ならば、$I$ は $M(I)[1]$ の直和因子だから、$S$-射影的
+
+$X \in C^\star(A)$ に対して、以下は同値
+
+(1) $X$ は $S$-射影的
+(2) $X$ は $S$-単射的
+(3) $X \sim 0$。つまり、$h^n: X^n \to X^{n - 1}$ が存在して、$dh + hd = 1$
+
+(1) $\Leftrightarrow$ (2) は示した
+
+(1) $\Rightarrow$ (3)
+$M^k(C) \sim 0$ であり、$M(Y) \sim 0$。$X$ は $M(X)$ の直和因子だから、$X \sim 0$
+
+(3) $\Rightarrow$ (1)
+$\begin{pmatrix} h \\ hd \end{pmatrix}$ を考えれば、$X[-1] \to M(X) \to X$ は右分裂する
+
+# 安定圏
+
+$(B, S)$: Frobenius 圏
+
+$X, Y \in B$ に対して、$I(X, Y) \subset \mathrm{Hom}_B(X, Y)$ を $S$-単射的対象を経由するもの全体とする。$I(X, Y)$ は両側イデアル
+
+加法圏 $\underline{B}$ を、対象は $B$ と同じで $\mathrm{Hom}_{\underline{B}}(X, Y) \coloneqq \mathrm{Hom}_B(X, Y) / I(X, Y)$ となるように定義する
+
+[Lem]
+$X \xrightarrow{i} P \xrightarrow{p} Z$, $X' \xrightarrow{i'} Y' \xrightarrow{p'} Z'$ は $S$-完全列で、$P$ は $S$-射影的とする。$f: Z \to Z'$ とすると
+
+$$
+\begin{array}{ccccc}
+  X &\to& P &\to& Z \\
+  \downarrow{\scriptsize{b}} && \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{f}} \\
+  X' &\to& Y' &\to& Z'
+\end{array}
+$$
+
+と延長できるが、$\underline{b}$ は延長の仕方に依らない
+
+$f = 0$ ならば、$\underline{b} = 0$ を示せば良い。$p'a = 0$ だから、$h: P \to X'$ が存在して、$a = i'h$。よって、$i'b = ai = i'hi$。$i'$ は単射だから、$b = hi$
+
+$X \xrightarrow{i} I \xrightarrow{p} Z$, $X' \xrightarrow{i'} Y' \xrightarrow{p'} Z'$ は $S$-完全列で、$I$ は $S$-単射的とする。$f: X' \to X$ とすると
+
+$$
+\begin{array}{ccccc}
+  X &\to& I &\to& Z \\
+  \uparrow{\scriptsize{f}} && \uparrow{\scriptsize{a}} && \uparrow{\scriptsize{b}} \\
+  X' &\to& Y' &\to& Z'
+\end{array}
+$$
+
+と延長できるが、$\underline{b}$ は延長の仕方に依らない
+
+$(B, S)$ は充分 $S$-単射的対象を持つから、各 $X \in B$ に対して、$S$-単射的対象 $I_X$ と $S$-完全列 $X \to I_X \to TX$ を固定する。各 $f: X \to Y$ に対して
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{f}} && \downarrow && \downarrow{\scriptsize{Tf}} \\
+  Y &\to& I_Y &\to& TY
+\end{array}
+$$
+
+を選ぶ。$\underline{Tf}$ は ($X \to I_X \to TX$, $Y \to I_Y \to TY$ の固定の仕方と) $f$ にしか依らない。よって、加法的関手 $T: B \to \underline{B}$ ができる。さらに、$I$ が $S$-単射的ならば、$TI$ も $S$-単射的だから、加法的関手 $T: \underline{B} \to \underline{B}$ が誘導される
+
+$(B, S)$ は充分 $S$-射影的対象を持つから、同様にして、加法的関手 $T^{-1}: \underline{B} \to \underline{B}$ が誘導される。$T$ は加法圏の圏同値であり、$T^{-1}$ は $T$ の逆関手
+
+$f: X \to Y$ に対して、pushout を考えると、行が $S$-完全な図式ができる
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{f}} && \downarrow && \parallel \\
+  Y &\to& C_f &\to& TX
+\end{array}
+$$
+
+$\underline{B}$ の三角で $X \to Y \to C_f \to TX$ と $\underline{B}$ 内で同型なものを特三角と定義する
+
+$\underline{B}$ は三角圏
+
+射のラベルを、$X \xrightarrow{i_X} I_X \xrightarrow{p_X} TX$
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{j_f}} && \parallel \\
+  Y &\xrightarrow{i_f}& C_f &\xrightarrow{p_f}& TX
+\end{array}
+$$
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{I_f}} && \downarrow{\scriptsize{Tf}} \\
+  Y &\to& I_Y &\to& TY
+\end{array}
+$$
+
+とする。$C_f$ の普遍性から、$c_f: C_f \to TY$ が誘導される
+
+(TR1)
+$X = X$ から特三角 $X = X \to I_X \to TX$ ができる。この特三角と $X = X \to 0 \to TX$ は $\underline{B}$ 内で同型
+
+(TR3)
+
+$$
+\begin{array}{ccccccc}
+  X &\xrightarrow{f}& Y &\to& C_f &\to& TX \\
+  \downarrow{\scriptsize{\alpha}} && \downarrow{\scriptsize{\beta}} &&&& \\
+  X' &\xrightarrow{f'}& Y' &\to& C_{f'} &\to& TX'
+\end{array}
+$$
+
+が $\underline{\beta}\underline{f} = \underline{f'}\underline{\alpha}$ を満たせば、$\underline{B}$ 内で延長できることを示せば良い。まず、$\beta f = f'\alpha$ の場合に、$B$ 内で延長できることを示す。図式
+
+$$
+\begin{array}{ccccccc}
+  Y && \to && C_f && \\
+  & \nwarrow{\scriptsize{f}} &&& \uparrow & \searrow & \\
+  && X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{\beta}} && \downarrow{\scriptsize{\alpha}} && \downarrow && \downarrow \\
+  && X' &\to& I_{X'} &\to& TX' \\
+  & \swarrow{\scriptsize{f'}} &&& \downarrow & \nearrow & \\
+  Y' && \to && C_{f'} &&
+\end{array}
+$$
+
+を追えばわかる。一般の場合を示す。$s: X \to I$, $t: I \to Y'$ が存在して、$\beta f - f'\alpha = ts$。$\tilde{f} \coloneqq \begin{pmatrix} f \\ s \end{pmatrix}: X \to Y \oplus I$, $\tilde{\beta} \coloneqq (\beta, -t): Y \oplus I \to Y'$ とすれば
+
+$$
+\begin{array}{ccccccc}
+  X &\xrightarrow{\tilde{f}}& Y \oplus I &\to& C_{\tilde{f}} &\to& TX \\
+  \downarrow{\scriptsize{\alpha}} && \downarrow{\scriptsize{\tilde{\beta}}} &&&& \\
+  X' &\xrightarrow{f'}& Y' &\to& C_{f'} &\to& TX'
+\end{array}
+$$
+
+は $B$ 内で可換
+
+$$
+\begin{array}{ccc}
+  X &\to& I_X \\
+  & \searrow & \downarrow{\scriptsize{u}} \\
+  && I
+\end{array}
+$$
+
+と分解できる
+
+$$
+\begin{aligned}
+  C_{\tilde{f}} &= (Y \oplus I \oplus I_X) / \{ (-f(x), -s(x), i_X(x)) \mid x \in X \} \\
+  &= (Y \oplus I \oplus I_X) / \{ (-f(x), -u(i(x)), i_X(x)) \mid x \in X \} \\
+  &\simeq (Y \oplus I \oplus I_X) / \{ (-f(x), 0, i_X(x)) \mid x \in X \} \\
+  &\simeq C_f \oplus I
+\end{aligned}
+$$
+
+だから
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow{\scriptsize{\tilde{f}}} && \downarrow{\scriptsize{\begin{pmatrix}
+    j_f \\
+    u
+  \end{pmatrix}}} && \parallel \\
+  Y \oplus I &\xrightarrow{\begin{pmatrix}
+    i_f & 0 \\
+    0 & 1
+  \end{pmatrix}}& C_f \oplus I \simeq C_{f'} &\xrightarrow{(p_f, 0)}& TX
+\end{array}
+$$
+
+よって、最初の場合に帰着される
+
+(TR2')
+$f: X \to Y$ とする。$Y \xrightarrow{i_f} C_f \to TX \xrightarrow{-Tf} TY$ が特三角を示せば良い
+
+$$
+\begin{aligned}
+  C_{i_f} &\simeq ((Y \oplus I_X) / \{ (-f(x), i_X(x)) \mid x \in X \} \oplus I_Y) / \{ (y, 0, -i_Y(y)) \mid y \in Y \} \\
+  &\simeq ((Y \oplus I_Y) / \{ (y, -i_Y(y)) \mid y \in Y \} \oplus I_X) / \{ (-f(x), 0, i_X(x)) \mid x \in X \} \\
+  &\simeq ((Y \oplus I_Y) / \{ (y, 0) \mid y \in Y \} \oplus I_X) / \{ (-f(x), -i_Y(f(x)), i_X(x)) \mid x \in X \} \\
+  &\simeq (I_Y \oplus I_X) / \{ (-I_f(i_X(x)), i_X(x)) \mid x \in X \} \\
+  &\simeq (I_Y \oplus I_X) / \{ (0, i_X(x)) \mid x \in X \} \\
+  &\simeq TX \oplus I_Y
+\end{aligned}
+$$
+
+$$
+\begin{array}{ccccc}
+  Y &\to& I_Y &\to& TY \\
+  \downarrow{\scriptsize{i_f}} && \downarrow && \parallel \\
+  C_f &\xrightarrow{\begin{pmatrix}
+    p_f \\
+    c_f
+  \end{pmatrix}}& TX \oplus I_Y \simeq C_{i_f} &\xrightarrow{(-Tf, p_Y)}& TY
+\end{array}
+$$
+
+(MV)
+$f: X \to Y$, $g: Y \to Z$ とする
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& C_f &\to& TX \\
+  \parallel && \downarrow && \downarrow{\scriptsize{t}} && \parallel \\
+  X &\xrightarrow{gf}& Z &\to& C_{gf} &\to& TX
+\end{array}
+$$
+
+$h \coloneqq (g, i_f): Y \to Z \oplus C_f$ とする
+
+$$
+\begin{aligned}
+  C_h &\simeq ((Y \oplus I_X) / \{ (-f(x), i_X(x)) \mid x \in X \} \oplus Z \oplus I_Y) / \{ (y, 0, g(y), -i_Y(y)) \mid y \in Y \} \\
+  &\simeq ((Y \oplus Z \oplus I_Y) / \{ (y, g(y), -i_Y(y)) \mid y \in Y \} \oplus I_X) / \{ (-f(x), 0, 0, i_X(x)) \mid x \in X \} \\
+  &\simeq ((Y \oplus Z \oplus I_Y) / \{ (y, 0, 0) \mid y \in Y \} \oplus I_X) / \{ (-f(x), g(f(x)), -i_Y(f(x)), i_X(x)) \mid x \in X \} \\
+  &\simeq (Z \oplus I_Y \oplus I_X) / \{ (g(f(x)), -I_f(i_X(x)), i_X(x)) \mid x \in X \} \\
+  &\simeq (Z \oplus I_Y \oplus I_X) / \{ (g(f(x)), 0, i_X(x)) \mid x \in X \} \\
+  &\simeq (Z \oplus I_Y \oplus I_X) / \{ (g(f(x)), 0, -i_X(x)) \mid x \in X \} \quad (I_X \text{ だけ反転}) \\
+  &\simeq C_{gf} \oplus I_Y
+\end{aligned}
+$$
+
+$$
+\begin{array}{ccccc}
+  Y &\to& I_Y &\to& TY \\
+  \downarrow{\scriptsize{h}} && \downarrow && \parallel \\
+  Z \oplus C_f &\xrightarrow{\begin{pmatrix}
+    i_{gf} & -t \\
+    0 & c_f
+  \end{pmatrix}}& C_{gf} \oplus I_Y &\xrightarrow{(Tf \circ p_{gf}, p_Y)}& TY
+\end{array}
+$$
+
+最後に、$Tf \circ p_{gf} \circ t = p_Y \circ c_f$ だけ示しておく。$C_f$ の普遍性から、$Y \to C_f \to TX \to TY$ と $Y \to I_Y \to TY$ が一致すれば良いが、共に $0$

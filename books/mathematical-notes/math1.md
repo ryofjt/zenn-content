@@ -652,3 +652,37 @@ $$
 $$
 u(\varphi) = u((\int \varphi(x, y) \, dy) \otimes \rho) = v(\int \varphi(x, y) \, dy)
 $$
+関連: Stone–von Neumann の定理
+
+$(H, [-, -])$: real super symplectic space
+$I: H \to H$ は $I^2 = -1$
+$I_\mathbb{C}$ の $\pm i$ 固有空間を $H_\pm$ とする。$H_\pm$ は同形 $i_\pm: H \ni v \mapsto v \mp iI(v) \in H_\pm$ によって super space の構造を持つ。$H_+$ 上の super Hermite 形式 $(-, -)$ を
+
+$$
+(h_1, h_2) \coloneqq \frac{i}{2}[h_1, \bar{h}_2] \quad (h_1, h_2 \in H_+)
+$$
+
+で定義する。$(i_+(v), i_+(v)) = \frac{i}{2}[v - iI(v), v + iI(v)] = i[v^1, v^1] + [I(v^0), v^0]$ だから、$(-, -)$ が正定値 $\Leftrightarrow$ $[v^1, v^1] > 0 \ (v^1 \in H^1 \setminus \{ 0 \})$ かつ $[I(v^0), v^0] > 0 \ (v^0 \in H^0 \setminus \{ 0 \})$
+
+$(-, -)$ は正定値だとする。$\mathcal{D} \coloneqq \bigoplus_{n = 0}^\infty S^n H_+ \simeq (\bigoplus_{n = 0}^\infty S^n H_+^0) \otimes (\bigoplus_{n = 0}^\infty \wedge^n H_+^1)$
+
+$$
+\begin{aligned}
+  &(v^0_1 \cdots v^0_n \otimes v^1_1 \cdots v^1_m, w^0_1 \cdots w^0_n \otimes w^1_1 \cdots w^1_m) \\
+  &\quad = \left( \sum_{\sigma \in \mathfrak{S}_n} (v^0_1, w^0_{\sigma(1)}) \cdots (v^0_n, w^0_{\sigma(n)}) \right) \left( \sum_{\tau \in \mathfrak{S}_m} (-1)^{\frac{1}{2}m(m - 1)}\mathrm{sgn}(\tau) (v^1_1, w^1_{\tau(1)}) \cdots (v^1_m, w^1_{\tau(m)}) \right) \\
+  &\quad = i^{m^2} \left( \sum_{\sigma \in \mathfrak{S}_n} (v^0_1, w^0_{\sigma(1)}) \cdots (v^0_n, w^0_{\sigma(n)}) \right) \left( \sum_{\tau \in \mathfrak{S}_m} \mathrm{sgn}(\tau) (-i (v^1_1, w^1_{\tau(1)})) \cdots (-i (v^1_m, w^1_{\tau(m)})) \right)
+\end{aligned}
+$$
+
+だから、$\mathcal{D}$ 上のペアリングは正定値。$j: H \ni v = v_+ + v_- \mapsto \varepsilon_{v_+} + \iota_{v_-} \in \mathrm{End}(\mathcal{D})$ は
+
+$$
+\begin{aligned}
+  &(\varepsilon_{v_+} + \iota_{v_-})(\varepsilon_{w_+} + \iota_{w_-}) - (-1)^{|v||w|}(\varepsilon_{w_+} + \iota_{w_-})(\varepsilon_{v_+} + \iota_{v_-}) \\
+  &\quad = [\varepsilon_{v_+}, \iota_{w_-}] + [\iota_{v_-}, \varepsilon_{w_+}] \\
+  &\quad = [v_+, w_-] + [v_-, w_+] \\
+  &\quad = [v, w]
+\end{aligned}
+$$
+
+だから、$j: C(H) \to \mathrm{End}(\mathcal{D})$ に拡張する。ただし、$C(H) = T(H) / \langle vw - (-1)^{|v||w|}wv - [v, w]1 \rangle$

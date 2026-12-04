@@ -778,3 +778,10 @@ $$
 - $G$, $\mathfrak{h} \subset \mathfrak{g}$ が与えられると、$H \subset G$ が定まること
 - $G / H$ と $(G / H)(B)$
 - $\mathrm{Ker}(G \to H)$ と $\mathrm{Ker}(G \to H)(B)$
+
+# 散乱理論
+
+$E = \mathbb{R}^d$
+$H = L^2(E)$
+$A_0 \coloneqq -\Delta + m^2$
+$B \coloneqq b \cdot \quad (b \in C^\infty_c(E))$
