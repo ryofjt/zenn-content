@@ -10,7 +10,7 @@ https://zenn.dev/link/comments/f82219d6d38fcd
 
 $C$: 加法圏
 $T: C \xrightarrow{\sim} C$: 加法圏の圏同型
-$X[n] \coloneqq T^n C \quad (X \in C, n \in \mathbb{Z})$
+$X[n] \coloneqq T^n X \quad (X \in C, n \in \mathbb{Z})$
 
 $$
 X \to Y \to Z \to X[1]
@@ -654,19 +654,19 @@ $S$ を $C^\star(A)$ の kernel-cokernel pair で各次数で分裂するもの�
 
 $(C^\star(A), S)$ は Frobenius 圏
 
-Exact category になることは容易。$C \in A$ に対して、$M^k(C) \coloneqq (\cdots \to 0 \to \overset{k}{C} = \overset{k + 1}{C} \to 0 \to \cdots)$ とする。$C^\star(A)$ から $\mathsf{Ab}$ への関手として、$\mathrm{Hom}_{C^\star(A)}(M^k(C), -) \simeq \mathrm{Hom}_A(C, -^k)$, $\mathrm{Hom}_{C^\star(A)}(-, M^k(C)) \simeq \mathrm{Hom}_A(-^{k + 1}, C)$。右辺は共に $S$-完全関手だから、$M^k(C)$ は $S$-射影的かつ $S$-単射的。$X \in C^\star(A)$ に対して
+Exact category になることは容易。$C \in A$ に対して、$I^k(C) \coloneqq (\cdots \to 0 \to \overset{k - 1}{C} = \overset{k}{C} \to 0 \to \cdots)$ とする。$C^\star(A)$ から $\mathsf{Ab}$ への関手として、$\mathrm{Hom}_{C^\star(A)}(I^k(C), -) \simeq \mathrm{Hom}_A(C, -^{k - 1})$, $\mathrm{Hom}_{C^\star(A)}(-, I^k(C)) \simeq \mathrm{Hom}_A(-^k, C)$。右辺は共に $S$-完全関手だから、$I^k(C)$ は $S$-射影的かつ $S$-単射的。$X \in C^\star(A)$ に対して
 
 $$
-M(X) \coloneqq \bigoplus_n M^n(X^n) \in C^\star(A)
+I(X) \coloneqq \bigoplus_n I^n(X^n) \in C^\star(A)
 $$
 
-とすれば、$M(X)$ も $S$-射影的かつ $S$-単射的。$S$-完全列
+とすれば、$I(X)$ も $S$-射影的かつ $S$-単射的。$S$-完全列
 
 $$
-X[-1] \xrightarrow{a} M(X) \xrightarrow{b} X
+X \xrightarrow{a} I(X) \xrightarrow{b} X[1]
 $$
 
-が構成できる。$a^n: X^{n - 1} \xrightarrow{\begin{pmatrix} 1 \\ -d_X^{n - 1} \end{pmatrix}} X^{n - 1} \oplus X^n$, $b^n: X^{n - 1} \oplus X^n \xrightarrow{(d_X^{n - 1}, 1)} X^n$ とすれば良い。よって、充分 $S$-射影的対象と $S$-単射的対象を持つことは明らか。また、$P \in C^\star(A)$ が $S$-射影的ならば、$P$ は $M(P)$ の直和因子だから、$S$-単射的。同様に、$I \in C^\star(A)$ が $S$-単射的ならば、$I$ は $M(I)[1]$ の直和因子だから、$S$-射影的
+が構成できる。$a^n: X^n \xrightarrow{\begin{pmatrix} 1 \\ d_X^n \end{pmatrix}} X^n \oplus X^{n + 1}$, $b^n: X^n \oplus X^{n + 1} \xrightarrow{(-d_X^n, 1)} X^{n + 1}$ とすれば良い。よって、充分 $S$-射影的対象と $S$-単射的対象を持つことは明らか。また、$P \in C^\star(A)$ が $S$-射影的ならば、$P$ は $I(P)[-1]$ の直和因子だから、$S$-単射的。同様に、$I \in C^\star(A)$ が $S$-単射的ならば、$I$ は $I(I)$ の直和因子だから、$S$-射影的
 
 $X \in C^\star(A)$ に対して、以下は同値
 
@@ -676,11 +676,11 @@ $X \in C^\star(A)$ に対して、以下は同値
 
 (1) $\Leftrightarrow$ (2) は示した
 
-(1) $\Rightarrow$ (3)
-$M^k(C) \sim 0$ であり、$M(Y) \sim 0$。$X$ は $M(X)$ の直和因子だから、$X \sim 0$
+(2) $\Rightarrow$ (3)
+$I^k(C) \sim 0$ であり、$I(Y) \sim 0$。$X$ は $I(X)$ の直和因子だから、$X \sim 0$
 
-(3) $\Rightarrow$ (1)
-$\begin{pmatrix} h \\ hd \end{pmatrix}$ を考えれば、$X[-1] \to M(X) \to X$ は右分裂する
+(3) $\Rightarrow$ (2)
+$(dh, h)$ を考えれば、$X \to I(X) \to X[1]$ は左分裂する
 
 # 安定圏
 
@@ -903,3 +903,294 @@ $$
 $$
 
 最後に、$Tf \circ p_{gf} \circ t = p_Y \circ c_f$ だけ示しておく。$C_f$ の普遍性から、$Y \to C_f \to TX \to TY$ と $Y \to I_Y \to TY$ が一致すれば良いが、共に $0$
+
+# $K^\star(A)$
+
+https://zenn.dev/link/comments/a5dfad008452a6
+
+$A$: 加法圏
+$\star \in \{ b, -, +, \sqcup \}$
+$(C^\star(A), S)$ は Frobenius 圏だった
+
+$f: X \to Y$ に対して
+$f \in I(X, Y)$ $\Leftrightarrow$ $f \sim 0$ ($h^n: X^n \to Y^{n - 1}$ が存在して $dh + hd = f$)
+
+$\Rightarrow$
+$f$ は $X \xrightarrow{a} I \xrightarrow{b} Y$ と表せる。$f = b \circ \mathrm{id}_I \circ a \sim b \circ 0 \circ a = 0$
+
+$\Leftarrow$
+$I(X) \to Y$ を $X^n \oplus X^{n + 1} \xrightarrow{(dh, h)} Y_n$ で定めれば、$f$ は $X \to I(X) \to Y$ と一致する
+
+よって、圏として $\underline{C^\star(A)} = K^\star(A)$
+
+$X \to I(X) \to X[1]$ は $S$-完全だから、シフトは整合的
+
+$f: X \to Y$ とする
+
+$$
+\begin{array}{ccccc}
+  X &\to& I(X) = X_\cdot \oplus X_{\cdot + 1} &\to& X[1] \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{\begin{pmatrix}
+    -d & 1 \\
+    f & 0
+  \end{pmatrix}}} && \parallel \\
+  Y &\to& C_f = X_{\cdot + 1} \oplus Y_\cdot &\to& X[1]
+\end{array}
+$$
+
+$C_f$ の微分は $\begin{pmatrix} -d & 0 \\ f & d \end{pmatrix}: X_{\cdot + 1} \oplus Y_\cdot \to X_{\cdot + 2} \oplus Y_{\cdot + 1}$ だから、$C_f$ と $\mathrm{cone}(f)$ は整合的。よって、三角圏として $\underline{C^\star(A)} = K^\star(A)$
+
+# $S$-完全列から誘導される特三角
+
+$(B, S)$: Frobenius 圏
+
+$X \xrightarrow{f} Y \xrightarrow{g} Z$: $S$-完全列
+$I_X$ は $S$-単射的だから
+
+$$
+\begin{array}{ccccc}
+  X &\to& Y &\to& Z \\
+  \parallel && \downarrow{\scriptsize{h}} && \downarrow{\scriptsize{w}} \\
+  X &\to& I_X &\to& TX
+\end{array}
+$$
+
+が誘導されるが、$X \to Y \to Z \xrightarrow{-w} TX$ は特三角
+
+$$
+\begin{aligned}
+  C_f &\simeq Y \oplus I_X / \{ (f(x), -i_X(x)) \mid x \in X \} \\
+  &\simeq Y \oplus I_X / \{ (f(x), -h(f(x))) \mid x \in X \} \\
+  &\simeq Y \oplus I_X / \{ (f(x), 0) \mid x \in X \} \\
+  &\simeq Z \oplus I_X
+\end{aligned}
+$$
+
+$$
+\begin{array}{ccccc}
+  X &\to& I_X &\to& TX \\
+  \downarrow && \downarrow && \parallel \\
+  Y &\xrightarrow{\begin{pmatrix}
+    g \\
+    h
+  \end{pmatrix}}& C_f \simeq Z \oplus I_X &\xrightarrow{(-w, p_X)}& TX
+\end{array}
+$$
+
+# 完全関手
+
+$(B, S), (B', S')$: Exact category
+加法的関手 $F: B \to B'$ が完全とは、$X \to Y \to Z$ が $S$-完全ならば $F(X) \to F(Y) \to F(Z)$ も $S'$-完全になることをいう
+
+$(B, S), (B', S')$: Frobenius 圏
+$F: B \to B'$ は完全関手で、$S$-単射的対象を $S'$-単射的対象に写すとする。加法的関手 $\underline{F}: \underline{B} \to \underline{B}'$ が誘導されるが、標準的な自然同型 $\underline{F} \circ T \xrightarrow{\sim} T' \circ \underline{F}$ が存在して、$\underline{F}$ は三角関手になる
+
+[Lem]
+$(B, S)$: Exact category
+
+$$
+\begin{array}{ccccc}
+  X &\to& Y &\to& Z \\
+  \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{b}} && \downarrow{\scriptsize{c}} \\
+  X' &\to& Y' &\to& Z'
+\end{array}
+$$
+
+は行が $S$-完全だとする。$a, b, c$ のうち 2 つが同型ならば、残りの 1 つも同型
+
+$a, c$ が同型ならば、$b$ も同型を示せば良い。上の行が $S$-完全かつ $i'$ が $p'$ の kernel に一致する図式
+
+$$
+\begin{array}{ccccc}
+  X &\xrightarrow{i}& Y &\xrightarrow{p}& Z \\
+  \parallel && \downarrow{\scriptsize{b}} && \parallel \\
+  X &\xrightarrow{i'}& Y' &\xrightarrow{p'}& Z
+\end{array}
+$$
+
+に対して、$b$ が同型を示す。加群での証明を書き直す。$p$ は $S$-全射だから、$E \coloneqq Y' \times_Z Y$ が存在して、$E \to Y'$ は $S$-全射
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow{\scriptsize{0}} && \downarrow \\
+  Y' &\to& Z
+\end{array}
+$$
+
+だから、$E$ の普遍性から $s: X \to E$ がある。$X \xrightarrow{s} E$ は $E \to Y'$ の kernel に一致する。$E \to Y'$ は $S$-全射だから、$X \xrightarrow{s} E \to Y'$ は kernel-cokernel pair
+
+$E \xrightarrow{\mathrm{pr}_{Y'} - b \circ \mathrm{pr}_Y} Y' \to Z$ は $0$ だから、$X$ の普遍性から $r: E \to X$ がある。$X \xrightarrow{s} E \xrightarrow{\mathrm{pr}_Y + i \circ r} Y$ は $0$ を示す。$r \circ s = -1$ を示せば良い。$i'$ は単射だから
+
+$$
+i' \circ r \circ s = (\mathrm{pr}_{Y'} - b \circ \mathrm{pr}_Y) \circ s = -i'
+$$
+
+から従う。よって、$Y'$ の普遍性から $c: Y' \to Y$ がある。$b \circ c = 1$ は、$\mathrm{pr}_{Y'}: E \to Y'$ が全射だから
+
+$$
+\begin{aligned}
+  b \circ c \circ \mathrm{pr}_{Y'} &= b \circ (\mathrm{pr}_Y + i \circ r) \\
+  &= b \circ \mathrm{pr}_Y + i' \circ r \\
+  &= b \circ \mathrm{pr}_Y + (\mathrm{pr}_{Y'} - b \circ \mathrm{pr}_Y) \\
+  &= \mathrm{pr}_{Y'}
+\end{aligned}
+$$
+
+から従う。最後に、$c \circ b = 1$ を示す
+
+$$
+\begin{array}{ccc}
+  Y &=& Y \\
+  \downarrow && \downarrow \\
+  Y' &\to& Z
+\end{array}
+$$
+
+だから、$E$ の普遍性から $v: Y \to E$ がある
+
+$$
+c \circ b = c \circ \mathrm{pr}_{Y'} \circ v = (\mathrm{pr}_Y + i \circ r) \circ v = 1 + i \circ r \circ v
+$$
+
+よって、$r \circ v = 0$ を示せば良い。$i'$ は単射だから
+
+$$
+i' \circ r \circ v = (\mathrm{pr}_{Y'} - b \circ \mathrm{pr}_Y) \circ v = b - b = 0
+$$
+
+から従う
+
+[Lem]
+$(B, S)$: Exact category
+$X \xrightarrow{i} Y$: $S$-単射
+
+可換図式
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{g}} \\
+  A &\xrightarrow{j}& E
+\end{array}
+$$
+
+に対して、以下は同値
+
+(1) $E$ が pushout
+(2) $X \to A \oplus Y \xrightarrow{(j, -g)} E$ が $S$-完全
+(3) $E$ が pushout かつ $X$ が pullback
+(4) 行が $S$-完全な図式
+
+$$
+\begin{array}{ccccc}
+  X &\to& Y &\to& Z \\
+  \downarrow && \downarrow && \parallel \\
+  A &\to& E &\to& Z
+\end{array}
+$$
+
+に延長できる
+
+$X \to Y \to Z$ は $S$-完全とする
+
+[(1) $\Rightarrow$ (2)]
+まず、$X \to A \oplus Y \xrightarrow{(j, -g)} E$ で $E$ が cokernel になることは容易。よって、$X \to A \oplus Y$ が $S$-単射になることを示せば良い。$X \to A \oplus Y$ を $X \xrightarrow{\begin{pmatrix} f \\ 1 \end{pmatrix}} A \oplus X \xrightarrow{\begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}} A \oplus Y$ と分解する
+
+$$
+\begin{array}{ccc}
+  A &=& A \\
+  \downarrow{\scriptsize{0}} && \downarrow \\
+  X &\xrightarrow{\begin{pmatrix}
+    0 \\
+    1
+  \end{pmatrix}}& A \oplus X
+\end{array}
+$$
+
+は pushout だから、$X \xrightarrow{\begin{pmatrix} 0 \\ 1 \end{pmatrix}} A \oplus X \xrightarrow{(1, 0)} A$ は $S$-完全列
+
+$$
+\begin{array}{ccccc}
+  X &\xrightarrow{\begin{pmatrix}
+    0 \\
+    1
+  \end{pmatrix}}& A \oplus X &\xrightarrow{(1, 0)}& A \\
+  \parallel && \downarrow{\scriptsize{\begin{pmatrix}
+    1 & f \\
+    0 & 1
+  \end{pmatrix}}} && \parallel \\
+  X &\xrightarrow{\begin{pmatrix}
+    f \\
+    1
+  \end{pmatrix}}& A \oplus X &\xrightarrow{(1, -f)}& A
+\end{array}
+$$
+
+は同型だから、$X \xrightarrow{\begin{pmatrix} f \\ 1 \end{pmatrix}} A \oplus X$ は $S$-単射。$A \oplus X \xrightarrow{\begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}} A \oplus Y$ も
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow{\scriptsize{\begin{pmatrix}
+    0 \\
+    1
+  \end{pmatrix}}} && \downarrow \\
+  A \oplus X &\xrightarrow{\begin{pmatrix}
+    1 & 0 \\
+    0 & i
+  \end{pmatrix}}& A \oplus Y
+\end{array}
+$$
+
+が pushout になることから $S$-単射。$S$-単射の合成は $S$-単射だから、$X \to A \oplus Y$ は $S$-単射
+
+[(2) $\Rightarrow$ (3)]
+$X \to A \oplus Y \xrightarrow{(j, -g)} E$ が kernel-cokernel pair なことから従う
+
+[(3) $\Rightarrow$ (1)]
+明らか
+
+[(1) $\Rightarrow$ (4)]
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow && \downarrow \\
+  A &\xrightarrow{0}& Z
+\end{array}
+$$
+
+だから、$E$ の普遍性から $E \to Z$ がある。$Z, E$ の普遍性から、$E \to Z$ は $A \to E$ の kernel と一致することがわかる。$A \to E$ は $S$-単射だから、$A \to E \to Z$ は $S$-完全列
+
+[(4) $\Rightarrow$ (1)]
+
+$$
+\begin{array}{ccccc}
+  A &\to& A \oplus_X Y &\to& Z \\
+  \parallel && \downarrow && \parallel \\
+  A &\to& E &\to& Z
+\end{array}
+$$
+
+だから、5 lemma から従う
+
+# 導来圏
+
+https://zenn.dev/link/comments/f778090281ce66
+
+$A$: Abel 圏
+
+$I \in C^\star(A)$ が $K$-injective とは、任意の acyclic (= 完全) な $N \in C^\star(A)$ に対して、$\mathrm{Hom}^\cdot_A(N, I) \in C^\star(\mathsf{Ab})$ も acyclic になることをいう。$P \in C^\star(A)$ が $K$-projective とは、任意の acyclic (= 完全) な $N \in C^\star(A)$ に対して、$\mathrm{Hom}^\cdot_A(P, N) \in C^\star(\mathsf{Ab})$ も acyclic になることをいう
+
+$I \in C^\star(A)$ が $K$-injective なことと、任意の $M \in K^\star(A)$ に対して
+
+$$
+\mathrm{Hom}_{K^\star(A)}(M, I) \to \mathrm{Hom}_{D^\star(A)}(M, I)
+$$
+
+が同型なことは同値
+
+
+$I \in C^\star(A)$ が下に有界で、単射的対象からなるならば、$K$-injective。また、$P \in C^\star(A)$ が上に有界で、射影的対象からなるならば、$K$-projective
+
