@@ -307,7 +307,7 @@ $$
 \end{array}
 $$
 
-(3) $\Rightarrow$ (4)
+${}$(3) $\Rightarrow$ (4)
 まず、$w = w \circ v \circ v' = 0$
 
 $$
@@ -318,7 +318,7 @@ $$
 \end{array}
 $$
 
-(4) $\Rightarrow$ (1)
+${}$(4) $\Rightarrow$ (1)
 明らか
 
 # 八面体公理
@@ -489,7 +489,21 @@ $$
 $A$: Abel 圏
 $B \subset A$ は充満加法部分圏で、$0 \to X \to Y \to Z \to 0$ が $A$ の短完全列で $X, Z \in B$ ならば $Y \in B$ だとする。$B$ の対象で構成された短完全列たちを $S$ とする。$(B, S)$ は exact category
 
-(E2) の後半のみ示す。$B$ の完全列 $0 \to X \to Y \to Z \to 0$ がある
+(E0) 容易
+
+(E1) 後半のみ示す。$0 \to X' \to Y \xrightarrow{f} Z \to 0$, $0 \to Z' \to X \xrightarrow{g} Y \to 0$ を $B$ の完全列とする
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X' &\to& Y &\to& Z &\to& 0 \\
+  && \uparrow && \uparrow && \parallel && \\
+  0 &\to& \mathrm{Ker}(f \circ g) &\to& X &\xrightarrow{f \circ g}& Z &\to& 0
+\end{array}
+$$
+
+に蛇の補題を適用すると、$0 \to Z' \to \mathrm{Ker}(f \circ g) \to X' \to 0$。よって、$\mathrm{Ker}(f \circ g) \in B$
+
+(E2) 後半のみ示す。$B$ の完全列 $0 \to X \to Y \to Z \to 0$ がある
 
 $$
 \begin{array}{ccc}
@@ -1504,3 +1518,338 @@ $$
 $$
 
 下の特三角が分裂すること、つまり $b$ が retraction になることを示せば良い。$b$ が retraction でないと仮定する。(AR3) から、$s: E \to Y$ が存在して、$b = vs$。$wb = wvs = 0$ だから、(MV) の特三角が分裂する。よって、$(p, q): W \oplus Y \to X$ が存在して、$pf + qu = \mathrm{id}_X$。$f$ は section ではないから、$pf$ は可逆でない。$\mathrm{End}_C(X)$ は局所環だから、$qu$ は可逆。よって、元の AR 三角も分裂してしまい、矛盾する。よって、$b$ は retraction
+
+# AR 三角の性質
+
+$h: X \to Y$ が既約とは、$h$ が section でも retraction でもなく、$h = h_2 \circ h_1$ とすると、$h_1$ が section または $h_2$ が retraction になることをいう
+
+$X, Y$: 直既約
+$f: X \to Y$ が既約 $\Leftrightarrow$ $f \in \mathrm{rad}_C(X, Y) \setminus \mathrm{rad}^2_C(X, Y)$
+
+AR 三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ に対して、以下が成り立つ
+
+(1) $Z$ に対して、AR 三角は一意的
+(2) $Y \ne 0$ ならば、$u, v$ は既約
+(3) $W \to Z$ が既約ならば、section $W \to Y$ が存在して
+
+$$
+\begin{array}{ccc}
+  && W \\
+  & \swarrow & \downarrow \\
+  Y &\to& Z
+\end{array}
+$$
+
+${}$(4) $f: X \to W$ が既約ならば、retraction $Y \to W$ が存在して
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow & \swarrow & \\
+  W &&
+\end{array}
+$$
+
+${}$(1) $X' \xrightarrow{u'} Y' \xrightarrow{v'} Z \xrightarrow{w'} X'[1]$ も AR 三角だとする。$Y' \to Z$ は retraction ではないから
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \uparrow{\scriptsize{f}} && \uparrow && \parallel && \uparrow{\scriptsize{f[1]}} \\
+  X' &\to& Y' &\to& Z &\to& X'[1]
+\end{array}
+$$
+
+$f$ が同型を示せば良い。$f$ が同型でないと仮定する。$s: Y' \to X$ が存在して、$f = su'$。$w = f[1]w' = s[1]u'[1]w' = 0$ だから、元の AR 三角が分裂してしまう
+
+(2) $v$ が既約のみ示す。$v$ は retraction ではない。$v$ が section だとすると、$Y \to Z \to X[1] \xrightarrow{-u[1]} Y[1]$ は分裂する。$Z \simeq Y \oplus X[1]$ だから、矛盾する。$v$ が $Y \xrightarrow{v_1} W \xrightarrow{v_2} Z$ と表せるとする。$v_2$ が retraction でないとすると、$s: W \to Y$ が存在して、$vs = v_2$
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{s \circ v_1}} && \parallel && \downarrow \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+$f$ が同型でないと仮定すると、(1) と同じ議論で、AR 三角が分裂してしまう。よって、$f$ は同型で、$s \circ v_1$ も同型。よって、$v_1$ は section
+
+(3) (4) と同様
+
+(4) $f$ は section ではないから、$s: Y \to W$ が存在して、$f = su$。$u$ は section ではないから、$s$ は retraction
+
+[Lem]
+$X \to Y \to Z \xrightarrow{w} X[1]$ は分裂三角ではなく、$Z$ は直既約とする
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{g}} \\
+  X &\to& Y
+\end{array}
+$$
+
+は可換かつ $f$ が同型ならば、$g$ も同型
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow && \downarrow && \downarrow{\scriptsize{h}} && \downarrow{\scriptsize{f[1]}} \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+と延長する。$h$ が同型を示せば良い。$h$ が同型でないと仮定する。$\mathrm{End}_C(Z)$ は有限次元の局所環だから、$h^n = 0$。よって、$0 = wh^n = f[1]^nw$。$f$ は同型だから、$w = 0$ となって矛盾する
+
+$X \to Y \to Z \xrightarrow{w} X[1]$ は分裂三角ではなく、$X$ は直既約とする
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  \downarrow{\scriptsize{g}} && \downarrow{\scriptsize{h}} \\
+  Y &\to& Z
+\end{array}
+$$
+
+は可換かつ $h$ が同型ならば、$g$ も同型
+
+# Source and sink morphisms
+
+$u: X \to Y$ が source morphism とは、以下の条件を満たすことをいう
+(1) $u$ は section ではない
+(2) $f: X \to W$ が section でないならば、$Y \to W$ が存在して
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow & \swarrow & \\
+  W &&
+\end{array}
+$$
+
+${}$(3) $g: Y \to Y$ が $gu = u$ を満たせば、$g$ は同型
+
+$v: Y \to Z$ が sink morphism とは、以下の条件を満たすことをいう
+(1) $v$ は retraction ではない
+(2) $f: W \to Z$ が retraction でないならば、$W \to Y$ が存在して
+
+$$
+\begin{array}{ccc}
+  Y &\to& Z \\
+  & \nwarrow & \uparrow \\
+  && W
+\end{array}
+$$
+
+${}$(3) $g: Y \to Y$ が $v = vg$ を満たせば、$g$ は同型
+
+[Lem]
+$u: X \to Y$ が source morphism ならば、$X$ は直既約。また、$v: Y \to Z$ が sink morphism ならば、$Z$ は直既約
+
+後半のみ示す。$v$ は retraction ではないから、$Z \ne 0$。非自明な分解 $Z = Z_1 \oplus Z_2$ があると仮定する。$i_1: Z_1 \to Z$ は retraction ではないから、$g_1: Z_1 \to Y$ が存在して、$i_1 = vg_1$。$g_2: Z_2 \to Y$ も同様に取れば、$\mathrm{id}_Z = (i_1, i_2) = v \circ (g_1, g_2)$。よって、$v$ が retraction になって矛盾する
+
+$C$ が source morphism を持つとは、任意の直既約な $X$ に対して、source morphism $X \to Y$ が存在することをいう。$C$ が sink morphism を持つとは、任意の直既約な $Z$ に対して、sink morphism $Y \to Z$ が存在することをいう
+
+[Prop]
+$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ が AR 三角ならば、$u$ は source morphism かつ $v$ は sink morphism。逆に、source morphism $X \to Y$ は AR 三角 $X \to Y \to Z \to X[1]$ に延長でき、sink morphism $Y \to Z$ は AR 三角 $X \to Y \to Z \to X[1]$ に延長できる
+
+前半は容易。後半を sink morphism に関して示す。まず、特三角 $X \to Y \to Z \to X[1]$ をとる。$X$ が直既約を示せば良い。$X = X_1 \oplus X_2$ とする。$w = \begin{pmatrix} w_1 \\ w_2 \end{pmatrix}: Z \to X_1[1] \oplus X_2[1]$ とする。$w \ne 0$ だから、$w_1 \ne 0$ として良い。特三角 $X_1 \xrightarrow{u_1} Y' \xrightarrow{v_1} Z \xrightarrow{w_1} X_1[1]$ をとる。$v_1$ は retraction ではないから
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  && \uparrow && \parallel && \\
+  X_1 &\to& Y' &\to& Z &\xrightarrow{w_1}& X_1[1] \\
+  &&&& \parallel && \uparrow{\scriptsize{p_1[1]}} \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+延長すれば
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \uparrow{\scriptsize{f}} && \uparrow{\scriptsize{g}} && \parallel && \uparrow{\scriptsize{f[1]}} \\
+  X_1 &\to& Y' &\to& Z &\xrightarrow{w_1}& X_1[1] \\
+  \uparrow{\scriptsize{p_1}} && \uparrow{\scriptsize{g'}}　&& \parallel && \uparrow{\scriptsize{p_1[1]}} \\
+  X &\to& Y &\to& Z &\to& X[1]
+\end{array}
+$$
+
+$v = vgg'$ だから、$gg'$ は同型。よって、$fp_1$ も同型であり、$X_2 = 0$
+
+# 中山関手
+
+$k$: 体
+$A$: 有限次元 $k$ 代数
+
+$D \coloneqq \mathrm{Hom}_k(-, k): A\text{--}\mathrm{mod} \to \mathrm{mod}\text{--}A$
+$\mathrm{Hom}_k(-, k): \mathrm{mod}\text{--}A \to A\text{--}\mathrm{mod}$ も $D$ で表す
+
+[Lem]
+$D$ は射影加群を単射加群に写す
+
+$P$ を射影的 $A$ 加群とする。$\mathrm{Hom}_A(-, \mathrm{Hom}_k(P, k)) \simeq \mathrm{Hom}_k(- \otimes_A P, k)$ が完全関手なことから従う
+
+[Lem]
+$D^2: A\text{--}\mathrm{mod} \to A\text{--}\mathrm{mod}$ は $\mathrm{id}_{A\text{--}\mathrm{mod}}$ と自然同型
+
+$M \in A\text{--}\mathrm{mod}$ とする。$M \ni x \xmapsto{\sim} (\varphi \mapsto \varphi(x)) \in D^2(M)$
+
+[Lem]
+$A$ 加群 $I$ に対して、$I$ が有限単射加群 $\Leftrightarrow$ $D(A)^n$ の直和因子
+
+$\Rightarrow$ を示す。全射 $A_A^n \to D(I)$ をとる。$I \simeq D^2(I) \to D(A)^n$ は単射。$I$ は単射的だから、$I$ は $D(A)^n$ の直和因子
+
+[Lem]
+$D$ は有限単射加群を有限射影加群に写す
+
+$D^2(A) = A$ が有限射影加群になることから従う
+
+$\nu \coloneqq D(\mathrm{Hom}_A(-, A)): A\text{--}\mathrm{mod} \to A\text{--}\mathrm{mod}$
+$\mathrm{Hom}_A(M, A)$ は $fa \coloneqq f(\cdot)a$ で右 $A$ 加群とみなす
+
+[Lem]
+$\nu$ は有限射影加群を有限単射加群に写す
+
+$\nu(A) = D(A)$ が有限単射加群になることから従う
+
+$\nu^{-1} \coloneqq \mathrm{Hom}_A(D(A), -): A\text{--}\mathrm{mod} \to A\text{--}\mathrm{mod}$
+
+[Lem]
+$\nu^{-1}$ は有限単射加群を有限射影加群に写す
+
+$\nu^{-1}(D(A)) = \mathrm{Hom}_A(D(A), \mathrm{Hom}_k(A, k)) \simeq \mathrm{Hom}_k(A \otimes_A D(A), k) = D^2(A) \simeq A$ が有限射影加群になることから従う
+
+[Lem]
+$t_M: D(A) \otimes_A M \ni \varphi \otimes x \mapsto (u \mapsto \varphi(u(x))) \in D(\mathrm{Hom}_A(M, A)) = \nu(M)$ は自然同型
+
+$t_M$ が同型になることを示す。$t_R$ は同型。よって、$t_{R^n}$ も同型。$M \in A\text{--}\mathrm{mod}$ とする。完全列 $A^n \to A^m \to M \to 0$ が存在する
+
+$$
+\begin{array}{ccccccc}
+  D(A)^n &\to& D(A)^m &\to& D(A) \otimes_A M &\to& 0 \\
+  \parallel && \parallel && \downarrow{\scriptsize{t_M}} && \\
+  D(A)^n &\to& D(A)^m &\to& \nu(M) &\to& 0
+\end{array}
+$$
+
+よって、$t_M$ は同型
+
+[Lem]
+$M, N \in A\text{--}\mathrm{mod}$ に対して
+
+$$
+\mathrm{Hom}_A(\nu(M), N) \simeq \mathrm{Hom}_A(M, \nu^{-1}(N))
+$$
+
+$$
+\begin{aligned}
+  \mathrm{Hom}_A(\nu(M), N) &\simeq \mathrm{Hom}_A(D(A) \otimes_A M, N) \\
+  &\simeq \mathrm{Hom}_A(M, \mathrm{Hom}_A(D(A), N)) \\
+  &\simeq \mathrm{Hom}_A(M, \nu^{-1}(N))
+\end{aligned}
+$$
+
+[Prop]
+自然変換
+
+$$
+\begin{aligned}
+  &\eta_M: M \ni \\
+  &\qquad x \mapsto (\varphi \mapsto (u \mapsto \varphi(u(x)))) \\
+  &\in \mathrm{Hom}_A(D(A), D(\mathrm{Hom}_A(M, A))) = \nu^{-1}(\nu(M))
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+  &\varepsilon_M: \nu(\nu^{-1}(M)) = D(A) \otimes_A \mathrm{Hom}_A(D(A), M) \ni \\
+  &\qquad \varphi \otimes f \mapsto f(\varphi) \\
+  &\in M
+\end{aligned}
+$$
+
+があるが、有限射影加群 $P$ に対して
+
+$$
+\eta_P: P \xrightarrow{\sim} \nu^{-1}(\nu(P))
+$$
+
+また、有限単射加群 $I$ に対して
+
+$$
+\varepsilon_I: \nu(\nu^{-1}(I)) \xrightarrow{\sim} I
+$$
+
+$\nu^{-1}(\nu(A)) \simeq \nu^{-1}(D(A)) \simeq A$, $\nu(\nu^{-1}(D(A))) \simeq \nu(A) \simeq D(A)$ から従う
+
+# 中山同型
+
+$A\text{--}\mathrm{mod} \times (A\text{--}\mathrm{mod})^\mathrm{op} \to k\text{--}\mathrm{mod}$ の自然変換
+
+$$
+\alpha: D(\mathrm{Hom}_A(N, M)) \to \mathrm{Hom}_k(\mathrm{Hom}_A(N, A) \otimes_A M, k) \simeq \mathrm{Hom}_A(M, \nu(N))
+$$
+
+を
+
+$$
+\alpha_{N, M}(\varphi)(u \otimes m) \coloneqq \varphi(n \mapsto u(n)m)
+$$
+
+で定義する。有限射影加群 $P$ と $M \in A\text{--}\mathrm{mod}$ に対して、$\alpha_{P, M}$ は同型
+
+$\alpha_{A, M}: D(M) \to D(M)$ が同型なことから従う
+
+# $K^b(R)$ 内での射影分解
+
+$R$: 単位的環
+$d \coloneqq \mathrm{gl. dim} R < \infty$
+$M \in K^b(R)$ に対して、射影加群からなる $P \in K^b(R)$ と擬同型 $P \to M$ が存在する
+
+$M^n = 0 \ (n < a \text{ or } b < n)$ とする。$Q^n = 0 \ (b < n)$ を満たす $Q \in K^-(R)$ と擬同型 $Q \to M$ が存在する
+
+$$
+P \coloneqq \mathrm{smt}^{\ge a - d}(Q) = (\cdots \to 0 \to \mathrm{Coker}(Q^{a - d - 1} \to Q^{a - d}) \to Q^{a - d + 1} \to \cdots)
+$$
+
+とする。$P \to X$ が誘導され、擬同型。あとは、$P^{a - d}$ が射影的なことを示せば良い。完全列
+
+$$
+0 \to P^{a - d} \to Q^{a - d + 1} \to \cdots \to Q^a \to C \to 0
+$$
+
+がある。射影分解を補って
+
+$$
+\begin{array}{ccccccc}
+  & 0 &&&& 0 & \\
+  && \searrow && \nearrow && \\
+  &&& P^{a - d} &&& \\
+  && \nearrow && \searrow && \\
+  \tilde{Q}^{a - d - 2} \to \tilde{Q}^{a - d - 1} \to & \tilde{Q}^{a - d} && \to && \tilde{Q}^{a - d + 1} & \to \cdots \to \tilde{Q}^a \to C \to 0
+\end{array}
+$$
+
+任意の $N$ に対して
+
+$$
+\begin{aligned}
+  \mathrm{Ext}^1(P^{a - d}, N) &= H^{-1}(\mathrm{Hom}_R(\tilde{Q}_{a - d + \cdot}, N)) \\
+  &= H^{-d - 1}(\mathrm{Hom}_R(\tilde{Q}_{a + \cdot}, N)) \\
+  &= \mathrm{Ext}^{d + 1}(C, N) \\
+  &= 0
+\end{aligned}
+$$
+
+よって、$P^{a - d}$ は射影加群
+
+$P$ は $P^n = 0 \ (n < a - d \text{ or } b < n)$ を満たす
+
+# $D^b(A)$ が AR 三角を持つこと
+
+$k$: 体
+$A$: 有限次元 $k$ 代数
+
