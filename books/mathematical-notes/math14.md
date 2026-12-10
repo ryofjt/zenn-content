@@ -1181,9 +1181,9 @@ https://zenn.dev/link/comments/f778090281ce66
 
 $A$: Abel 圏
 
-$I \in C^\star(A)$ が $K$-injective とは、任意の acyclic (= 完全) な $N \in C^\star(A)$ に対して、$\mathrm{Hom}^\cdot_A(N, I) \in C^\star(\mathsf{Ab})$ も acyclic になることをいう。$P \in C^\star(A)$ が $K$-projective とは、任意の acyclic (= 完全) な $N \in C^\star(A)$ に対して、$\mathrm{Hom}^\cdot_A(P, N) \in C^\star(\mathsf{Ab})$ も acyclic になることをいう
+$I \in K^\star(A)$ が $K$-injective とは、任意の acyclic (= 完全) な $N \in K^\star(A)$ に対して、$\mathrm{Hom}_{K^\star(A)}(N, I) = 0$ が成り立つことをいう。$P \in K^\star(A)$ が $K$-projective とは、任意の acyclic な $N \in K^\star(A)$ に対して、$\mathrm{Hom}_{K^\star(A)}(P, N) = 0$ が成り立つことをいう
 
-$I \in C^\star(A)$ が $K$-injective なことと、任意の $M \in K^\star(A)$ に対して
+$I \in K^\star(A)$ が $K$-injective なことと、任意の $M \in K^\star(A)$ に対して
 
 $$
 \mathrm{Hom}_{K^\star(A)}(M, I) \to \mathrm{Hom}_{D^\star(A)}(M, I)
@@ -1191,6 +1191,316 @@ $$
 
 が同型なことは同値
 
+$K^\star(A)_\mathrm{inj} \subset K^\star(A)$ を $K$-injective な対象からなる充満部分圏とする。$K^\star(A)_\mathrm{inj} \subset K^\star(A)$ は充満三角部分圏であり、$K^\star(A)_\mathrm{inj} \to D^\star(A)$ は忠実充満な三角関手
 
-$I \in C^\star(A)$ が下に有界で、単射的対象からなるならば、$K$-injective。また、$P \in C^\star(A)$ が上に有界で、射影的対象からなるならば、$K$-projective
+$I \in K^\star(A)$ が下に有界で、単射的対象からなるならば、$K$-injective。また、$P \in K^\star(A)$ が上に有界で、射影的対象からなるならば、$K$-projective
 
+$K^\star(A)$ が充分 $K$-injective な対象を持つとは、任意の $M \in K^\star(A)$ に対して、$K$-injective な対象 $I \in K^\star(A)$ と擬同型 $M \to I$ が存在することをいう。$K^\star(A)$ が充分 $K$-injective な対象を持てば、$K^\star(A)_\mathrm{inj} \to D^\star(A)$ は三角圏の圏同値。$A$ が充分単射的対象を持てば、任意の $M \in K^+(A)$ に対して、単射的対象からなる $I \in K^+(A)$ と擬同型 $M \to I$ が存在する。特に、$K^+(A)$ は充分 $K$-injective な対象を持つ
+
+$K^\star(A)$ は充分 $K$-injective な対象を持つとする。三角関手 $K^\star(A) \to E$ に対して、三角関手 $RF: D^\star(A) \to E$ と三角関手の自然変換 $\theta: F \to RF \circ Q$ で普遍的なものが存在する。ただし、$Q: K^\star(A) \to D^\star(A)$
+
+任意の $M \in K^\star(A)$ に対して、$K$-injective な対象 $I(M) \in K^\star(A)$ と擬同型 $\iota(M): M \to I(M)$ を固定する。Resolution functor $I: K^\star(A) \to K^\star(A)_\mathrm{inj}$ は三角関手であり、$\iota$ は $\mathrm{id}_{K^\star(A)}$ から $K^\star(A) \xrightarrow{I} K^\star(A)_\mathrm{inj} \subset K^\star(A)$ への三角関手の自然変換。$I$ は擬同型を同型に写すから、三角関手 $\tilde{I}: D^\star(A) \to K^\star(A)_\mathrm{inj}$ が誘導される。$\tilde{I}$ は $K^\star(A)_\mathrm{inj} \subset K^\star(A) \to D^\star(A)$ の逆関手。$RF$ を $D^\star(A) \xrightarrow{\tilde{I}} K^\star(A)_\mathrm{inj} \subset K^\star(A) \to E$ で定義し、$\theta = F\iota$ とすれば良い
+
+# 単射的対象からなるが $K$-injective でない複体の例
+
+$k$: 体
+$A = k[x] / (x^2)$ は有限次元 Frobenius $k$ 代数
+
+$$
+N \coloneqq (\cdots \xrightarrow{x \cdot} A \xrightarrow{x \cdot} A \xrightarrow{x \cdot} \cdots) \in K(A)
+$$
+
+は単射的かつ射影的な対象からなる acyclic な複体。$\mathrm{id}_N \not\sim 0$ だから $\mathrm{Hom}_{K(A)}(N, N) \ne 0$。よって、$N$ は $K$-injective でも $K$-projective でもない
+
+# 短完全列から誘導される特三角
+
+https://zenn.dev/link/comments/0519ac1d2cb350
+
+$A$: Abel 圏
+$A$ が充分単射的対象を持つことや充分射影的対象を持つことは適宜仮定する
+
+$0 \to L \xrightarrow{\alpha} M \to N \to 0$: $C(A)$ の短完全列
+$q: \mathrm{cone}(\alpha) \to N$ を
+
+$$
+\mathrm{cone}(\alpha)^\cdot = M^\cdot \oplus L^{\cdot + 1} \to M^\cdot \to N^\cdot
+$$
+
+で定義する。蛇の補題のような議論で $q$ が擬同型なことがわかる。よって
+
+$$
+L \to M \to N \xrightarrow{\delta \coloneqq Q(\mathrm{cone}(\alpha) \to L[1])Q(q)^{-1}} L[1]
+$$
+
+は $D(A)$ の特三角。$\delta$ は $H^\cdot(\delta): H^\cdot(N) \to H^{\cdot + 1}(L)$ を誘導するが、通常の長完全列の連結準同型の $-1$ 倍に一致する
+
+$X, Y \in K(A)$
+$X$ は上に有界とし、$K$-projective な $P$ と擬同型 $P \to X$ をとる
+
+$$
+\begin{aligned}
+  \mathrm{Hom}_{D(A)}(X, Y[i]) &\simeq \mathrm{Hom}_{D(A)}(P, Y[i]) \\
+  &\simeq \mathrm{Hom}_{K(A)}(P, Y[i]) \\
+  &\simeq H^0(\mathrm{Hom}^\cdot_A(P, Y[i])) \\
+  &\simeq H^i(\mathrm{Hom}^\cdot_A(P, Y)) \\
+  &\simeq \mathrm{Ext}_A^i(X, Y)
+\end{aligned}
+$$
+
+$N, L \in A$
+集合 $E(N, L)$ を $E(N, L) \coloneqq \{ 0 \to L \to M \to N \to 0 \} / \sim$ で定義する
+
+$$
+\Phi: E(N, L) \to \mathrm{Hom}_{D(A)}(N, L[1]) \simeq \mathrm{Ext}_A^1(N, L)
+$$
+
+は同型
+
+$\Psi: \mathrm{Hom}_{D(A)}(N, L[1]) \to E(N, L)$ を定義する。$w \in \mathrm{Hom}_{D(A)}(N, L[1])$ とする。特三角 $L \to M \to N \xrightarrow{w} L[1]$ に延長できる。$H^0(-)$ を取れば、$\Psi(w) \coloneqq (0 \to L \to H^0(M) \to N \to 0)$ ができる。$\Psi \circ \Phi = 1$ は明らか。$\Phi \circ \Psi = 1$ は $A$ とコホモロジーが $0$ 次に集中した複体のなす $D(A)$ の充満部分圏が圏同値なことから従う
+
+# Krull–Schmidt 圏
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#krull%E2%80%93schmidt-%E3%81%AE%E5%AE%9A%E7%90%86
+
+加法圏 $A$ が Krull–Schmidt 圏とは、任意の $X \in A$ が分解 $X = X_1 \oplus \cdots \oplus X_n$ で $\mathrm{End}_A(X_i)$ が局所環になるものを持つことをいう
+
+$X$ が直既約 $\Leftrightarrow$ $\mathrm{End}_A(X)$ が局所環
+$\Leftarrow$ は任意の加法圏で成り立つことに注意
+
+[Krull–Schmidt–Azumaya の定理]
+$A$: 加法圏
+$M \in A$
+
+$$
+M = N_1 \oplus \cdots \oplus N_n = L_1 \oplus \cdots \oplus L_l
+$$
+
+を有限直和への 2 通りの分解とする。$\mathrm{End}_A(N_i), \mathrm{End}_A(L_j)$ が局所環とすると、$n = l$ かつ $\sigma \in \mathfrak{S}_n$ が存在して
+
+$$
+M = N_1 \oplus \cdots \oplus N_i \oplus L_{\sigma(i + 1)} \oplus \cdots \oplus L_{\sigma(n)}
+$$
+
+単なる同型ではなく $M$ での内部直和として等号で成り立つことに注意する
+
+$R \coloneqq \mathrm{End}_A(M)$ とする。加法的関手 $F \coloneqq \mathrm{Hom}(M, -): A \to \mathrm{Mod}\text{--}R$ を考える。$X, Y \in A$ に対して、$X$ が $M$ の直和因子ならば
+
+$$
+F: \mathrm{Hom}_A(X, Y) \to \mathrm{Hom}_R(F(X), F(Y))
+$$
+
+は全単射を示す。$i: X \to M$, $p: M \to X$ とする。$F(f)(p) \circ i = f$ だから単射。また、任意の $\varphi \in \mathrm{Hom}_R(F(X), F(Y))$ に対して、$\varphi(p) \circ i: X \to Y$ を考えれば、任意の $a: M \to X$ に対して
+
+$$
+F(\varphi(p) \circ i)(a) = \varphi(p) \circ (i \circ a) = \varphi(p \circ i \circ a) = \varphi(a)
+$$
+
+$\mathrm{End}_R(F(N_i)) \simeq \mathrm{End}_A(N_i), \mathrm{End}_R(F(L_j)) \simeq \mathrm{End}_A(L_j)$ は局所環。$R$ 加群に関する Krull–Schmidt–Azumaya の定理から、$n = l$ かつ $\sigma \in \mathfrak{S}_n$ が存在して
+
+$$
+F(M) = F(N_1) \oplus \cdots \oplus F(N_i) \oplus F(L_{\sigma(i + 1)}) \oplus \cdots \oplus F(L_{\sigma(n)})
+$$
+
+よって、$M = N_1 \oplus \cdots \oplus N_i \oplus L_{\sigma(i + 1)} \oplus \cdots \oplus L_{\sigma(n)}$
+
+Krull–Schmidt 圏において、直既約分解の一意性が成り立つ
+
+$k$: 体
+$k$ 線形圏 $C$ が Hom-finite とは、任意の $X, Y \in C$ に対して、$\mathrm{dim}_k \mathrm{Hom}_C(X, Y) < \infty$ が成り立つことをいう
+
+Hom-finite な $k$ 線形圏 $C$ に対して、直既約な $X \in C$ の $\mathrm{End}_C(X)$ が局所環ならば、Krull–Schmidt 圏
+
+任意の $M \in C$ が直既約分解を持つことを示せば良い。$\mathrm{dim}_k \mathrm{End}_C(X)$ に関する帰納法を使えば良い
+
+$0$ でない左 Artin 環 $R$ の冪等元が $0$ と $1$ のみならば、$R$ は局所環
+
+${}_RR$ は長さ有限かつ直既約だから、$\mathrm{End}_R({}_RR) \simeq R^\mathrm{op}$ は局所環
+
+$k$: 体
+$A$: 有限次元 $k$ 代数
+有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$K^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏
+
+Hom-finite なことは明らか。$X \in K^b(A\text{--}\mathrm{mod})$ は直既約とする。$\bar{e} \in \mathrm{End}_{K^b(A\text{--}\mathrm{mod})}(X) = \mathrm{End}_{C^b(A\text{--}\mathrm{mod})}(X) / \sim$ は冪等とする
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E7%9B%B4%E6%97%A2%E7%B4%84%E5%8A%A0%E7%BE%A4
+
+Fitting lemma から、$C^b(A\text{--}\mathrm{mod})$ 内で $X = \mathrm{Im}(e^n) \oplus \mathrm{Ker}(e^n)$。$X$ は $K^b(A\text{--}\mathrm{mod})$ 内で直既約だから、$\bar{e}$ は同型または $0$
+
+と同様の証明で $\mathrm{End}_{K^b(A\text{--}\mathrm{mod})}(X)$ が局所環になることがわかる
+
+$k$: 体
+$A$: 有限次元 $k$ 代数
+有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$D^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏
+
+まず、Hom-finite を示す。$X, Y \in D^b(A\text{--}\mathrm{mod})$ とする。$A\text{--}\mathrm{mod}$ は充分射影的対象を持つから、$K$-projective な $P \in K^-(A\text{--}\mathrm{mod})$ と擬同型 $P \to X$ が存在する。$\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y) \simeq \mathrm{Hom}_{D^-(A\text{--}\mathrm{mod})}(X, Y) \simeq \mathrm{Hom}_{K^-(A\text{--}\mathrm{mod})}(P, Y)$ から従う
+
+$M \in C(A\text{--}\mathrm{mod})$ が $J(A)$-minimal とは、$d(M^n) \subset J(A)M^{n + 1}$ が成り立つことと定義する
+
+$M \in C(A\text{--}\mathrm{mod})$ が $J(A)$-minimal ならば、両側イデアル $I(M) \coloneqq \{ f \sim 0 \} \subset \mathrm{End}_{C(A\text{--}\mathrm{mod})}(M)$ は冪零
+
+$J(A)$ が冪零なことから従う
+
+$P \in C^-(A\text{--}\mathrm{mod})$ は射影加群からなるとする。$J(A)$-minimal な $Q \in C^-(A\text{--}\mathrm{mod})$ と可縮な $N \in C^-(A\text{--}\mathrm{mod})$ が存在して、$P \simeq Q \oplus N$。特に、$Q$ は射影加群からなり、$K^-(A\text{--}\mathrm{mod})$ 内で $P \simeq Q$
+
+$P^n = 0 \ (n > 0)$ として良い。$Q_0 \coloneqq P$ とする。$Q_k \in C^-(A\text{--}\mathrm{mod}) \ (k < 0)$ を
+
+$$
+Q_{k + 1} \simeq Q_k \oplus (\cdots 0 \to \overset{k}{N_k} = \overset{k + 1}{N_k} \to 0 \cdots)
+$$
+
+かつ $d(Q_k^j) \subset J(A)Q_k^{j + 1} \ (j \ge k)$ が成り立つように構成する。$Q_k \ (k \le 0)$ まで構成できたとする。$Q_k^k = R_1 \oplus \cdots \oplus R_l$ と PIM に分解する。$\bar{d}_1: Q_k^{k - 1} \xrightarrow{d} Q_k^k \to R_1 / J(A)R_1$ が $0$ でないとする。$R_1 / J(A)R_1$ は単純だから、$\bar{d}_1$ は全射。$d_1: Q_k^{k - 1} \xrightarrow{d} Q_k^k \to R_1$ とすると、$\mathrm{Im}d_1 + J(A)R_1 = R_1$ だから $R_1 / \mathrm{Im}d_1 = J(A)(R_1 / \mathrm{Im}d_1)$。よって、中山の補題から $R_1 / \mathrm{Im}d_1 = 0$ となり、$d_1: Q_k^{k - 1} \to R_1$ は全射。$R_1$ は射影加群だから、section $s: R_1 \to Q_k^{k - 1}$ が取れる
+
+$$
+\begin{aligned}
+  Q_k &= (\cdots \to 0 \to \overset{k - 1}{s(R_1)} \xrightarrow{\sim} \overset{k}{d(s(R_1))} \to 0 \to \cdots) \\
+  &\qquad \oplus (\cdots \to Q_k^{k - 2} \to \mathrm{Ker}d_1 \to \bigoplus_{i \ne 1} R_i \to Q_k^{k + 1} \to \cdots)
+\end{aligned}
+$$
+
+この操作を繰り返せば良い
+
+[$D^b(A\text{--}\mathrm{mod})$ が Krull–Schmidt なことの証明]
+$X \in D^b$ は直既約とする。$\mathrm{End}_{D^b}(X)$ が局所環を示せば良い。射影加群からなる $P \in C^-$ と擬同型 $P \to X$ をとる。$P$ は $J(A)$-minimal として良い。$P$ は $K^-$ 内で直既約なことを示す。$K^-$ 内で $P = A \oplus B$ とする。ある $N$ が存在して、$A \to \mathrm{smt}^{\ge -N} A$, $B \to \mathrm{smt}^{\ge -N} B$ は擬同型。$X$ は $D^b$ 内で直既約だから、$D^b$ 内で $\mathrm{smt}^{\ge -N} A = 0$ or $\mathrm{smt}^{\ge -N} B = 0$。$\mathrm{smt}^{\ge -N} A = 0$ とする。$A$ は acyclic だが、$K$-projective だから、$\mathrm{Hom}_{K^-}(A, A) = \mathrm{Hom}_{D^-}(A, A) = 0$。よって、$K^-$ 内で $A = 0$。$\mathrm{End}_{D^b}(X) \simeq \mathrm{End}_{D^-}(P) \simeq \mathrm{End}_{K^-}(P)$ が局所環を示せば良い。$\bar{e} \in \mathrm{End}_{K^-}(P) = \mathrm{End}_{C^-}(P) / I(P)$ は冪等とする
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E5%86%AA%E7%AD%89%E5%85%83
+
+$I(P)$ は冪零な両側イデアルだから、$\bar{e}$ の持ち上げ $e \in \mathrm{End}_{C^-}(P)$ で冪等なものが存在する。$P$ は $K^-$ 内で直既約だから、$\bar{e} = 0$ or $\bar{e} = 1$
+
+[おまけ]
+$M \in C(A\text{--}\mathrm{mod})$ は $J(A)$-minimal とする。$f: M \to M$ がホモトピー同値ならば、$f$ は $C(A\text{--}\mathrm{mod})$ の同型
+
+$g: M \to M$ と $u, v \in I(M)$ が存在して、$fg = 1 - u$ かつ $gf = 1 - v$。$u, v$ が冪零なことから従う
+
+# $\mathrm{rad}_A(X, Y)$
+
+$A$: 加法圏
+
+[Lem]
+$a: X \to Y$, $b: Y \to X$ に対して、$1 - ab$ が可逆ならば、$1 - ba$ も可逆
+
+$u \coloneqq (1 - ab)^{-1}$ とする。$v \coloneqq 1 + bua$ とすると、$v(1 - ba) = (1 - ba)v = 1$
+
+$X, Y \in A$ に対して
+
+$$
+\begin{aligned}
+  \mathrm{rad}_A(X, Y) &\coloneqq \{ f \in \mathrm{Hom}_A(X, Y) \mid \forall s \in \mathrm{Hom}_A(Y, X), 1 - sf \text{ が可逆} \} \\
+  &= \{ f \in \mathrm{Hom}_A(X, Y) \mid \forall r \in \mathrm{Hom}_A(Y, X), 1 - fr \text{ が可逆} \}
+\end{aligned}
+$$
+
+と定義する
+
+以下が成り立つ
+(A) $\mathrm{rad}_A(X, Y) \subset \mathrm{Hom}_A(X, Y)$ は部分群
+(B) $f \in \mathrm{rad}_A(X, Y)$, $g: X' \to X$, $h: Y \to Y'$ とすると、$hfg \in \mathrm{rad}_A(X', Y')$
+(C) $f \in \mathrm{Hom}_A(\bigoplus_j Y_j, \bigoplus_i X_i)$ に対して、$f \in \mathrm{rad}_A(\bigoplus_j Y_j, \bigoplus_i X_i)$ $\Leftrightarrow$ $f_{ij} \in \mathrm{rad}_A(Y_j, X_i)$
+
+(A) $f_1, f_2 \in \mathrm{rad}_A(X, Y)$ とすると、任意の $s: Y \to X$ に対して
+
+$$
+1 - s(f_1 + f_2) = (1 - sf_1)(1 - (1 - sf_1)^{-1}sf_2)
+$$
+
+${}$(B) 任意の $s: Y' \to X'$ に対して、$1 - shfg$ が可逆 $\Leftrightarrow$ $1 - gshf$ が可逆
+
+(C) (A), (B) から従う
+
+以降、$A$ は Krull–Schmidt 圏とする
+
+$X, Y \in A$ が直既約ならば
+
+$$
+\mathrm{rad}_A(X, Y) = \{ f \in \mathrm{Hom}_A(X, Y) \mid f \text{ は同型でない} \}
+$$
+
+$f \in \mathrm{Hom}_A(X, Y)$ が同型ならば、$f \not\in \mathrm{rad}_A(X, Y)$。$f \not\in \mathrm{rad}_A(X, Y)$ とする。ある $s: Y \to X$ が存在して、$1 - sf$ は可逆でない。$\mathrm{End}_A(X)$ は局所環だから、$sf$ は可逆。$t \coloneqq (sf)^{-1}s$ とする。$tf = 1$。$ft$ は冪等。$Y$ は直既約だから、$ft = 1$ or $ft = 0$。$ft = 0$ と仮定すると、$1 = tftf = 0$ となって矛盾する
+
+$X = \bigoplus_i X_i$, $Y = \bigoplus_j Y_j$ を直既約分解とする。$f: Y \to X$ に対して、$f \in \mathrm{rad}_A(X, Y)$ $\Leftrightarrow$ 全ての $f_{ij}$ が同型でない
+
+$X$ は直既約で、$Y = \bigoplus_j Y_j$ を直既約分解とする。$f: Y \to X$ が retraction $\Leftrightarrow$ ある $f_j$ が同型。特に、$f \not\in \mathrm{rad}_A(Y, X)$ とも同値
+
+$\Leftarrow$ は容易。$f: Y \to X$ は retraction とする。ある $s: X \to Y$ が存在して、$fs = 1$。$\sum_j f_j s_j = 1$ だから、ある $j_0$ が存在して、$f_{j_0} s_{j_0}$ は同型。上と同じ議論で、$f_{j_0}$ は同型になる
+
+$Z$ は直既約で、$Y = \bigoplus_j Y_j$ を直既約分解とする。$f: Z \to Y$ が section $\Leftrightarrow$ ある $f_j$ が同型。特に、$f \not\in \mathrm{rad}_A(Z, Y)$ とも同値
+
+# Auslander-Reiten 三角
+
+$k$: 体
+$C$: Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏 (シフト関手 $T$ は $k$ 線形関手とする)
+
+分裂三角の特徴付けから、retraction は $X \oplus Y \to X$ と section は $Y \to X \oplus Y$ と同型
+
+特三角 $X \to Y \to Z \xrightarrow{w} X[1]$ が AR 三角とは、以下の (AR1) 〜 (AR3) を満たすことをいう
+
+(AR1) $X, Z$ は直既約
+(AR2) $w \ne 0$ ($\Leftrightarrow$ 分裂三角でない)
+(AR3) $W \to Z$ が retraction でないならば、$W \to Y$ が存在して
+
+$$
+\begin{array}{ccc}
+  && W \\
+  & \swarrow & \downarrow \\
+  Y &\to& Z
+\end{array}
+$$
+
+${}$(AR3) は以下の (AR3') と同値
+
+(AR3') $f: W \to Z$ が retraction でないならば、$wf = 0$
+
+$\mathrm{Hom}_C(W, -)$ がコホモロジー的なことから従う
+
+また、(AR3) は以下の (AR3'') とも同値
+
+(AR3'') 任意の直既約な $W$ と同型でない $W \to Z$ に対して、$W \to Y$ が存在して
+
+$$
+\begin{array}{ccc}
+  && W \\
+  & \swarrow & \downarrow \\
+  Y &\to& Z
+\end{array}
+$$
+
+$C$ が AR 三角を持つとは、任意の直既約な $Z \in C$ に対して、AR 三角 $X \to Y \to Z \to X[1]$ が存在することをいう
+
+# AR 三角の双対性
+
+$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ を AR 三角とする。$f: X \to W$ が section でないならば、$Y \to W$ が存在して
+
+$$
+\begin{array}{ccc}
+  X &\to& Y \\
+  \downarrow & \swarrow & \\
+  W &&
+\end{array}
+$$
+
+${}$(MV) から
+
+$$
+\begin{array}{ccccccc}
+  Z[-1] &\xrightarrow{-w[-1]}& X &\to& Y &\to& Z \\
+  \parallel && \downarrow && \downarrow{\scriptsize{h}} && \parallel \\
+  Z[-1] &\xrightarrow{-f \circ w[-1]}& W &\xrightarrow{a}& E &\xrightarrow{b}& Z
+\end{array}
+$$
+
+かつ
+
+$$
+X \to W \oplus Y \xrightarrow{(a, -h)} E \xrightarrow{-w \circ b} X[1]
+$$
+
+は特三角。$\mathrm{Hom}_C(-, W)$ はコホモロジー的だから、$f \circ w[-1] = 0$ を示せば良い。回転すると
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \downarrow && \downarrow{\scriptsize{h}} && \parallel && \downarrow{\scriptsize{f[1]}} \\
+  W &\xrightarrow{a}& E &\xrightarrow{b}& Z &\xrightarrow{f[1] \circ w}& W[1]
+\end{array}
+$$
+
+下の特三角が分裂すること、つまり $b$ が retraction になることを示せば良い。$b$ が retraction でないと仮定する。(AR3) から、$s: E \to Y$ が存在して、$b = vs$。$wb = wvs = 0$ だから、(MV) の特三角が分裂する。よって、$(p, q): W \oplus Y \to X$ が存在して、$pf + qu = \mathrm{id}_X$。$f$ は section ではないから、$pf$ は可逆でない。$\mathrm{End}_C(X)$ は局所環だから、$qu$ は可逆。よって、元の AR 三角も分裂してしまい、矛盾する。よって、$b$ は retraction
