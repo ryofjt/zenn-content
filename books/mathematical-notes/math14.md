@@ -1931,3 +1931,169 @@ $$
 
 は AR 三角
 
+# Basic ring
+
+左 Artin 環 $R$ に対して、$R$ が basic とは、PIM への分解 ${}_RR = \bigoplus_i P_i$ において、$P_i$ が互いに同型でないことをいう
+
+左 Artin 環 $R$ に対して、$R$ が basic なことと $R / J(R)$ が斜体の直積に同型なことは同値
+
+$R = \bigoplus_i P_i = \bigoplus_i Re_i$ と PIM に分解する。$\bar{R} \coloneqq R / J(R)$ とする。$S_i \coloneqq P_i / J(R)P_i = \bar{R}\bar{e}_i$ は $P_i$ に対応する単純加群であり、$P_i \simeq P_j \Leftrightarrow S_i \simeq S_j$。${}_{\bar{R}}\bar{R} = \bigoplus_i S_i = \bar{R}\bar{e}_i$。さらに、Abel 群として $\bar{R} = \bigoplus_{i, j} \bar{e}_iR\bar{e}_j$ と分解する
+
+$$
+\mathrm{Hom}_{\bar{R}}(S_i, S_j) = \mathrm{Hom}_{\bar{R}}(\bar{R}\bar{e}_i, \bar{R}\bar{e}_j) = \bar{e}_i\bar{R}\bar{e}_j
+$$
+
+$\Rightarrow$
+$P_i$ たちは互いに同型でないから、$S_i$ たちも互いに同型でない。よって、$\bar{e}_i\bar{R}\bar{e}_j = 0 \ (i \ne j)$ であり、環として
+
+$$
+\bar{R} = \prod_i \bar{e}_i\bar{R}\bar{e}_i
+$$
+
+と分解する。$\bar{e}_i\bar{R}\bar{e}_i = \mathrm{End}_{\bar{R}}(S_i)$ は斜体
+
+$\Leftarrow$
+$\bar{R}$ の単純加群たちが同型でないことから従う
+
+$R$: 左 Artin 環
+(左 Artin な) basic ring $S$ と圏同値 $R\text{--}\mathrm{Mod} \simeq S\text{--}\mathrm{Mod}$ が存在する
+
+$R = \bigoplus_i Re_i$ を PIM への分解とする。左 $R$ 加群 $Re_i$ たちの同型類の完全代表系 $Re_{i_j}$ を選ぶ。$e \coloneqq \sum_j e_{i_j}$ とする
+
+$$
+\begin{aligned}
+  F &\coloneqq eR \otimes_R -: R\text{--}\mathrm{Mod} \to eRe\text{--}\mathrm{Mod} \\
+  G &\coloneqq Re \otimes_{eRe} -: eRe\text{--}\mathrm{Mod} \to R\text{--}\mathrm{Mod}
+\end{aligned}
+$$
+
+が互いに逆関手なことを示す。両側 $R$ 加群の射 $\mu: Re \otimes_{eRe} eR \to R$ と両側 $eRe$ 加群の射 $\nu: eR \otimes_R Re \to eRe$ が同型なことを示せば良い。まず、$\nu$ に関しては、$eRe \ni x \mapsto x \otimes e = e \otimes x \in eR \otimes_R Re$ が逆写像になる。次に、$\mu$ が同型を示す。まず、$1 \in ReR$ を示す。各 $i_0$ に対して、$e_{i_0} \in ReR$ を示せば良い。$j_0$ と同型 $\varphi: Re_{i_0} \xrightarrow{\sim} Re_{j_0}$ が存在する
+
+$$
+e_{i_0} = \varphi^{-1}(\varphi(e_{i_0})) = \varphi^{-1}(r e_{i_{j_0}} e_{i_{j_0}}) = r e_{i_{j_0}} \varphi^{-1}(e_{i_{j_0}}) \in R e_{i_{j_0}} R \subset ReR
+$$
+
+よって、$1 \in ReR$。分解 $1 = \sum_k r_k e s_k$ を固定する。$R \ni x \mapsto \sum_k x r_k e \otimes e s_k = \sum_k r_k e \otimes e s_k x \in Re \otimes_{eRe} eR$ が逆写像になる。等号だけ示しておく
+
+$$
+\begin{aligned}
+  \sum_k x r_k e \otimes e s_k &= \sum_{k, l} r_l e s_l x r_k e \otimes e s_k \\
+  &= \sum_{k, l} r_l e \otimes e s_l x r_k e s_k \\
+  &= \sum_{k, l} r_l e \otimes e s_l x
+\end{aligned}
+$$
+
+最後に $eRe$ が basic なことを示す。${}_{eRe}eRe = \bigoplus_j eRe_{i_j}$ は PIM への分解。$F(eRe_{i_j}) = Re_{i_j}$ だから、$eRe_{i_j}$ たちは互いに同型でない
+
+# 単位元の直交する原始的冪等元への分解の持ち上げ
+
+$R$: 環
+$I \subset R$: 冪零な両側イデアル
+$\bar{1} = \bar{e}_1 + \cdots + \bar{e}_n$ を $R / I$ 内での単位元の直交する原始的冪等元への分解とする。$\bar{e}_i$ の持ち上げ $e_i \in R$ で、$1 = e_1 + \cdots + e_n$ が $R$ 内での単位元の直交する原始的冪等元への分解になるものが存在する
+
+$n$ に関する帰納法を使う。$n = 0$ の場合は、$I = R$ だから、$I$ が冪零なことから $R = 0$。$n \ge 0$ で成り立つとする。$\bar{e}_1$ の冪等元 $e_1 \in R$ への持ち上げが存在する。$e \coloneqq 1 - e_1$ とする。$eIe \subset eRe$ は冪零で $eRe / eIe = \bar{e}(R / I)\bar{e}$ だから、持ち上げ $e_2, \dots, e_n \in eRe$ で $e = e_2 + \cdots + e_n$ が直交する冪等元への分解になるものが存在する。よって、$1 = e_1 + \cdots + e_n$ も直交する冪等元への分解。あとは、$e_i$ が原始的なことを示せば良い。$e_i = p + q$ と直交する冪等元に分解したとする。$p \in I$ or $q \in I$ が成り立つ。$I$ は冪零だから、$p = 0$ or $q = 0$ が成り立つ
+
+# Quiver
+
+Quiver とは、有向グラフのこと。つまり、集合 $Q_0, Q_1$ と写像 $s: Q_1 \to Q_0$, $e: Q_1 \to Q_0$ の組のこと。Quiver $Q$ が有限とは、$Q_0, Q_1$ が有限集合になっていることをいう
+
+$k$: 体
+
+Quiver $Q$ に対して、単位元を持つとは限らない $k$ 代数 $kQ$ を以下で定義する。$k$ 線形空間としては $Q$ のパス全体で生成される $k$ 線形空間とし、積をパスの結合で定義する。ただし、結合できないパスの積は $0$ とする
+
+$Q_0$ が有限集合なら、$kQ$ は単位的
+
+$R_Q \subset kQ$ を、長さ $1$ 以上のパスたちが張る部分空間とする。$R_Q$ は両側イデアル
+
+イデアル $I \subset kQ$ が admissible とは、ある $N$ が存在して $R_Q^N \subset I \subset R_Q^2$ が成り立つことをいう
+
+Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ に対して、$kQ / I$ は有限次元かつ basic
+
+$kQ / I$ は長さ $N - 1$ 以下のパスで張られるから、有限次元。あとは、basic なことを示せば良い。まず、$J(kQ / I) = R_Q / I$ を示す。$R_Q / I$ は冪零だから、$J(kQ / I) \supset R_Q / I$。一方、$(kQ / I) / (R_Q / I) \simeq kQ / R_Q \simeq k^{Q_0}$ は半単純だから、$J(kQ / I) \subset R_Q / I$。Basic なことも明らか
+
+$k$: 代数閉体
+$A$: basic な有限次元 $k$ 代数
+Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ が存在して、$A \simeq kQ / I$
+
+${}_AA = \bigoplus_{i = 1}^n Ae_i$ を PIM への分解とする。$J \coloneqq J(A)$ とする。$A$ は basic だから
+
+$$
+A / J = \prod_i \bar{e}_i(A / J)\bar{e}_i \simeq \prod_i (e_iAe_i / e_iJe_i)
+$$
+
+$k$ は代数閉体だから、$e_iAe_i / e_iJe_i \simeq k$。よって、$A = \bigoplus_i ke_i \oplus J$。$k$ 線形空間としての分解
+
+$$
+J / J^2 = \bigoplus_{i, j} \bar{e}_i(J / J^2)\bar{e}_j = \bigoplus_{i, j} e_iJe_j / e_iJ^2e_j
+$$
+
+がある。各 $i, j$ に対して、$f^{ij}_1, \dots, f^{ij}_{m_{ij}} \in e_iJe_j$ を $k$ 線形空間 $e_iJe_j / e_iJ^2e_j$ の基底に落ちるように固定する。$x_1, \dots, x_n$ を頂点とし、$x_i$ から $x_j$ に $m_{ij}$ 本の辺 $\alpha^{ij}_1, \dots, \alpha^{ij}_{m_{ij}}$ を生やした quiver を $Q$ とする。単位的 $k$ 代数の射 $\varphi: kQ \to A$ を $\varphi(x_i) = e_i$, $\varphi(\alpha^{ij}_l) \coloneqq f^{ij}_l$ となるように定義できる。
+
+まず、$\varphi$ が全射を示す。$J \subset \mathrm{Im}\varphi$ を示せば良い。$B \coloneqq \bigoplus_{i, j, l} kf^{ij}_l$ とすると、$J = B \oplus J^2$。帰納的に $J^r = B^r + J^{r + 1} \ (r \ge 1)$ を示す。$r \ge 1$ で成り立つとすると
+
+$$
+\begin{aligned}
+  J^{r + 1} &\subset (B^r + J^{r + 1})(B + J^2) \\
+  &\subset B^{r + 1} + B^rJ^2 + J^{r + 1}B + J^{r + 3} \\
+  &\subset B^{r + 1} + J^rJ^2 + J^{r + 1}J + J^{r + 3} \\
+  &\subset B^{r + 1} + J^{r + 2}
+\end{aligned}
+$$
+
+$J^N = 0$ とすると
+
+$$
+J \subset B + B^2 + \cdots + B^{N - 1} \subset \mathrm{Im}\varphi
+$$
+
+あとは、$\mathrm{Ker}\varphi$ が admissible なことを示せば良い。まず、$\varphi(R_Q^N) = \varphi(R_Q)^N \subset J^N = 0$ だから $R_Q^N \subset \mathrm{Ker}\varphi$。$y \in \mathrm{Ker}\varphi$ とする
+
+$$
+y = \sum_i c_i x_i + \sum_{i, j, l} d^{ij}_l \alpha^{ij}_l + y' \quad (c_i, d^{ij}_l \in k, y \in R_Q^2)
+$$
+
+と表示して $\varphi$ を適用すると
+
+$$
+\sum_i c_i e_i + \sum_{i, j, l} d^{ij}_l f^{ij}_l + \varphi(y') = 0
+$$
+
+$\varphi(y') \in J^2$ だから $\mod J$ で見ると $c_i = 0$ であり、さらに $\mod J^2$ で見ると、$d^{ij}_l = 0$
+
+# $(Q, I)$ の表現
+
+$k$: 体
+$Q$: quiver
+$I \subset kQ$: イデアル
+
+$Q$ の $k$ 上の表現とは、各頂点 $x \in Q_0$ に $k$ 線形空間 $M_x$ を対応させ、各辺 $\alpha \in Q_1$ に $k$ 線形写像 $\varphi_\alpha: M_{s(\alpha)} \to M_{e(\alpha)}$ を対応させたもの
+
+$(M_x, \varphi_\alpha), (M'_x, \varphi'_\alpha)$: $Q$ の $k$ 上の表現
+$(M_x, \varphi_\alpha)$ から $(M'_x, \varphi'_\alpha)$ への射とは、各頂点 $x \in Q$ に $k$ 線形写像 $f_x: M_x \to M'_x$ が対応して、各辺 $\alpha \in Q_1$ に対して
+
+$$
+\begin{array}{ccc}
+  M_{s(\alpha)} &\xrightarrow{f_{s(\alpha)}}& M'_{s(\alpha)} \\
+  \downarrow{\scriptsize{\varphi_\alpha}} && \downarrow{\scriptsize{\varphi'_\alpha}} \\
+  M_{e(\alpha)} &\xrightarrow{f_{e(\alpha)}}& M'_{e(\alpha)}
+\end{array}
+$$
+
+が可換になるもの
+
+$I = \bigoplus_{x, y \in Q_0} xIy$ と分解する
+
+$(Q, I)$ の $k$ 上の表現とは、$Q$ の $k$ 上の表現 $(M_x, \varphi_\alpha)$ であって、任意の $x, y \in Q_0$ と $\rho \in xIy$ に対して、$\rho$ から定まる $k$ 線形写像 $\varphi_\rho: M_x \to M_y$ が $0$ になるものをいう
+
+(単位元を持つとは限らない) 右 $kQ$ 加群 $M$ に対して、以下の同値な条件を課す
+(1) $M \cdot kQ = M$
+(2) $M = \bigoplus_{x \in Q_0} Mx$
+
+$\mathrm{Mod}\text{--}kQ \simeq \mathrm{Rep}_k(Q)$
+
+まず、$M$ を右 $kQ$ 加群とする。$x \in Q_0$ に対して、$M_x \coloneqq Mx$ とし、$\alpha \in Q_1$ に対して、$\varphi_\alpha \coloneqq \cdot \alpha: M_{s(\alpha)} \to M_{e(\alpha)}$ とすれば、$Q$ の表現 $(M_x, \varphi_\alpha)$ が定まる
+逆に、$(M_x, \varphi_\alpha)$ を $Q$ の表現とする。$M \coloneqq \bigoplus_{x \in Q_0} M_x$ とし、$\varphi: kQ \to \mathrm{End}_k(M)$ を $\varphi(x) = i_x \circ p_x \ (x \in Q_0)$, $\varphi(\alpha) \coloneqq i_{e(\alpha)} \circ \varphi_\alpha \circ p_{s(\alpha)} \ (\alpha \in Q_1)$ で定めれば、$kQ$ 加群が定まる
+
+$\mathrm{Mod}\text{--}(kQ / I) \simeq \mathrm{Rep}_k(Q, I)$
+
+$\mathrm{Mod}\text{--}(kQ / I)$ と $I$ が $0$ で作用する右 $kQ$ 加群たちがなす $\mathrm{Mod}\text{--}kQ$ の充満部分圏が一致することから従う
