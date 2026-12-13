@@ -1848,8 +1848,86 @@ $$
 
 $P$ は $P^n = 0 \ (n < a - d \text{ or } b < n)$ を満たす
 
-# $D^b(A)$ が AR 三角を持つこと
+# 三角圏の反対圏
+
+$C$: 三角圏
+
+加法圏 $C^\mathrm{op}$ には標準的な三角圏の構造が入る。シフト関手を $T_{C^\mathrm{op}} \coloneqq (T_C^{-1})^\mathrm{op}: C^\mathrm{op} \to C^\mathrm{op}$ とし、$C$ の特三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ (回転すると、$Z[-1] \xrightarrow{-w[-1]} X \xrightarrow{u} Y  \xrightarrow{v} Z$) で
+
+$$
+Z^\mathrm{op} \xrightarrow{v^\mathrm{op}} Y^\mathrm{op} \xrightarrow{u^\mathrm{op}} X^\mathrm{op} \xrightarrow{-(w[-1])^\mathrm{op}} Z^\mathrm{op}[1] = (Z[-1])^\mathrm{op}
+$$
+
+と表せる三角を $C^\mathrm{op}$ の特三角と定義すれば良い
+
+# 関手の整理
 
 $k$: 体
 $A$: 有限次元 $k$ 代数
+
+${}_A\mathcal{P} \subset A\text{--}\mathrm{mod}$: 有限射影加群のなす充満 $k$ 線形部分圏
+${}_A\mathcal{I} \subset A\text{--}\mathrm{mod}$: 有限単射加群のなす充満 $k$ 線形部分圏
+
+$\nu: {}_A\mathcal{P} \ni P \xmapsto{\sim} D(\mathrm{Hom}_A(P, A)) \in {}_A\mathcal{I}$: $k$ 線形圏の同値
+$\alpha_{P, M}: D(\mathrm{Hom}_A(P, M)) \to \mathrm{Hom}_A(M, \nu(P))$: $k$ 線形双関手 ${}_A\mathcal{P} \times (A\text{--}\mathrm{mod})^\mathrm{op} \to k\text{--}\mathrm{mod}$ の自然同型
+
+まず、$D: ({}_A\mathcal{P})^\mathrm{op} \xrightarrow{\sim} \mathcal{I}_A$ は $D: C^b({}_A\mathcal{P})^{\mathrm{op}} \ni P \xmapsto{\sim} \mathrm{Hom}_k^\cdot(P, k) \in C^b(\mathcal{I}_A)$ を誘導する。$\mathrm{Hom}_k^\cdot(P, k)$ の微分は
+
+$$
+(d\varphi)(x) \coloneqq -(-1)^{|\varphi|}\varphi(dx) \quad (\varphi \in \mathrm{Hom}_k^\cdot(P, k))
+$$
+
+なことに注意。$D: K^b({}_A\mathcal{P})^{\mathrm{op}} \ni P \xmapsto{\sim} \mathrm{Hom}_k^\cdot(P, k) \in K^b(\mathcal{I}_A)$ も誘導されるが、$DT^{-1} \xrightarrow{\sim} TD$ を $\mathrm{Hom}^n_k(P[-1], k) = \mathrm{Hom}_k(P^{-n - 1}, k) \xrightarrow{(-1)^n} \mathrm{Hom}_k(P^{-n - 1}, k) = (\mathrm{Hom}^\cdot_k(P, k)[1])^n$ で定義すれば、$k$ 線形三角圏の同値になる
+
+$\nu$ から $\nu: C^b({}_A\mathcal{P}) \ni P \xmapsto{\sim} \mathrm{Hom}_k^\cdot(\mathrm{Hom}_A^\cdot(P, A), k) \in C^b({}_A\mathcal{I})$ が誘導される。さらに、$k$ 線形三角圏の同値 $\nu: K^b({}_A\mathcal{P}) \ni P \xmapsto{\sim} \mathrm{Hom}_k^\cdot(\mathrm{Hom}_A^\cdot(P, A), k) \in K^b({}_A\mathcal{I})$ が誘導される
+
+$\alpha$ から $k$ 双線形関手 $C^b({}_A\mathcal{P}) \times C^b(A\text{--}\mathrm{mod})^\mathrm{op} \to C^b(k\text{--}\mathrm{mod})$ の自然同型 $\alpha_{P, M}: D(\mathrm{Hom}_A^\cdot(P, M)) \xrightarrow{\sim} \mathrm{Hom}_A^\cdot(M, \nu(P))$ が誘導される。$H^0$ をとれば、$k$ 双線形関手 $K^b({}_A\mathcal{P}) \times K^b(A\text{--}\mathrm{mod})^\mathrm{op} \to k\text{--}\mathrm{mod}$ の自然同型 $\alpha_{P, M}: D(\mathrm{Hom}_{K^b(A\text{--}\mathrm{mod})}(P, M)) \xrightarrow{\sim} \mathrm{Hom}_{K^b(A\text{--}\mathrm{mod})}(M, \nu(P))$ が誘導される
+
+以降、$\mathrm{gl. dim} A < \infty$ とする
+
+$$
+K^b({}_A\mathcal{P}) \xrightarrow{\sim} D^b(A\text{--}\mathrm{mod}) \xleftarrow{\sim} K^b({}_A\mathcal{I})
+$$
+
+よって、$k$ 線形三角圏の同値
+
+$$
+\nu: D^b(A\text{--}\mathrm{mod}) \xrightarrow{\sim} D^b(A\text{--}\mathrm{mod})
+$$
+
+と $k$ 双線形関手 $D^b(A\text{--}\mathrm{mod}) \times D^b(A\text{--}\mathrm{mod})^\mathrm{op} \to k\text{--}\mathrm{mod}$ の自然同型
+
+$$
+\alpha_{P, M}: D(\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(P, M)) \xrightarrow{\sim} \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(M, \nu(P))
+$$
+
+が誘導される
+
+# $D^b(A\text{--}\mathrm{mod})$ が AR 三角を持つこと
+
+$k$: 体
+$A$: $\mathrm{gl. dim} A < \infty$ な有限次元 $k$ 代数
+
+$$
+\nu: D^b(A\text{--}\mathrm{mod}) \xrightarrow{\sim} D^b(A\text{--}\mathrm{mod})
+$$
+
+と
+
+$$
+\alpha_{P, M}: D(\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(P, M)) \xrightarrow{\sim} \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(M, \nu(P))
+$$
+
+があった
+
+[Thm]
+$\mathrm{D}^b(A\text{--}\mathrm{mod})$ は AR 三角を持つ
+
+$P \in D^b(A\text{--}\mathrm{mod})$ は直既約とする。$\mathrm{End}_{D^b(A\text{--}\mathrm{mod})}(P)$ は局所環だが、$\varphi \in D(\mathrm{End}_{D^b(A\text{--}\mathrm{mod})}(P)) \setminus \{0\}$ を極大イデアル上で消えるように取る。$\alpha_{P, P}(\varphi): P \to \nu(P)$ は $0$ でない。$D^b(A\text{--}\mathrm{mod})$ の射 $f: W \to P$ は retraction でないとする。任意の $g: P \to W$ に対して、$f \circ g$ は同型でないから $\mathrm{End}_{D^b(A\text{--}\mathrm{mod})}(P)$ の極大イデアルに入る。$\alpha$ の自然性から $\alpha_{P, P}(\varphi) \circ f = \alpha_{P, W}(g \mapsto \varphi(f \circ g)) = 0$。よって、特三角
+
+$$
+\nu(P)[-1] \to C \to P \xrightarrow{\alpha_{P, P}(\varphi)} \nu(P)
+$$
+
+は AR 三角
 
