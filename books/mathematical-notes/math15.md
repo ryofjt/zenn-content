@@ -2,16 +2,16 @@
 title: "math15"
 ---
 
-# Krull–Schmidt 圏
+# Krull-Schmidt 圏
 
 https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#krull%E2%80%93schmidt-%E3%81%AE%E5%AE%9A%E7%90%86
 
-加法圏 $A$ が Krull–Schmidt 圏とは、任意の $X \in A$ が分解 $X = X_1 \oplus \cdots \oplus X_n$ で $\mathrm{End}_A(X_i)$ が局所環になるものを持つことをいう
+加法圏 $A$ が Krull-Schmidt 圏とは、任意の $X \in A$ が分解 $X = X_1 \oplus \cdots \oplus X_n$ で $\mathrm{End}_A(X_i)$ が局所環になるものを持つことをいう
 
 $X$ が直既約 $\Leftrightarrow$ $\mathrm{End}_A(X)$ が局所環
 $\Leftarrow$ は任意の加法圏で成り立つことに注意
 
-[Krull–Schmidt–Azumaya の定理]
+[Krull-Schmidt-Azumaya の定理]
 $A$: 加法圏
 $M \in A$
 
@@ -39,7 +39,7 @@ $$
 F(\varphi(p) \circ i)(a) = \varphi(p) \circ (i \circ a) = \varphi(p \circ i \circ a) = \varphi(a)
 $$
 
-$\mathrm{End}_R(F(N_i)) \simeq \mathrm{End}_A(N_i), \mathrm{End}_R(F(L_j)) \simeq \mathrm{End}_A(L_j)$ は局所環。$R$ 加群に関する Krull–Schmidt–Azumaya の定理から、$n = l$ かつ $\sigma \in \mathfrak{S}_n$ が存在して
+$\mathrm{End}_R(F(N_i)) \simeq \mathrm{End}_A(N_i), \mathrm{End}_R(F(L_j)) \simeq \mathrm{End}_A(L_j)$ は局所環。$R$ 加群に関する Krull-Schmidt-Azumaya の定理から、$n = l$ かつ $\sigma \in \mathfrak{S}_n$ が存在して
 
 $$
 F(M) = F(N_1) \oplus \cdots \oplus F(N_i) \oplus F(L_{\sigma(i + 1)}) \oplus \cdots \oplus F(L_{\sigma(n)})
@@ -47,12 +47,12 @@ $$
 
 よって、$M = N_1 \oplus \cdots \oplus N_i \oplus L_{\sigma(i + 1)} \oplus \cdots \oplus L_{\sigma(n)}$
 
-Krull–Schmidt 圏において、直既約分解の一意性が成り立つ
+Krull-Schmidt 圏において、直既約分解の一意性が成り立つ
 
 $k$: 体
 $k$ 線形圏 $C$ が Hom-finite とは、任意の $X, Y \in C$ に対して、$\mathrm{dim}_k \mathrm{Hom}_C(X, Y) < \infty$ が成り立つことをいう
 
-Hom-finite な $k$ 線形圏 $C$ に対して、直既約な $X \in C$ の $\mathrm{End}_C(X)$ が局所環ならば、Krull–Schmidt 圏
+Hom-finite な $k$ 線形圏 $C$ に対して、直既約な $X \in C$ の $\mathrm{End}_C(X)$ が局所環ならば、Krull-Schmidt 圏
 
 任意の $M \in C$ が直既約分解を持つことを示せば良い。$\mathrm{dim}_k \mathrm{End}_C(X)$ に関する帰納法を使えば良い
 
@@ -62,7 +62,7 @@ ${}_RR$ は長さ有限かつ直既約だから、$\mathrm{End}_R({}_RR) \simeq 
 
 $k$: 体
 $A$: 有限次元 $k$ 代数
-有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$K^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏
+有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$K^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull-Schmidt な $k$ 線形三角圏
 
 Hom-finite なことは明らか。$X \in K^b(A\text{--}\mathrm{mod})$ は直既約とする。$\bar{e} \in \mathrm{End}_{K^b(A\text{--}\mathrm{mod})}(X) = \mathrm{End}_{C^b(A\text{--}\mathrm{mod})}(X) / \sim$ は冪等とする
 
@@ -70,11 +70,9 @@ https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E7%9B%B4%E6%97%A2%
 
 Fitting lemma から、$C^b(A\text{--}\mathrm{mod})$ 内で $X = \mathrm{Im}(e^n) \oplus \mathrm{Ker}(e^n)$。$X$ は $K^b(A\text{--}\mathrm{mod})$ 内で直既約だから、$\bar{e}$ は同型または $0$
 
-と同様の証明で $\mathrm{End}_{K^b(A\text{--}\mathrm{mod})}(X)$ が局所環になることがわかる
-
 $k$: 体
 $A$: 有限次元 $k$ 代数
-有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$D^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏
+有限次元 $A$ 加群のなす圏を $A\text{--}\mathrm{mod}$ とする。$D^b(A\text{--}\mathrm{mod})$ は Hom-finite かつ Krull-Schmidt な $k$ 線形三角圏
 
 まず、Hom-finite を示す。$X, Y \in D^b(A\text{--}\mathrm{mod})$ とする。$A\text{--}\mathrm{mod}$ は充分射影的対象を持つから、$K$-projective な $P \in K^-(A\text{--}\mathrm{mod})$ と擬同型 $P \to X$ が存在する。$\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y) \simeq \mathrm{Hom}_{D^-(A\text{--}\mathrm{mod})}(X, Y) \simeq \mathrm{Hom}_{K^-(A\text{--}\mathrm{mod})}(P, Y)$ から従う
 
@@ -103,7 +101,7 @@ $$
 
 この操作を繰り返せば良い
 
-[$D^b(A\text{--}\mathrm{mod})$ が Krull–Schmidt なことの証明]
+[$D^b(A\text{--}\mathrm{mod})$ が Krull-Schmidt なことの証明]
 $X \in D^b$ は直既約とする。$\mathrm{End}_{D^b}(X)$ が局所環を示せば良い。射影加群からなる $P \in C^-$ と擬同型 $P \to X$ をとる。$P$ は $J(A)$-minimal として良い。$P$ は $K^-$ 内で直既約なことを示す。$K^-$ 内で $P = A \oplus B$ とする。ある $N$ が存在して、$A \to \mathrm{smt}^{\ge -N} A$, $B \to \mathrm{smt}^{\ge -N} B$ は擬同型。$X$ は $D^b$ 内で直既約だから、$D^b$ 内で $\mathrm{smt}^{\ge -N} A = 0$ or $\mathrm{smt}^{\ge -N} B = 0$。$\mathrm{smt}^{\ge -N} A = 0$ とする。$A$ は acyclic だが、$K$-projective だから、$\mathrm{Hom}_{K^-}(A, A) = \mathrm{Hom}_{D^-}(A, A) = 0$。よって、$K^-$ 内で $A = 0$。$\mathrm{End}_{D^b}(X) \simeq \mathrm{End}_{D^-}(P) \simeq \mathrm{End}_{K^-}(P)$ が局所環を示せば良い。$\bar{e} \in \mathrm{End}_{K^-}(P) = \mathrm{End}_{C^-}(P) / I(P)$ は冪等とする
 
 https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E5%86%AA%E7%AD%89%E5%85%83
@@ -150,7 +148,7 @@ ${}$(B) 任意の $s: Y' \to X'$ に対して、$1 - shfg$ が可逆 $\Leftright
 
 (C) (A), (B) から従う
 
-以降、$A$ は Krull–Schmidt 圏とする
+以降、$A$ は Krull-Schmidt 圏とする
 
 $X, Y \in A$ が直既約ならば
 
@@ -168,12 +166,39 @@ $\Leftarrow$ は容易。$f: Y \to X$ は retraction とする。ある $s: X \t
 
 $Z$ は直既約で、$Y = \bigoplus_j Y_j$ を直既約分解とする。$f: Z \to Y$ が section $\Leftrightarrow$ ある $f_j$ が同型。特に、$f \not\in \mathrm{rad}_A(Z, Y)$ とも同値
 
+# Section, retraction
+
+加法圏 $C$ が
+
+- Abel 圏
+- 三角圏
+- Krull-Schmidt 圏
+
+のいずれかならば、retraction は $X \oplus Z \to X$ と section は $X \to X \oplus Z$ と同型
+
+Abel 圏の場合は明らか。三角圏の場合は、分裂三角の特徴付けから従う。Krull-Schmidt 圏の場合を考える。Section の方のみ示す。$s: X \to Y$ は section だとする。$X = \bigoplus_{i = 1}^r X_i$ と直既約分解する。$r$ に関する帰納法を使う。$r = 0$ の場合は明らか。$r = 1$ の場合も $Y$ を直既約分解すればわかる。$r \ge 2$ とする。$X = X_1 \oplus X'$ とする。$s = (s_1, t): X \oplus X' \to Y$ とする。$s$ は section だから、$s_1$ も section。$r = 1$ の場合から、$Y \simeq X_1 \oplus Y'$ が存在して、$s = \begin{pmatrix} 1 & a \\ 0 & s' \end{pmatrix}: X_1 \oplus X' \to X_1 \oplus Y'$ と表せる。$s$ は section だから、$s'$ も section。よって、帰納法の仮定から、$Y' \simeq X' \oplus Y''$ が存在して、$s = \begin{pmatrix} 1 & a \\ 0 & 1 \\ 0 & 0 \end{pmatrix}: X_1 \oplus X' \to X_1 \oplus X' \oplus Y''$
+
+$$
+\begin{pmatrix}
+  1 & -a & 0 \\
+  0 & 1 & 0 \\
+  0 & 0 & 1
+\end{pmatrix} \begin{pmatrix}
+  1 & a \\
+  0 & 1 \\
+  0 & 0
+\end{pmatrix} = \begin{pmatrix}
+  1 & 0 \\
+  0 & 1 \\
+  0 & 0
+\end{pmatrix}
+$$
+
+から従う
+
 # Auslander-Reiten 三角
 
-$k$: 体
-$C$: Hom-finite かつ Krull–Schmidt な $k$ 線形三角圏 (シフト関手 $T$ は $k$ 線形関手とする)
-
-分裂三角の特徴付けから、retraction は $X \oplus Y \to X$ と section は $Y \to X \oplus Y$ と同型
+$C$: Krull-Schmidt な三角圏
 
 特三角 $X \to Y \to Z \xrightarrow{w} X[1]$ が AR 三角とは、以下の (AR1) 〜 (AR3) を満たすことをいう
 
@@ -210,6 +235,8 @@ $$
 $C$ が AR 三角を持つとは、任意の直既約な $Z \in C$ に対して、AR 三角 $X \to Y \to Z \to X[1]$ が存在することをいう
 
 # AR 三角の双対性
+
+$C$: Krull-Schmidt な三角圏
 
 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ を AR 三角とする。$f: X \to W$ が section でないならば、$Y \to W$ が存在して
 
@@ -250,6 +277,8 @@ $$
 下の特三角が分裂すること、つまり $b$ が retraction になることを示せば良い。$b$ が retraction でないと仮定する。(AR3) から、$s: E \to Y$ が存在して、$b = vs$。$wb = wvs = 0$ だから、(MV) の特三角が分裂する。よって、$(p, q): W \oplus Y \to X$ が存在して、$pf + qu = \mathrm{id}_X$。$f$ は section ではないから、$pf$ は可逆でない。$\mathrm{End}_C(X)$ は局所環だから、$qu$ は可逆。よって、元の AR 三角も分裂してしまい、矛盾する。よって、$b$ は retraction
 
 # AR 三角の性質
+
+$C$: Krull-Schmidt な三角圏
 
 $h: X \to Y$ が既約とは、$h$ が section でも retraction でもなく、$h = h_2 \circ h_1$ とすると、$h_1$ が section または $h_2$ が retraction になることをいう
 
@@ -309,7 +338,8 @@ $f$ が同型でないと仮定すると、(1) と同じ議論で、AR 三角が
 (4) $f$ は section ではないから、$s: Y \to W$ が存在して、$f = su$。$u$ は section ではないから、$s$ は retraction
 
 [Lem]
-$X \to Y \to Z \xrightarrow{w} X[1]$ は分裂三角ではなく、$Z$ は直既約とする
+$C$: Krull-Schmidt な三角圏
+$X \to Y \xrightarrow{v} Z \xrightarrow{w} X[1]$: AR 三角
 
 $$
 \begin{array}{ccc}
@@ -329,9 +359,10 @@ $$
 \end{array}
 $$
 
-と延長する。$h$ が同型を示せば良い。$h$ が同型でないと仮定する。$\mathrm{End}_C(Z)$ は有限次元の局所環だから、$h^n = 0$。よって、$0 = wh^n = f[1]^nw$。$f$ は同型だから、$w = 0$ となって矛盾する
+と延長する。$h$ が同型を示せば良い。$h$ が同型でないと仮定する。$h$ は retraction ではないから、$s: Z \to Y$ が存在して、$h = vs$。よって、$f[1]w = wh = wvs = 0$。$f$ は同型だから、$w = 0$ となって矛盾する
 
-$X \to Y \to Z \xrightarrow{w} X[1]$ は分裂三角ではなく、$X$ は直既約とする
+$C$: Krull-Schmidt な三角圏
+$X \to Y \to Z \xrightarrow{w} X[1]$: AR 三角
 
 $$
 \begin{array}{ccc}
@@ -344,6 +375,8 @@ $$
 は可換かつ $h$ が同型ならば、$g$ も同型
 
 # Source and sink morphisms
+
+$C$: Krull-Schmidt な三角圏
 
 $u: X \to Y$ が source morphism とは、以下の条件を満たすことをいう
 (1) $u$ は section ではない
@@ -379,6 +412,11 @@ $u: X \to Y$ が source morphism ならば、$X$ は直既約。また、$v: Y \
 後半のみ示す。$v$ は retraction ではないから、$Z \ne 0$。非自明な分解 $Z = Z_1 \oplus Z_2$ があると仮定する。$i_1: Z_1 \to Z$ は retraction ではないから、$g_1: Z_1 \to Y$ が存在して、$i_1 = vg_1$。$g_2: Z_2 \to Y$ も同様に取れば、$\mathrm{id}_Z = (i_1, i_2) = v \circ (g_1, g_2)$。よって、$v$ が retraction になって矛盾する
 
 $C$ が source morphism を持つとは、任意の直既約な $X$ に対して、source morphism $X \to Y$ が存在することをいう。$C$ が sink morphism を持つとは、任意の直既約な $Z$ に対して、sink morphism $Y \to Z$ が存在することをいう
+
+[Lem]
+Source morphism $u: X \to Y$ は $Y \ne 0$ ならば既約。Sink morphism $v: Y \to Z$ は $Y \ne 0$ ならば既約
+
+後半のみ示す。$v$ は定義から retraction ではない。$v$ が section だと仮定する。$r: Z \to Y$ が存在して、$rv = \mathrm{id}_Y$。$vr \in \mathrm{End}_C(Z)$ は冪等で $Z$ は直既約だから、$vr = 0$ or $vr = 1$。後者の場合は $v$ が retraction になって矛盾し、前者の場合は $\mathrm{id}_Y = rvrv = 0$ となって矛盾する。$a: Y \to W$ と $b: W \to Z$ で $v = ba$ と分解するとする。$b$ は retraction でないとして、$a$ が section になることを示す。$f: W \to Y$ が存在して、$b = vf$。$v = vfa$ だから $fa$ は同型で、$a$ は section になる
 
 [Prop]
 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ が AR 三角ならば、$u$ は source morphism かつ $v$ は sink morphism。逆に、source morphism $X \to Y$ は AR 三角 $X \to Y \to Z \to X[1]$ に延長でき、sink morphism $Y \to Z$ は AR 三角 $X \to Y \to Z \to X[1]$ に延長できる
@@ -685,6 +723,8 @@ $$
 $\Leftarrow$
 $\bar{R}$ の単純加群たちが同型でないことから従う
 
+体 $k$ 上の有限次元代数 $A$ に対して、$A$ が split basic $\Leftrightarrow$ $A / J(A) \simeq k^n$
+
 $R$: 左 Artin 環
 (左 Artin な) basic ring $S$ と圏同値 $R\text{--}\mathrm{Mod} \simeq S\text{--}\mathrm{Mod}$ が存在する
 
@@ -733,16 +773,17 @@ Quiver $Q$ に対して、単位元を持つとは限らない $k$ 代数 $kQ$ �
 
 $Q_0$ が有限集合なら、$kQ$ は単位的
 
+$kQ$ が有限次元 $\Leftrightarrow$ $Q$ が有限かつサイクルを持たない
+
 $R_Q \subset kQ$ を、長さ $1$ 以上のパスたちが張る部分空間とする。$R_Q$ は両側イデアル
 
-イデアル $I \subset kQ$ が admissible とは、ある $N$ が存在して $R_Q^N \subset I \subset R_Q^2$ が成り立つことをいう
+両側イデアル $I \subset kQ$ が admissible とは、ある $N$ が存在して $R_Q^N \subset I \subset R_Q^2$ が成り立つことをいう
 
-Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ に対して、$kQ / I$ は有限次元かつ basic
+Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ に対して、$kQ / I$ は有限次元かつ split basic
 
-$kQ / I$ は長さ $N - 1$ 以下のパスで張られるから、有限次元。あとは、basic なことを示せば良い。まず、$J(kQ / I) = R_Q / I$ を示す。$R_Q / I$ は冪零だから、$J(kQ / I) \supset R_Q / I$。一方、$(kQ / I) / (R_Q / I) \simeq kQ / R_Q \simeq k^{Q_0}$ は半単純だから、$J(kQ / I) \subset R_Q / I$。Basic なことも明らか
+$kQ / I$ は長さ $N - 1$ 以下のパスで張られるから、有限次元。あとは、split basic なことを示せば良い。まず、$J(kQ / I) = R_Q / I$ を示す。$R_Q / I$ は冪零だから、$J(kQ / I) \supset R_Q / I$。一方、$(kQ / I) / (R_Q / I) \simeq kQ / R_Q \simeq k^{Q_0}$ は半単純だから、$J(kQ / I) \subset R_Q / I$。Split basic なことも明らか
 
-$k$: 代数閉体
-$A$: basic な有限次元 $k$ 代数
+$A$: split basic な有限次元 $k$ 代数
 Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ が存在して、$A \simeq kQ / I$
 
 ${}_AA = \bigoplus_{i = 1}^n Ae_i$ を PIM への分解とする。$J \coloneqq J(A)$ とする。$A$ は basic だから
@@ -751,7 +792,7 @@ $$
 A / J = \prod_i \bar{e}_i(A / J)\bar{e}_i \simeq \prod_i (e_iAe_i / e_iJe_i)
 $$
 
-$k$ は代数閉体だから、$e_iAe_i / e_iJe_i \simeq k$。よって、$A = \bigoplus_i ke_i \oplus J$。$k$ 線形空間としての分解
+$A$ は split だから、$e_iAe_i / e_iJe_i \simeq k$。よって、$A = \bigoplus_i ke_i \oplus J$。$k$ 線形空間としての分解
 
 $$
 J / J^2 = \bigoplus_{i, j} \bar{e}_i(J / J^2)\bar{e}_j = \bigoplus_{i, j} e_iJe_j / e_iJ^2e_j
@@ -827,3 +868,407 @@ $\mathrm{Mod}\text{--}kQ \simeq \mathrm{Rep}_k(Q)$
 $\mathrm{Mod}\text{--}(kQ / I) \simeq \mathrm{Rep}_k(Q, I)$
 
 $\mathrm{Mod}\text{--}(kQ / I)$ と $I$ が $0$ で作用する右 $kQ$ 加群たちがなす $\mathrm{Mod}\text{--}kQ$ の充満部分圏が一致することから従う
+
+# 遺伝環の特徴付け
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math9#%E9%81%BA%E4%BC%9D%E7%92%B0
+
+$R$ は左遺伝環 $\Leftrightarrow$ $\mathrm{gl. dim} R \le 1$
+
+$\Rightarrow$ は容易。$\Leftarrow$ を示す。$P$ を射影加群とし、$K \subset P$ とする。$0 \to K \to P \to P / K \to 0$ の $\mathrm{Hom}(-, N)$ に関する長完全列から、$\mathrm{Ext}^1(K, N) \simeq \mathrm{Ext}^2(P / K, N) = 0$。よって、$K$ は射影的
+
+# $kQ$ と遺伝環
+
+$k$: 体
+$Q$: quiver
+
+有限次元の $kQ$ に対して、$kQ$ は左遺伝的
+
+$1 = \sum_{x \in Q_0} x$ は単位元の直交する原始的冪等元への分解。よって
+
+$$
+kQ = \bigoplus_{x \in Q_0} kQ \cdot x \eqqcolon \bigoplus_{x \in Q_0} P_x
+$$
+
+は PIM への分解。$P_x$ に対応する単純加群を $S_x$ とする。$\mathrm{proj. dim} S_x \le 1$ を示せば良い
+
+$$
+0 \to J(kQ)P_x = R_QP_x \to P_x \to S_x \to 0
+$$
+
+は完全だから、$R_QP_x$ が射影的なことを示せば良い。$R_QP_x \simeq \bigoplus_{\alpha \in Q_1, e(\alpha) = x} P_{s(\alpha)}$ から従う
+
+$A$: 左遺伝的かつ split basic な有限次元 $k$ 代数
+Finite quiver $Q$ が存在して、$A \simeq kQ$。もちろん、$Q$ はサイクルを持たない
+
+Finite quiver $Q$ と admissible ideal $R_Q^N \subset I \subset R_Q^2$ が存在して、$A \simeq kQ / I$ と表せる。$I = 0$ を示せば良い。$J \coloneqq J(kQ / I) = R_Q / I$ とし、$P_x \coloneqq (kQ / I) \cdot \bar{x}$ とする
+
+$$
+f_x: Q_x \coloneqq \bigoplus_{\alpha \in Q_1, e(\alpha) = x} P_{s(\alpha)} \twoheadrightarrow JP_x
+$$
+
+がある。$f_x$ が同型になることを示す。$I \subset R_Q^2$ から、$\mathrm{Ker}f_x \subset JQ$ がわかる。$kQ / I$ は遺伝的だから、$JP_x \subset P_x$ は射影的。よって、$f_x$ は section $s_x: JP_x \to Q$ を持ち、$Q = s_x(JP_x) \oplus \mathrm{Ker}f_x$。$Q / s_x(JP_x) = J(Q / s_x(JP_x))$ だから、中山の補題から、$s_x$ は全射。よって、$f_x$ は単射。あとは、$I \subset R_Q^n \ (n \ge 2)$ を帰納的に示す。$n \ge 2$ で成り立つとする。$\rho \in Ix$ に対して、$\rho \in R_Q^{n + 1}$ を示せば良い。$\rho \in Ix \subset R_Qx$ だから
+
+$$
+\rho = \sum_{\alpha \in Q_1, e(\alpha) = x} u_\alpha \alpha \quad (u_\alpha \in kQ \cdot s(\alpha))
+$$
+
+と表せる。$f_x((\bar{u}_\alpha)_\alpha) = \bar{\rho} = 0$ だから、$\bar{u}_\alpha = 0$。よって、$u_\alpha \in I \subset R_Q^n$
+
+# 遺伝環の導来圏の直既約対象
+
+$k$: 体
+$A$: 左遺伝的な有限次元 $k$ 代数
+
+[Prop]
+$X \in D^b(A\text{--}\mathrm{mod})$ が直既約 $\Leftrightarrow$ 直既約な $X_0 \in A\text{--}\mathrm{mod}$ と $n \in \mathbb{Z}$ が存在して、$X \simeq X_0[n]$ が成り立つ
+
+$\Leftarrow$ $A\text{--}\mathrm{mod}$ とコホモロジーが $0$ 次に集中した複体がなす $D^b(A\text{--}\mathrm{mod})$ の充満部分圏が一致することから従う
+
+$\Rightarrow$ $X^n = 0 \ (n > 0)$ として良い。$\mathrm{gl. dim} A < \infty$ だから、$X^n$ は射影的として良い。$d_{-1}: X_{-1} \xtwoheadrightarrow{d_{-1}} B_0 \hookrightarrow X_0$ と分解する。$A$ は左遺伝的だから、$B_0$ は射影的で
+
+$$
+0 \to Z_{-1} \hookrightarrow X_{-1} \xtwoheadrightarrow{d_{-1}} B_0 \to 0
+$$
+
+は分裂する。$X \simeq (\cdots \to X_{-2} \to Z_{-1} \oplus B_0 \to X_0 \to 0 \to \cdots)$ だから
+
+$$
+X \simeq (\cdots \to X_{-2} \to Z_{-1} \to 0 \to \cdots) \oplus (\cdots \to 0 \to B_0 \to X_0 \to 0 \to \cdots)
+$$
+
+$X$ は $D^b$ 内で直既約だから、前半か後半が $D^b$ 内で消える。前半が消える場合は、$D^b$ 内で $X \simeq (\cdots \to 0 \to B_0 \to X_0 \to 0 \to \cdots) \simeq H^0(X)[0]$。後者が消える場合は、同じ操作を帰納的に続ければ良い
+
+[Prop]
+有限次元 $k$ 代数が直前の命題の $\Rightarrow$ を満たせば、$A$ は左遺伝的
+
+直既約分解を考えれば、任意の $X \in D^b(A\text{--}\mathrm{mod})$ に対して、$X \simeq H^\cdot(X)$ が成り立つ。ただし、$H^\cdot(X)$ は $0$ 射で複体とみす
+
+左イデアル $I \subset A$ が射影的を示せば良い。有限射影加群からの全射 $f: P \twoheadrightarrow I$ を取る。$X \coloneqq (0 \to \overset{0}{P} \xrightarrow{f} \overset{1}{A} \to 0)$ とする。$D^b$ 内で $X \simeq H^\cdot(X)$。$X$ は $K$-projective だから、$K^b$ 内の擬同型 $X \to H^\cdot(X)$ が存在する。特に、$h: P \to \mathrm{Ker}f$ で $f|_{\mathrm{Ker}f}$ が同型になるものが取れる。よって、$I$ は $P$ の直和因子だから射影的
+
+$X_0 \xrightarrow{f_0} X_1 \xrightarrow{f_1} \cdots \xrightarrow{f_{r - 2}} X_{r - 1} \xrightarrow{f_{r - 1}} X_0 \ (r \ge 1)$ がサイクルとは、$X_i$ が直既約かつ $f_i$ が $0$ でも同型でもないことをいう
+
+$A$: 左遺伝的な有限次元 $k$ 代数
+$D^b(A\text{--}\mathrm{mod})$ のサイクル $X_0 \xrightarrow{f_0} X_1 \xrightarrow{f_1} \cdots \xrightarrow{f_{r - 2}} X_{r - 1} \xrightarrow{f_{r - 1}} X_0$ に対して、$n \in \mathbb{Z}$ と直既約な $M_i \in A\text{--}\mathrm{mod}$ が存在して、$X_i \simeq M_i[n]$
+
+直既約な $M_i \in A\text{--}\mathrm{mod}$ と $n_i \in \mathbb{Z}$ が存在して、$X_i \simeq M_i[n_i]$
+
+$$
+\begin{aligned}
+  0 \ne \mathrm{Hom}_{D^b}(X_i, X_{i + 1}) &\simeq \mathrm{Hom}_{D^b}(M_i[n_i], M_{i + 1}[n_{i + 1}]) \\
+  &\simeq \mathrm{Hom}_{D^b}(M_i, M_{i + 1}[n_{i + 1} - n_i]) \\
+  &\simeq \mathrm{Ext}^{n_{i + 1} - n_i}(M_i, M_{i + 1})
+\end{aligned}
+$$
+
+よって、$n_{i + 1} \ge n_i$。$n_0 \le n_1 \le \cdots \le n_{r - 1} \le n_0$ だから $n_i$ たちは一致する
+
+# AR 列
+
+$A$: 体 $k$ 上の有限次元代数
+
+有限 $A$ 加群の圏で考える
+
+完全列 $0 \to X \to Y \xrightarrow{v} Z \to 0$ が AR 列とは、以下の条件を満たすことをいう
+
+(AR1) $X, Z$ が直既約
+(AR2) 分裂しない
+(AR3) $f: W \to Z$ が retraction でないならば、$g: W \to Y$ が存在して、$f = v \circ g$
+
+$W \in D$
+
+$$
+\begin{aligned}
+  \mathrm{smt}^{\le k}(W) &= (\cdots \to W^{k - 1} \to \mathrm{Ker}d^k \to 0) \\
+  \mathrm{smt}^{\ge k}(W) &= (0 \to \mathrm{Coker}d_{k - 1} \to W^{k + 1} \to \cdots)
+\end{aligned}
+$$
+
+短完全列 $0 \to \mathrm{smt}^{\le k}(W) \to W \to W / \mathrm{smt}^{\le k}(W) \to 0$ から $D$ の特三角 $\mathrm{smt}^{\le k}(W) \to W \to W / \mathrm{smt}^{\le k}(W) \to \mathrm{smt}^{\le k}(W)[1]$ が誘導される。$W / \mathrm{smt}^{\le k}(W) \to \mathrm{smt}^{\ge k + 1}(W)$ は擬同型だから、$D$ の特三角
+
+$$
+\mathrm{smt}^{\le k}(W) \to W \to \mathrm{smt}^{\ge k + 1}(W) \to \mathrm{smt}^{\le k}(W)[1]
+$$
+
+がある。$W$ を $\mathrm{smt}^{\le k + 1}(W)$ に取り替えれば、$D$ の特三角
+
+$$
+\mathrm{smt}^{\le k}(W) \to \mathrm{smt}^{\le k + 1}(W) \to H^{k + 1}(W)[-k - 1] \to \mathrm{smt}^{\le k}(W)[1]
+$$
+
+ができる
+
+[Prop]
+$0 \to X \to Y \xrightarrow{v} Z \to 0$ が AR 列で、$\mathrm{inj. dim} X \le 1$ かつ $\mathrm{proj. dim} Z \le 1$ ならば、誘導される特三角 $X \to Y \to Z \xrightarrow{w} X[1]$ は AR 三角
+
+(AR1) 明らか
+
+(AR2) $w = 0$ と仮定する。$\mathrm{Hom}_{D^b}(Z, -)$ を適用すると、$\mathrm{Hom}_A(Z, Y) \to \mathrm{Hom}_A(Z, Z) \to \mathrm{Hom}_{D^b}(Z, X[1])$ は完全だから、$s: Z \to Y$ が存在して、$\mathrm{id}_Z = v \circ s$。よって、元の完全列が分裂して矛盾する
+
+(AR3)
+$W \in D^b$ と retraction でない $f: W \to Z$ を取る。$w \circ f = 0$ を示せば良い。特三角 $\mathrm{smt}^{\le -1}(W) \to \mathrm{smt}^{\le 0}(W) \xrightarrow{b} H^0(M) \to \mathrm{smt}^{\le -1}(W)[1]$ に $\mathrm{Hom}_{D^b}(-, Z)$ を適用すると
+
+$$
+\mathrm{Hom}_A(H^0(M), Z) \to \mathrm{Hom}_{D^b}(\mathrm{smt}^{\le 0}(W), Z) \to \mathrm{Hom}_{D^b}(\mathrm{smt}^{\le -1}(W), Z)
+$$
+
+は完全。$\mathrm{smt}^{\le -1}(W), Z$ は disjoint だから、$\mathrm{smt}^{\le -1}(W)$ を $K$-projective に取り替える議論で、$\mathrm{Hom}_{D^b}(\mathrm{smt}^{\le -1}(W), Z) = 0$。よって、$f_0: H^0(W) \to Z$ が存在して、$f \circ (\mathrm{smt}^{\le 0}(W) \to W) = f_0 \circ b$。$f_0$ が retraction でないことを示す。$s: Z \to H^0(M)$ が存在して、$f_0 \circ s = 1_Z$ だと仮定する。先ほどの特三角に $\mathrm{Hom}_{D^b}(Z, -)$ を適用して
+
+$$
+\mathrm{Hom}_{D^b}(Z, \mathrm{smt}^{\le 0}(W)) \to \mathrm{Hom}_A(Z, H^0(M)) \to \mathrm{Hom}_{D^b}(Z, \mathrm{smt}^{\le -1}(W)[1])
+$$
+
+は完全。$Z$ の射影分解を考えれば、$\mathrm{Hom}_{D^b}(Z, \mathrm{smt}^{\le -1}(W)[1]) = 0$。よって、$t: Z \to \mathrm{smt}^{\le 0}(W)$ が存在して、$s = b \circ t$。よって、$f \circ (\mathrm{smt}^{\le 0}(W) \to W) \circ t = 1_Z$ だから $f$ が retraction になって矛盾する。よって、$f_0$ は retraction ではなく、$g: H^0(W) \to Y$ が存在して、$f_0 = v \circ g$。よって
+
+$$
+w \circ f \circ (\mathrm{smt}^{\le 0}(W) \to W) = w \circ f_0 \circ b = w \circ v \circ g \circ b = 0
+$$
+
+最後に、特三角 $\mathrm{smt}^{\le 0}(W) \to W \to \mathrm{smt}^{\ge 1}(W) \to \mathrm{smt}^{\le 0}(W)[1]$ に $\mathrm{Hom}_{D^b}(-, X[1])$ を適用すると
+
+$$
+\mathrm{Hom}_{D^b}(\mathrm{smt}^{\ge 1}(W), X[1]) \to \mathrm{Hom}_{D^b}(W, X[1]) \to \mathrm{Hom}_{D^b}(\mathrm{smt}^{\le 0}(W), X[1])
+$$
+
+は完全だが、最左辺は $X$ の単射分解を考えれば $0$。よって、$w \circ f = 0$
+
+# 既約射
+
+$C$: Krull-Schmidt 圏
+
+$\mathrm{Irr}_C(X, Y) \coloneqq \mathrm{rad}_C(X, Y) / \mathrm{rad}_C^2(X, Y)$
+
+$X$: 直既約
+$u = \begin{pmatrix} u_1 \\ u_2 \end{pmatrix}: X \to Y_1 \oplus Y_2$ は既約とする。$Y_1 \ne 0$ ならば、$u_1$ も既約
+
+$u_1$ が section だと仮定すると、$u$ も section になってしまうので、$u_1$ は section ではない。$u_1$ が retraction だと仮定する。$s: Y_1 \to X$ が存在して、$u_1s = 1_{Y_1}$。$su_1 \in \mathrm{End}_C(X)$ は冪等。よって、$su_1 = 0$ or $su_1 = 1$。後者は $u_1$ が section になって矛盾し、前者は $1_{Y_1} = u_1su_1s = 0$ となって矛盾する。$a: X \to W$ と $b: W \to Y_1$ が存在して、$u_1 = ba$ と表せるとする
+
+$$
+u = \begin{pmatrix}
+  u_1 \\
+  u_2
+\end{pmatrix} = \begin{pmatrix}
+  b & 0 \\
+  0 & 1
+\end{pmatrix} \begin{pmatrix}
+  a \\
+  u_2
+\end{pmatrix}: X \to W \oplus Y_2 \to Y_1 \oplus Y_2
+$$
+
+と分解できる。まず、$\begin{pmatrix} a \\ u_2 \end{pmatrix}$ が section の場合を考える。$(f, g): W \oplus Y_2 \to X$ が存在して、$fa + gu_2 = 1_X$。$u_2$ は section ではないから、$fa$ は同型。よって、$a$ は section。次に、$\begin{pmatrix} b & 0 \\ 0 & 1 \end{pmatrix}$ が retraction の場合を考える。簡単な計算で $b$ が retraction になることがわかる
+
+$Y$: 直既約
+$v = (v_1, v_2): X_1 \oplus X_2 \to Y$ は既約とする。$X_1 \ne 0$ ならば、$v_1$ も既約
+
+$X$: 直既約
+$Y = \bigoplus_{i = 1}^r Y_i^{\oplus d_i}$: 直既約分解
+$D_i \coloneqq \mathrm{End}_C(Y_i) / \mathrm{rad}_C(Y_i, Y_i)$
+$u = (u_{ij})_{1 \le i \le r, 1 \le j \le d_i}: X \to Y$
+
+$u$ が既約 $\Leftrightarrow$ $Y \ne 0$ かつ $u_{ij} \in \mathrm{rad}_C(X, Y_i)$ であり、各 $i$ に対して、$\bar{u}_{i1}, \dots, \bar{u}_{id_i} \in \mathrm{Irr}_C(X, Y_i)$ は左 $D_i$ 線形構造に関して一次独立
+
+[$\Rightarrow$]
+$u$ は retraction ではないから、$Y \ne 0$。また、$u \in \mathrm{rad}_C(X, Y)$ だから、$u_{ij} \in \mathrm{rad}_C(X, Y_i)$。ある $i$ が存在して、$\bar{u}_{ij} \in \mathrm{Irr}_C(X, Y_i) \ (1 \le j \le d_i)$ が一次従属だと仮定する。$c_j \in \mathrm{End}_C(Y_i) \ (2 \le j \le d_i)$, $a \in \mathrm{rad}_C(X, W)$, $b \in \mathrm{rad}_C(W, Y_i)$ が存在して
+
+$$
+u_{i1} = \sum_{j \ge 2} c_j u_{ij} + ba
+$$
+
+が成り立つとして良い。$(i, 1)$ 成分を前に出して $Y = Y_i \oplus Y'$ とし、$u = \begin{pmatrix} u_{i1} \\ u' \end{pmatrix}$ とおく。$c \coloneqq (Y' \to Y_i^{\oplus (d_i - 1)} \xrightarrow{(c_j)} Y_i)$ とすると
+
+$$
+u = \begin{pmatrix}
+  u_{i1} \\
+  u'
+\end{pmatrix} = \begin{pmatrix}
+  b & c \\
+  0 & 1
+\end{pmatrix} \begin{pmatrix}
+  a \\
+  u'
+\end{pmatrix}: X \to W \oplus Y' \to Y_i \oplus Y' = Y
+$$
+
+まず、$\begin{pmatrix} a \\ u' \end{pmatrix}$ が section だとする。$a \in \mathrm{rad}_C(X, W)$ だから $u'$ は section になる。よって、$u$ も section になって矛盾する。次に、$\begin{pmatrix} b & c \\ 0 & 1 \end{pmatrix}$ が retraction だとする。$b$ も retraction になるが、$b \in \mathrm{rad}_C(W, Y_i)$ に矛盾する
+
+[$\Leftarrow$]
+$u \in \mathrm{rad}_C(X, Y)$ だから $u$ は section ではない。$u$ が retraction だと仮定すると、$u_{ij}$ たちは retraction。$Y \ne 0$ だから矛盾する。$a: X \to W$ と $b: W \to Y$ で $u = ba$ と分解したとする。$a$ は section ではないとして、$b$ が retraction になることを示す。$a \in \mathrm{rad}_C(X, W)$。しばらく $i$ を固定する。右 $D_i$ 線形写像
+
+$$
+B_i: \mathrm{Hom}_C(Y_i, W) / \mathrm{rad}_C(Y_i, W) \ni \bar{s} \mapsto (\overline{b_{ij}s})_j \in D_i^{d_i}
+$$
+
+が全射になることを示す。全射でないと仮定する。$0 \ne (\bar{c}_j)_j \in D_i^{d_i}$ が存在して、任意の $s \in \mathrm{Hom}_C(Y_i, W)$ に対して
+
+$$
+\sum_j c_j b_{ij}s \equiv 0 \mod \mathrm{rad}_C(Y_i, Y_i)
+$$
+
+$f \coloneqq \sum_j c_j b_{ij}: W \to Y_i$ とすると、任意の $s \in \mathrm{Hom}_C(Y_i, W)$ に対して、$1 - fs$ は可逆。よって、定義から $f \in \mathrm{rad}(W, Y_i)$
+
+$$
+\mathrm{rad}_C^2(X, Y_i) \ni fa = \sum_j c_j b_{ij}a = \sum_j c_j u_{ij}
+$$
+
+これは $\bar{u}_{ij} \in \mathrm{Irr}_C(X, Y_i)$ が一次独立なことに矛盾する。よって、$B_i$ は全射。$s_{ij} \in \mathrm{Hom}(Y_i, W) \ (1 \le j \le d_i)$ が存在して、$\overline{b_{ij}s_{ij'}} = \delta_{jj'}$。$s_i \coloneqq (s_{ij})_j: Y^{\oplus d_i} \to W$ とすると
+
+$$
+(Y \to Y_i^{\oplus d_i}) \circ b \circ s_i \equiv \mathrm{id}_{Y_i^{\oplus d_i}} \mod \mathrm{rad}_C(Y_i^{\oplus d_i}, Y_i^{\oplus d_i})
+$$
+
+$i$ を動かして、$s: Y \xrightarrow{(s_1, \dots, s_r)} W$ とすると
+
+$$
+b \circ s = 1_Y \mod \mathrm{rad}_C(Y, Y)
+$$
+
+よって、$b \circ s$ は可逆であり、$b$ は retraction になる
+
+$X$: 直既約
+$Y = \bigoplus_{i = 1}^r Y_i^{\oplus d_i}$: 直既約分解
+$D_i \coloneqq \mathrm{End}_C(Y_i) / \mathrm{rad}_C(Y_i, Y_i)$
+$u = (u_{ij})_{1 \le i \le r, 1 \le j \le d_i}: X \to Y$
+
+$u$ が source morphism ならば、以下の (1), (2) を満たす
+
+(1) $u_{ij} \in \mathrm{rad}_C(X, Y_i)$ であり、各 $i$ に対して、$\bar{u}_{i1}, \dots, \bar{u}_{id_i} \in \mathrm{Irr}_C(X, Y_i)$ は左 $D_i$ 線形基底
+(2) $M$ が直既約かつ $\mathrm{Irr}_C(X, M) \ne 0$ ならば、ある $i$ が存在して $M \simeq Y_i$
+
+さらに、$C$ が source morphism を持てば、(1), (2) を満たす $u$ は source morphism
+
+[$\Rightarrow$]
+まず、(1) を示す。$Y = 0$ の場合は明らか。$Y \ne 0$ とする。$u$ は既約だから、各 $i_0$ に対して、$\bar{u}_{i_0j} \ (1 \le j \le d_{i_0})$ が $\mathrm{Irr}_C(X, Y_{i_0})$ を張ることを示せば良い。$f \in \mathrm{rad}(X, Y_{i_0})$ とする。$f$ は section ではないから、$g = (g_{ij}): Y = \bigoplus_i Y_i^{\oplus d_i} \to Y_{i_0}$ が存在して、$f = gu$
+
+$$
+f = \sum_{i, j} g_{ij}u_{ij} \equiv \sum_j g_{i_0j}u_{i_0j} \mod \mathrm{rad}_C(X, Y_{i_0})
+$$
+
+次に、(2) を示す。$f \in \mathrm{rad}_C(X, M) \setminus \mathrm{rad}_C^2(X, M)$ を取る。$f$ は section ではないから、$g: Y \to M$ が存在して、$f = gu$。$u \in \mathrm{rad}_C(X, Y)$ だから、$g \not\in \mathrm{rad}_C(Y, M)$。よって、$g$ は section であり、ある $i$ が存在して $M \simeq Y_i$
+
+[$\Leftarrow$]
+Source morphism $u': X \to Y'$ が存在する。$u \in \mathrm{rad}_C(X, Y)$ だから、$u$ は section ではない。よって、$p: Y' \to Y$ が存在して、$u = pu'$。$p$ は retraction になることを示す。$Y = 0$ の場合は明らか。$Y \ne 0$ の場合は、$u$ が既約になるから、$u'$ が section でないことから従う。よって、$Y' = Y \oplus Z$ かつ $p$ が標準射影に一致するとして良い。$Z = \bigoplus_{i = 1}^r Y_i^{\oplus e_i} \oplus \bigoplus_{j = 1}^s Z_j^{\oplus f_j}$ と直既約分解する。$\{ M \mid M \text{ は直既約}, \mathrm{Irr}_C(X, M) \ne 0 \} / \sim$ の個数を $u, u'$ で考えれば、$r = r + s$。よって、$s = 0$。各 $i$ に対して、$\mathrm{dim}_{D_i} \mathrm{Irr}_C(X, Y_i)$ を $u, u'$ で考えれば、$d_i = d_i + e_i$。よって、$e_i = 0$
+
+# $\Gamma(D^b(A\text{--}\mathrm{mod}))$
+
+$k$: 代数閉体
+$A$: $\mathrm{gl. dim} A < \infty$ な有限次元 $k$ 代数
+
+有限 $A$ 加群の圏で考える
+
+頂点を $D^b(A\text{--}\mathrm{mod})$ の直既約対象の同型類とし、$X$ から $Y$ に $\mathrm{dim}_k \mathrm{Irr}_{D^b(A\text{--}\mathrm{mod})}(X, Y)$ 本の arrow を張った quiver を $\Gamma(D^b(A\text{--}\mathrm{mod}))$ と定義する
+
+$X \to Y \to Z \to X[1]$ を AR 三角とし、$Y = \bigoplus_i Y_i^{\oplus d_i}$ を直既約分解とする。$X$ からの arrow は $Y_i$ に向けてしかなく、$Y_i$ への arrow の本数は $d_i$。また、$Z$ への arrow は $Y_i$ からしかなく、$Y_i$ からの arrow の本数は $d_i$。よって、AR 三角たちから、$\Gamma(D^b(A\text{--}\mathrm{mod}))$ がわかる
+
+$\Gamma \coloneqq \Gamma(D^b(A\text{--}\mathrm{mod}))$
+
+Translation と呼ばれる $\tau: \Gamma_0 \to \Gamma_0$ を、$Z$ に対して AR 三角 $X \to Y \to Z \to X[1]$ を取って $\Gamma_0(Z) \coloneqq X$ と定義する。$\tau$ は
+
+- $\tau$ は全単射
+- 各 $Z, Y$ に対して、$Z$ から $Y$ への arrow の本数と $\tau(Z)$ から $Y$ への arrow の本数は同じ
+
+を満たす。さらに、各 $Y, Z$ に対して、polarization と呼ばれる全単射 $\sigma_{YZ}: \{ Y \text{ から } Z \text{ への arrow} \} \to \{ \tau(Z) \text{ から } Y \text{ への arrow} \}$ を構成できる。AR 三角 $X \to Y \to Z \to X[1]$ に対して、$Y$ の直既約分解を考えれば良い
+
+$$
+\tau(Z) \simeq \nu(Z)[-1] = \mathrm{Hom}_k^\cdot(\mathbf{R}\mathrm{Hom}_A(Z, A), k)[-1] \simeq (D(A) \otimes_A^\mathbf{L} Z)[-1]
+$$
+
+# AR 列の性質
+
+$C$: Krull-Schmidt な Abel 圏
+
+$0 \to X \xrightarrow{u} Y \xrightarrow{v} Z \to 0$: AR 列
+$f: X \to W$ が section でないならば、$f': Y \to W$ が存在して、$f = f'u$
+
+押し出し $0 \to X \xrightarrow{\begin{pmatrix} f \\ u \end{pmatrix}} W \oplus Y \xrightarrow{(a, -g)} C \to 0$ を取ると
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \downarrow && \downarrow{\scriptsize{g}} && \parallel && \\
+  0 &\to& W &\xrightarrow{a}& C &\xrightarrow{b}& Z &\to& 0
+\end{array}
+$$
+
+まず、下の完全列が分裂することを示す。分裂しないと仮定すると、$b$ は retraction ではないから、$h: C \to Y$ が存在して、$b = vh$。$s: C \to W$ を、$c \in C$ に対して、$b(c - g(h(c))) = b(c) - v(h(c)) = 0$ だから $s(c) \coloneqq c - g(h(c))$ と定義する。$\begin{pmatrix} s \\ -h \end{pmatrix}: C \to W \oplus Y$ は押し出しの完全列の右分裂を与える。よって、左分裂 $(p, q): W \oplus Y \to X$ が存在する。$pf + qu = \mathrm{id}_X$ だが、$f, u$ は section ではないから矛盾する。よって、下の完全列は分裂し、左分裂 $t: C \to W$ が取れる。$atgu = ataf = af$ だから、$tgu = f$
+
+AR 列 $0 \to X \xrightarrow{u} Y \xrightarrow{v} Z \to 0$ は $Z$ に関して一意的
+
+AR 列 $0 \to X' \xrightarrow{u'} Y' \xrightarrow{v'} Z \to 0$ が存在するとする。$u'$ は retraction ではないから
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \uparrow{\scriptsize{f}} && \uparrow{\scriptsize{g}} && \parallel && \\
+  0 &\to& X' &\to& Y' &\to& Z &\to& 0 \\
+\end{array}
+$$
+
+が取れる。$f$ が同型を示せば良い。$f$ は同型でないと仮定する。$f$ は retraction ではないから、$h: Y' \to X$ が存在して、$f = hu'$。$s: Z \to Y$ を、$z \in Z$ に対して、$y' \in Y'$ を取り $g(y') - u(s(y'))$ と定義する。$s$ は元の AR 列の右分裂を与えてしまう
+
+Source morphism $u: X \to Y$ に対して、$u$ は単射 $\Leftrightarrow$ $X$ は単射的ではない
+
+$\Rightarrow$ は容易。$\Leftarrow$ を示す。$X$ は単射的ではないから、section ではない単射 $f: X \hookrightarrow E$ が存在する。よって、$g: Y \to E$ が存在して、$f = gu$。$f$ は単射だから、$u$ も単射
+
+AR 列 $0 \to X \xrightarrow{u} Y \xrightarrow{v} Z \to 0$ に対して、$u$ は source morphism。逆に、単射な source morphism $X \xrightarrow{u} Y$ は AR 列に延長できる
+
+[前半]
+$g: Y \to Y$ が $gu = u$ を満たせば、$u$ は同型になることを示せば良い
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \parallel && \downarrow{\scriptsize{g}} && \downarrow{\scriptsize{h}} && \\
+  0 &\to& X &\to& Y &\to& Z &\to& 0
+\end{array}
+$$
+
+と延長できる。$h$ が同型を示せば良い。$h$ が同型でないと仮定する。$h$ は retraction ではないから、$q: Z \to Y$ が存在して、$h = vq$。$r: Y \to X$ を、$y \in Y$ に対して $v(g(y) - q(v(y))) = v(g(y)) - h(v(y)) = 0$ だから $r(y) \coloneqq g(y) - q(v(y))$ で定義する。$r$ は左分裂を与えてしまう
+
+[後半]
+$u$ は単射だから、$0 \to X \xrightarrow{u} Y \xrightarrow{v} Z \to 0$ に延長できる。$Z$ が直既約なことを示せば良い。$Z = Z_1 \oplus Z_2$ とする。引き戻し $0 \to E_i \xrightarrow{\begin{pmatrix} b_i \\ -g_i \end{pmatrix}} Z_i \oplus Y \xrightarrow{(i_{Z_i}, v)} Z \to 0$ を取ると
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \parallel && \uparrow{\scriptsize{g_i}} && \uparrow && \\
+  0 &\to& X &\xrightarrow{a_i}& E_i &\xrightarrow{b_i}& Z_i &\to& 0
+\end{array}
+$$
+
+ができる。$0 \to X \to E_i \to Z_i \to 0 \ (i = 1, 2)$ のいずれかは分裂しないことを示す。どちらも分裂すると仮定する。右分裂 $s_i: Z_i \to E_i$ が取れる。$s \coloneqq (g_1s_1, g_2s_2): Z = Z_1 \oplus Z_2 \to Y$ とすると、$s$ は $0 \to X \to Y \to Z \to 0$ の右分裂を与えてしまう。$0 \to X \to E_1 \to Z_1 \to 0$ は分裂しないとして良い。$a_1$ は retraction ではないから
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& Y &\to& Z &\to& 0 \\
+  && \parallel && \uparrow{\scriptsize{g_1}} && \uparrow{\scriptsize{i_{Z_1}}} && \\
+  0 &\to& X &\xrightarrow{a_1}& E_1 &\xrightarrow{b_1}& Z_1 &\to& 0 \\
+  && \parallel && \uparrow{\scriptsize{g}} && \uparrow{\scriptsize{q}} && \\
+  0 &\to& X &\to& Y &\to& Z &\to& 0
+\end{array}
+$$
+
+ができる。$u$ は source morphism だから、$g_1g$ は同型。よって、$i_{Z_1}q$ も同型であり、$Z_2 = 0$
+
+# 具体例
+
+$k$: 体
+
+有限加群の圏で考える
+
+$$
+Q \coloneqq (1 \to 2 \to \cdots \to n)
+$$
+
+$kQ$ は $n \times n$ の上三角行列と同型
+
+右 $kQ$ 加群は $k$ 線形空間 $V_1, \dots, V_n$ と $k$ 線型写像の列 $V_1 \xrightarrow{f_1} V_2 \xrightarrow{f_2} \cdots \xrightarrow{f_{n - 1}} V_n$ で与えられる
+
+$1 \le i \le j \le n$ に対して、右 $kQ$ 加群 $M(i, j)$ を
+
+$$
+0 \to \cdots \to 0 \to \overset{i}{k} \xrightarrow{1} k \xrightarrow{1} \cdots \xrightarrow{1} \overset{j}{k} \to 0 \to \cdots \to 0
+$$
+
+で定義する。$\mathrm{End}_{kQ}(M(i, j)) = k$ だから、$M(i, j)$ は直既約。また、任意の右 $kQ$ 加群は $M(i, j)$ の有限直和と同型。これは端から削っていけばわかる
+
