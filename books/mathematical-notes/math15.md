@@ -1250,6 +1250,220 @@ $$
 
 ができる。$u$ は source morphism だから、$g_1g$ は同型。よって、$i_{Z_1}q$ も同型であり、$Z_2 = 0$
 
+# $\mathrm{soc}(M)$
+
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math6#%E5%8D%8A%E5%8D%98%E7%B4%94%E7%92%B0
+
+$R$: 環
+
+$R$ 加群 $M$ に対して
+
+$$
+\mathrm{soc}(M) \coloneqq \sum_{S \subset M: \text{ 単純}} S
+$$
+
+$R$: 左 Artin 環
+
+$$
+\mathrm{soc}(M) = \{ x \in M \mid J(R)x = 0 \}
+$$
+
+$\subset$
+任意の単純加群 $S \subset M$ に対して、$J(R)S = 0$ なことから従う
+
+$\supset$
+$R$ が左 Artin だから、$R / J(R)$ は半単純。$\{ x \in M \mid J(R)x = 0 \}$ は $R / J(R)$ 加群として半単純だから、$R$ 加群としても半単純
+
+# ${}_AI$
+
+$A$: 体 $k$ 上の有限次元代数
+$e \in A$: 原始的冪等元
+
+${}_AP \coloneqq Ae$
+${}_AS \coloneqq \mathrm{top}({}_AP) = Ae / Je$
+
+$P_A \coloneqq eA$
+$S_A \coloneqq \mathrm{top}(P_A) = eA / eJ$
+
+${}_AI \coloneqq D(P_A) = \mathrm{Hom}_k(P_A, k)$
+
+$D(S_A) \subset {}_AI$ だが、以下が成り立つ
+
+(1) $\mathrm{soc}({}_AI) = D(S_A)$
+(2) $D(S_A) \simeq {}_AS$
+
+(1)
+$D$ は単純加群を保つから、$D(S_A) \subset \mathrm{soc}({}_AI)$。逆を示す。$M \subset {}_AI$ を単純部分加群とする。$D$ を適用すると、$D(M)$ は単純で、全射 $P_A \twoheadrightarrow D(M)$ がある。よって、$S_A \simeq D(M)$。再び $D$ を適用して、$D(S_A) \simeq M$
+
+(2)
+まず、$S_A \otimes_A {}_AS \simeq (eA / eJ) \otimes_A (Ae / Je) \simeq eAe / eJe \ne 0$。よって
+
+$$
+\mathrm{Hom}_A({}_AS, D(S_A)) \simeq D(S_A \otimes_A {}_AS) \simeq D(eAe / eJe) \ne 0
+$$
+
+から従う
+
+# 中山同型 $\alpha_{P, P}(\varphi)$
+
+$A$: 体 $k$ 上の有限次元代数
+$e \in A$: 原始的冪等元
+
+$P \coloneqq eA$
+$\nu(P) = D(\mathrm{Hom}_A(P, A)) = D(Ae)$
+
+$\mathrm{Hom}_A(P, P) = eAe$
+$(eAe, eJ(A)e)$ は局所環
+
+$0 \ne \varphi \in D(eAe / eJ(A)e) \subset D(eAe)$
+$w \coloneqq \alpha_{P, P}(\varphi): P \to \nu(P) = D(Ae)$ は
+
+$$
+w(p)(q) = \varphi(pq) \quad (p \in P, q \in Ae)
+$$
+
+を満たす
+
+$\mathrm{Ker}w = \mathrm{rad}(P)$
+
+$\subset$ は $w \ne 0$ から従う。$\supset$ は $\mathrm{rad}(P) = eJ(A)$ から従う
+
+$\mathrm{Im}w = \mathrm{soc}(\nu(P))$
+
+$\mathrm{Im}w$ が単純なことから従う
+
+# $Q \subset P \subset E$
+
+$A$: Abel 圏
+
+$A$ 内で
+
+$$
+Q \subset P \subset E
+$$
+
+とする
+
+完全列 $0 \to P \to E \to P / E \to 0$, $0 \to Q \to E \to Q / E \to 0$ と射 $P \to E / Q$ から $D(A)$ の特三角たち
+
+(A) $P \xrightarrow{i} E \to E / P \xrightarrow{\xi} P[1]$
+(B) $Q \xrightarrow{j} E \to E / Q \xrightarrow{\eta} Q[1]$
+(C) $P \to E / Q \to W \to P[1]$
+
+ができる。(B) を回転すると
+
+(B') $E \to E / Q \to Q[1] \xrightarrow{-j[1]} E[1]$
+
+(A), (B'), (C) に八面体公理を適用すると、$D(A)$ の特三角
+
+$$
+E / P \to W \to Q[1] \xrightarrow{0} (E / P)[1]
+$$
+
+ができる。この特三角は分裂するから、$D(A)$ 内で $W \simeq (E / P) \oplus Q[1]$。八面体公理の可換図式は
+
+$$
+\begin{array}{ccccccc}
+  P &\to& E &\to& E / P &\to& P[1] \\
+  \parallel && \downarrow && \downarrow && \parallel \\
+  P &\to& E / Q &\xrightarrow{\alpha}& (E / P) \oplus Q[1] &\xrightarrow{\beta}& P[1] \\
+  \downarrow && \parallel && \downarrow && \downarrow{\scriptsize{i[1]}} \\
+  E &\to& E / Q &\to& Q[1] &\xrightarrow{-j[1]}& E[1]
+\end{array}
+$$
+
+$A \to D(A)$ の忠実性から、$p: E / Q \to E / P$, $k: Q \to P$ とすると、$\alpha = \begin{pmatrix} p \\ \eta \end{pmatrix}, \beta = (\xi, -k[1])$。よって
+
+$$
+P \to E / Q \xrightarrow{\begin{pmatrix}
+  p \\
+  \eta
+\end{pmatrix}} (E / P) \oplus Q[1] \xrightarrow{(\xi, -k[1])} P[1]
+$$
+
+は特三角
+
+# $P(a)$ に対応する AR 三角
+
+$k$: 体
+$Q$: サイクルを持たない有限な quiver
+
+基本的に有限右 $kQ$ 加群を考える
+
+$kQ$ の直既約な射影加群 (= PIM) は $P(a) \coloneqq a(kQ) \ (a \in Q_0)$。$Q$ の表現としては、各点 $x \in Q_0$ に対して、$P(a)_x$ を $a$ から $x$ へのパスたちが自由生成する $k$ 線形空間とし、arrow $x \xrightarrow{\alpha} y$ に対して、$k$ 線形写像 $P(a)_x \ni p \mapsto p\alpha \in P(a)_y$ を対応させたもの
+
+$(kQ)^\mathrm{op} \simeq k(Q^\mathrm{op})$ だから、直既約かつ射影的な左 $kQ$ 加群 $\tilde{P}(a) \ (a \in Q_0)$ は、各点 $x \in Q_0$ に対して、$\tilde{P}(a)_x$ を $x$ から $a$ へのパスたちが自由生成する $k$ 線形空間とし、arrow $x \xrightarrow{\alpha} y$ に対して、$k$ 線形写像 $\tilde{P}(a)_y \ni p \mapsto \alpha p \in \tilde{P}(a)_x$ を対応させたもの
+
+直既約な単射加群は $I(a) \coloneqq D(\tilde{P}(a)) \ (a \in Q_0)$。$D(\tilde{P}(a)_x) \simeq \tilde{P}(a)_x$ だから、$I(a)$ は、各点 $x \in Q_0$ に対して、$I(a)_x$ を $x$ から $a$ へのパスたちが自由生成する $k$ 線形空間とし、arrow $x \xrightarrow{\alpha} y$ に対して、$I(a)_x \to I(a)_y$ を
+
+$$
+p \mapsto \begin{cases}
+  q &\quad (p = \alpha q \text{ と表せる}) \\
+  0 &\quad (\text{その他})
+\end{cases}
+$$
+
+で定めたものになる
+
+$kQ$ 加群 $E(a) \ (a \in Q_0)$ を次のように定義する。各点 $x \in Q_0$ に対して、$E(a)_x$ を ($a$ から $x$ へのパス or $x$ から $a$ へのパス) が自由生成する $k$ 線形空間とし、arrow $x \xrightarrow{\alpha} y$ に対して、$E(a)_x \to E(a)_y$ を
+
+$$
+p \mapsto \begin{cases}
+  p\alpha &\quad (p \text{ が } a \text{ から } x \text{ へのパス}) \\
+  q &\quad (p \text{ が } x \text{ から } a \text{ へのパスかつ } p = \alpha q \text{ と表せる}) \\
+  0 &\quad (\text{その他})
+\end{cases}
+$$
+
+で定義する。$E(a)$ は、$a$ から $x$ へのパス上では $P(a)$ の定義を、長さ $0$ のパス $a$ 以外の $x$ から $a$ へのパス上では $I(a)$ の定義を採用した $Q$ の表現
+
+$$
+\begin{aligned}
+  i_a&: P(a) \to E(a) \\
+  p_a&: E(a)\to I(a)
+\end{aligned}
+$$
+
+があり、完全列
+
+$$
+0 \to P(a) \to E(a) \to I(a) / \mathrm{soc}(I(a)) \to 0
+$$
+
+$$
+0 \to \mathrm{rad}(P(a)) \to E(a) \to I(a) \to 0
+$$
+
+ができる。よって、$D^b(\mathrm{mod}\text{--}kQ)$ の特三角
+
+$$
+I(a)[-1] \to (I(a) / \mathrm{soc}(I(a)))[-1] \oplus \mathrm{rad}(P(a)) \to P(a) \xrightarrow{p_a \circ i_a} I(a)
+$$
+
+ができる。これが AR 三角なことを示す
+
+$$
+\mathrm{End}_{D^b(\mathrm{mod}\text{--}kQ)}(P(a)) \simeq \mathrm{End}_{kQ}(P(a)) = k
+$$
+
+$\varphi_0 \in D(\mathrm{End}_{kQ}(P(a))) \setminus \{0\}$ を $\varphi_0(\mathrm{id}_{P(a)}) = 1$ で定義する。中山同型 $\alpha_{P(a), P(a)}(\varphi_0): P(a) \to \nu(P(a)) \simeq D(\tilde{P}(a)) = I(a)$ が $p_a \circ i_a$ と整合的なことから従う
+
+$D^b(\mathrm{mod}\text{--}kQ)$ 内の AR 三角
+
+$$
+I(a)[-1] \to C \to P(a) \xrightarrow{w} I(a)
+$$
+
+の $C \in D^b(\mathrm{mod}\text{--}kQ)$ を計算するだけなら、以下のようにもできる。$kQ$ は右遺伝的だから、$C \in D^b(\mathrm{mod}\text{--}kQ)$ 内で
+
+$$
+\begin{aligned}
+  C &\simeq H^\cdot(C) \\
+  &\simeq \mathrm{Ker}w \oplus (\mathrm{Coker}w)[-1] \\
+  &\simeq \mathrm{rad}(P(a)) \oplus (I(a) / \mathrm{soc}(I(a)))[-1]
+\end{aligned}
+$$
+
 # 具体例
 
 $k$: 体
@@ -1272,3 +1486,347 @@ $$
 
 で定義する。$\mathrm{End}_{kQ}(M(i, j)) = k$ だから、$M(i, j)$ は直既約。また、任意の右 $kQ$ 加群は $M(i, j)$ の有限直和と同型。これは端から削っていけばわかる
 
+$M(i, j)$ が射影的 (つまり PIM) $\Leftrightarrow$ $j = n$
+$M(i, j)$ が単射的 $\Leftrightarrow$ $i = 1$
+$M(i, j)$ が単純 $\Leftrightarrow$ $i = j$
+
+$$
+\mathrm{Hom}_Q(M(i, j), M(i', j')) = \begin{cases}
+  k &\quad (i' \le i \le j' \le j) \\
+  0 &\quad (\text{その他})
+\end{cases}
+$$
+
+つまり、「左端を伸ばす or 右端を削る」
+
+左端を 1 つ伸ばす $\iota_{ij}: M(i, j) \hookrightarrow M(i - 1, j) \ (i > 1)$ と右端を 1 つ削る $\pi_{ij}: M(i, j) \twoheadrightarrow M(i, j - 1) \ (i < j)$ がある
+
+$\iota_{ij}, \pi_{ij}$ は既約
+
+$\pi_{ij}$ のみ示す。逆向きの射は $0$ のみだから、$\pi_{ij}$ は section でも retraction でもない。$f: M(i, j) \to M$ と $g: M \to M(i, j - 1)$ が存在して、$\pi_{ij} = g \circ f$ だとする。$M = \bigoplus_l M(i_l, j_l)$ と直既約分解する。ある $l$ が存在して、$f_l \ne 0$ かつ $g_l \ne 0$。$i_l = i$ かつ ($j_l = j - 1$ or $j_l = j$)。$j_l = j$ の場合は $f$ が section で、$j_l = j - 1$ の場合は $g$ が retraction
+
+直既約加群間の既約射は $\pi_{ij}, \iota_{ij}$ の $k^\times$ 倍しかない
+
+$\Gamma(\mathrm{mod}\text{--}kQ)$ を、頂点を直既約 $kQ$ 加群とし、$X$ から $Y$ に $\mathrm{dim}_k \mathrm{Irr}_{kQ}(X, Y)$ 本の arrow を生やした quiver とする。$\Gamma(\mathrm{mod}\text{--}kQ)$ は $\{ (i, j) \mid 1 \le i \le j \le n \}$ を頂点とし、$(i, j)$ からは $(i - 1, j)$ と $(i, j - 1)$ のうち頂点として有効なものたちに $1$ 本ずつ arrow がある。$n = 3$ の場合、$\Gamma(\mathrm{mod}\text{--}kQ)$ は以下のようになる
+
+$$
+\begin{array}{ccccccccc}
+  &&&& M(1, 3) &&&& \\
+  &&& \nearrow && \searrow &&& \\
+  && M(2, 3) &&&& M(1, 2) && \\
+  & \nearrow && \searrow && \nearrow && \searrow & \\
+  M(3, 3) &&&& M(2, 2) &&&& M(1, 1)
+\end{array}
+$$
+
+$j \ne n$ ならば、$M(i, j)$ で終わる AR 列が存在することを示す。まず、$i < j$ ならば、$M(i, j + 1) \oplus M(i + 1, j) \xrightarrow{(\pi_{i, j + 1}, \iota_{i + 1, j})} M(i, j)$ は sink morphism なことが定義からわかる
+
+$$
+0 \to M(i + 1, j + 1) \xrightarrow{\begin{pmatrix} \iota_{i + 1, j + 1} & -\pi_{i + 1, j + 1} \end{pmatrix}} M(i, j + 1) \oplus M(i + 1, j) \xrightarrow{(\pi_{i, j + 1}, \iota_{i + 1, j})} M(i, j) \to 0
+$$
+
+は AR 列。$i = j$ の場合も
+
+$$
+0 \to M(i + 1, j + 1) \xrightarrow{\iota_{i + 1, j + 1}} M(i, j + 1) \xrightarrow{\pi_{i, j + 1}} M(i, j) \to 0
+$$
+
+が AR 列になる。$kQ$ は右遺伝的だから、これらの AR 列は $D^b(\mathrm{mod}\text{--}kQ)$ の AR 三角を誘導する。$M(i, n)$ で終わる AR 三角は、$1 < i < n$ ならば
+
+$$
+M(1, i)[-1] \to M(i + 1, n) \oplus M(1, i - 1)[-1] \to M(i, n) \to M(1, i)
+$$
+
+であり、それ以外の場合は、成立しない項を $0$ にしたものになる。よって、$\Gamma(D^b(\mathrm{mod}\text{--}kQ))$ は
+
+$$
+\begin{array}{ccccccccccccccccc}
+  M(2, 2)[-1] &&&& M(1, 1)[-1] &&&& M(1, 3) &&&& M(3, 3)[1] &&&& M(2, 2)[1] \\
+  & \searrow && \nearrow && \searrow && \nearrow && \searrow && \nearrow && \searrow && \nearrow & \\
+  && M(1, 2)[-1] &&&& M(2, 3) &&&& M(1, 2) &&&& M(2, 3)[1] && \\
+  & \nearrow && \searrow && \nearrow && \searrow && \nearrow && \searrow && \nearrow && \searrow & \\
+  M(1, 3)[-1] &&&& M(3, 3) &&&& M(2, 2) &&&& M(1, 1) &&&& M(1, 3)[1]
+\end{array}
+$$
+
+Translation は同じ行の直前のものを対応させる写像になる
+
+# t-構造
+
+三角圏 $\mathcal{D}$ の t-構造とは、同型で閉じた充満部分圏 $\mathcal{D}^{\le 0}, \mathcal{D}^{\ge 0} \subset \mathcal{D}$ の組で、$\mathcal{D}^{\le n} \coloneqq \mathcal{D}^{\le 0}[-n], \mathcal{D}^{\ge n} \coloneqq \mathcal{D}^{\ge 0}[-n]$ とすると、以下の (1) 〜 (3) を満たすもののことをいう
+
+(1) $X \in \mathcal{D}^{\le 0}$ と $Y \in \mathcal{D}^{\ge 1}$ に対して、$\mathrm{Hom}_{\mathcal{D}}(X, Y) = 0$
+(2) $\mathcal{D}^{\le 0} \subset \mathcal{D}^{\le 1}$, $\mathcal{D}^{\ge 1} \subset \mathcal{D}^{\ge 0}$
+(3) 任意の $Y \in \mathcal{D}$ に対して、$X \in \mathcal{D}^{\le 0}$, $Z \in \mathcal{D}^{\ge 1}$ と特三角 $X \to Y \to Z \to X[1]$ が存在する
+
+$\mathcal{D}^{\le 0}, \mathcal{D}^{\ge 0} \subset \mathcal{D}$ が部分加法圏になることは少し下の補題から従う
+
+$\mathcal{H} \coloneqq \mathcal{D}^{\le 0} \cap \mathcal{D}^{\ge 0}$
+
+$A$: Abel 圏
+$\mathcal{D}^{\le 0} \subset D^\star(A)$ を、正の次数のコホモロジーが消える複体のなす充満部分圏とする。$\mathcal{D}^{\ge 0} \subset D^\star(A)$ も同様に定義する。(2) は明らか。(3) は特三角
+
+$$
+\mathrm{smt}^{\le 0}(Y) \to Y \to \mathrm{smt}^{\ge 1}(Y) \to \mathrm{smt}^{\le 0}(Y)[1]
+$$
+
+があることから従う。(1) を示す。$\mathrm{smt}^{\ge 1}(Y)$ を考えれば、$Y^i = 0 \ (i < 1)$ として良い。擬同型 $X \leftarrow M$ と $K^\star(A)$ の射 $f: M \to Y$ があるとする。擬同型 $\mathrm{smt}^{\le 0}(M) \to M$ を考えれば、$M^i = 0 \ (i > 0)$ として良い。よって、$f = 0$
+
+$\mathcal{H} \simeq A$
+
+# Torsion pair
+
+$A$: 加法圏
+$T, F \subset A$: 充満部分圏
+$(T, F)$ が $A$ 上の torsion pair とは
+
+(i) 任意の $X \in T$, $Y \in F$ に対して、$\mathrm{Hom}_A(X, Y) = 0$
+(ii) $X \in A$ が $\mathrm{Hom}_A(X, Y) = 0 \ (\forall Y \in F)$ を満たせば、$X \in T$
+(iii) $Y \in A$ が $\mathrm{Hom}_A(X, Y) = 0 \ (\forall X \in T)$ を満たせば、$Y \in F$
+
+を満たすことをいう
+
+$T, F$ は同型で閉じた部分加法圏
+
+[Lem]
+$\mathcal{D}$: t-構造を持つ三角圏
+$(\mathcal{D}^{\le 0}, \mathcal{D}^{\ge 1})$ は torsion pair
+
+(i) 明らか
+
+(ii) $X \in \mathcal{D}$ は $\mathrm{Hom}_{\mathcal{D}}(X, Y) = 0 \ (Y \in \mathcal{D}^{\ge 1})$ を満たすとする。特三角 $A \to X \to B \to A[1]$ で $A \in \mathcal{D}^{\le 0}, B \in \mathcal{D}^{\ge 1}$ を満たすものを取る。$\mathrm{Hom}_{\mathcal{D}}(-, B)$ を取れば、$0 = \mathrm{Hom}_{\mathcal{D}}(X, B) \to \mathrm{Hom}_{\mathcal{D}}(B, B) \to \mathrm{Hom}_{\mathcal{D}}(A[1], B) = 0$ は完全。$\mathrm{Hom}_{\mathcal{D}}(B, B) = 0$ だから $B = 0$。よって、$X \simeq A \in \mathcal{D}^{\le 0}$
+
+(iii) $Y \in \mathcal{D}$ は $\mathrm{Hom}_{\mathcal{D}}(X, Y) = 0 \ (X \in \mathcal{D}^{\le 0})$ を満たすとする。特三角 $A \to Y \to B \to A[1]$ で $A \in \mathcal{D}^{\le 0}, B \in \mathcal{D}^{\ge 1}$ を満たすものを取る。$\mathrm{Hom}_{\mathcal{D}}(A, -)$ を取れば、$0 = \mathrm{Hom}_{\mathcal{D}}(A, Y) \to \mathrm{Hom}_{\mathcal{D}}(A, A) \to \mathrm{Hom}_{\mathcal{D}}(A, B[-1]) = 0$ は完全。$\mathrm{Hom}_{\mathcal{D}}(A, A) = 0$ だから $A = 0$。よって、$Y \simeq B \in \mathcal{D}^{\ge 1}$
+
+# Repetitive algebra
+
+$A$: 体 $k$ 上の有限次元代数
+
+$Q \coloneqq D(A)$ は両側 $A$ 加群
+
+単位的とは限らない $k$ 代数 $\hat{A}$ を、$k$ 線形空間としては $\hat{A} \coloneqq \bigoplus_{i \in \mathbb{Z}} A \oplus \bigoplus_{i \in \mathbb{Z}} Q$ とし、積を
+
+$$
+(a_i, \varphi_i) \cdot (b_i, \psi_i) \coloneqq (a_i b_i, a_{i + 1}\psi_i + \varphi_i b_i)
+$$
+
+で定義する。$(a_i, \varphi_i)$ を $\sum_i a_i E_{ii} + \sum_i \varphi_i E_{i + 1, i}$ と思うと見やすい
+
+$\hat{A}$ 加群 $M$ には条件 $\hat{A}M = M$ を課す
+
+$\hat{A}$ 加群と、$A$ 加群の族 $M_i \ (i \in \mathbb{Z})$ と $A$ 加群の射の族 $f'_i: Q \otimes_A M_i \to M_{i + 1}$ で $f'_{i + 1}(1 \otimes f'_i) = 0$ を満たすものは 1 対 1 対応する
+
+$M$ を $\hat{A}$ 加群とする。$M_i \coloneqq E_{ii}M$ とし、$A \times M_i \ni (a, x_i) \mapsto (aE_{ii})x_i = E_{ii}(aE_{ii})x_i \in M_i$ で $A$ 加群とみなす。$f'_i(q \otimes x_i) \coloneqq (qE_{i + 1, i})x_i = E_{i + 1, i + 1}(qE_{i + 1, i})x_i \in M_{i + 1}$
+
+逆に、$\cdots M_i \overset{f'_i}{\sim} M_{i + 1} \cdots$ とする。$M \coloneqq \bigoplus_i M_i$ とし、$\hat{A} \times M \ni (\sum_i a_i E_{ii} + \sum_i q_i E_{i + 1, i}, \sum_i x_i) \mapsto \sum_i a_i x_i + \sum_i f'_i(q_i \otimes x_i) \in M$ で $\hat{A}$ 加群とみなせば良い
+
+$M, N$ を $\hat{A}$ 加群とする。$\hat{A}$ 加群の射 $h: M \to N$ は、$A$ 加群の射の族 $h_i: M_i \to N_i$ で
+
+$$
+\begin{array}{ccc}
+  Q \otimes_A M_i &\xrightarrow{f'_i}& M_{i + 1} \\
+  \downarrow{\scriptsize{1 \otimes h_i}} && \downarrow{\scriptsize{h_{i + 1}}} \\
+  Q \otimes_A N_i &\xrightarrow{g'_i}& N_{i + 1}
+\end{array}
+$$
+
+を満たすものと 1 対 1 対応する
+
+$f'_i: Q \otimes_A M_i \to M_{i + 1}$ は $A$ 加群の射 $f_i: M_i \to \mathrm{Hom}_A(Q, M_{i + 1})$ を誘導し、$f_{i + 1, *} \circ f_i = 0$ を満たす
+
+$h_i$ に対する条件は
+
+$$
+\begin{array}{ccc}
+  M_i &\xrightarrow{f_i}& \mathrm{Hom}_A(Q, M_{i + 1}) \\
+  \downarrow{\scriptsize{h_i}} && \downarrow{\scriptsize{h_{i + 1, *}}} \\
+  N_i &\xrightarrow{g_i}& \mathrm{Hom}_A(Q, N_{i + 1})
+\end{array}
+$$
+
+# $\hat{A}\text{--}\mathrm{mod}$ が Frobenius 圏になること
+
+$\hat{A}\text{--}\mathrm{mod}$ は Frobenius 圏
+
+[充分射影加群を持つこと]
+$A$ 加群 $X$ に対して、$\hat{A}$ 加群 $L_n(X)$ を $L_n(X) \coloneqq (\cdots 0 \sim \overset{n}{X} \sim \overset{n + 1}{Q \otimes_A X} \sim 0 \cdots)$ で定義する。$\hat{A}$ 加群 $Y$ に対して
+
+$$
+\mathrm{Hom}_{\hat{A}}(L_n(X), Y) \simeq \mathrm{Hom}_A(X, Y_n)
+$$
+
+よって、$A$ 加群 $P$ が射影的ならば、$\hat{A}$ 加群 $L_n(P)$ も射影的。$M$ を有限 $\hat{A}$ 加群とする。射影的な有限 $A$ 加群 $P_n$ からの全射 $P_n \twoheadrightarrow M_n$ を取る。$M_n = 0$ ならば $P_n = 0$ とする。$\bigoplus_n L(P_n) \to M$ は射影的な有限 $\hat{A}$ 加群からの全射
+
+[充分単射加群を持つこと]
+$A$ 加群 $Y$ に対して、$\hat{A}$ 加群 $R_n(Y)$ を $R_n(Y) \coloneqq (\cdots 0 \sim \overset{n - 1}{\mathrm{Hom}_A(Q, Y)} \sim \overset{n}{Y} \sim 0 \cdots)$ で定義する。$\hat{A}$ 加群 $X$ に対して
+
+$$
+\mathrm{Hom}_{\hat{A}}(X, R_n(Y)) \simeq \mathrm{Hom}_A(X_n, Y)
+$$
+
+よって、$A$ 加群 $I$ が単射的ならば、$\hat{A}$ 加群 $R_n(I)$ も単射的。$M$ を有限 $\hat{A}$ 加群とする。単射的な有限 $A$ 加群 $I_n$ への単射 $M_n \hookrightarrow I_n$ を取る。$M_n = 0$ ならば $I_n = 0$ とする。$M \to \bigoplus_n R(I_n)$ は単射的な有限 $\hat{A}$ 加群への単射
+
+[射影加群 $\Rightarrow$ 単射加群]
+射影的な有限 $A$ 加群 $P$ に対して、$\mathrm{Hom}_A(Q, Q \otimes_A P) \simeq \nu^{-1}(\nu(P)) \simeq P$。よって
+
+$$
+L_n(P) \simeq R_{n + 1}(Q \otimes_A P) \simeq R_{n + 1}(\nu(P))
+$$
+
+[単射加群 $\Rightarrow$ 射影加群]
+単射的な有限 $A$ 加群 $I$ に対して、$Q \otimes_A \mathrm{Hom}_A(Q, I) \simeq \nu(\nu^{-1}(I)) \simeq I$。よって
+
+$$
+R_n(I) \simeq L_{n - 1}(\mathrm{Hom}(Q, I)) = L_{n - 1}(\nu^{-1}(I))
+$$
+
+$A\text{--}\underline{\mathrm{mod}}$ は三角圏
+
+加法的関手 $F: A\text{--}\mathrm{mod} \to \hat{A}\text{--}\mathrm{mod} \to \hat{A}\text{--}\underline{\mathrm{mod}}$ は忠実充満
+
+充満なことは明らか。忠実なことを示す。$M, N \in A\text{--}\mathrm{mod}$ とする。$f: M \to N$ を $A$ 加群の射とする。$\underline{f} = 0$ ならば $f = 0$ を示せば良い。単射的な有限 $\hat{A}$ 加群 $J$ が存在して、$f$ は $M \to J \to N$ と分解する。単射的な有限 $A$ 加群 $I$ と単射 $M \hookrightarrow I$ を取る。$\hat{A}$ 加群の単射 $M \hookrightarrow R_0(I) = (\cdots 0 \sim \overset{-1}{\mathrm{Hom}_A(Q, I)} \to \overset{0}{I} \sim 0 \cdots)$ がある
+
+$$
+\begin{array}{ccc}
+  M &\hookrightarrow& R_0(I) \\
+  & \searrow & \downarrow \\
+  && J
+\end{array}
+$$
+
+と分解するから、$f$ は $M \hookrightarrow R_0(I) \xrightarrow{g} N$ と分解するとして良い。$g_0: I \to N$ は $\nu^{-1}(g_0): \nu^{-1}(I) \to \nu^{-1}(N)$ が消える。よって、$g_0 = 0$ だから $f = g_0 \circ (M \hookrightarrow I) = 0$
+
+[Lem]
+$M, N \in A\text{--}\mathrm{mod}$
+
+$$
+\underline{\mathrm{Hom}}_{\hat{A}}(M, N[i]) \simeq \mathrm{Ext}_A^i(M, N)
+$$
+
+$\hat{A}$ 加群 $N$ の単射分解 $0 \to N \to I^0 \to I^1 \to \cdots$ と射影分解 $\cdots \to P^{-2} \to P^{-1} \to N \to 0$ を取る。$E \coloneqq (\cdots \to P^{-2} \to P^{-1} \to I^0 \to I^1 \to \cdots) \in K(\hat{A}\text{--}\mathrm{mod})$ は acyclic。$Z^i \coloneqq \mathrm{Ker} d^i_E = \mathrm{Im} d^{i - 1}_E$ とすると、$N[i] \simeq Z^i$。$\mathrm{Hom}_{\hat{A}}(M, Z^i) \simeq \mathrm{Hom}_{C(\hat{A}\text{--}\mathrm{mod})}(M, E[i])$ だが
+
+$$
+\underline{\mathrm{Hom}}_{\hat{A}}(M, Z^i) \simeq \mathrm{Hom}_{K(\hat{A}\text{--}\mathrm{mod})}(M, E[i])
+$$
+
+もわかる。よって
+
+$$
+\begin{aligned}
+  \underline{\mathrm{Hom}}_{\hat{A}}(M, N[i]) &\simeq \underline{\mathrm{Hom}}_{\hat{A}}(M, Z^i) \\
+  &\simeq \mathrm{Hom}_{K(\hat{A}\text{--}\mathrm{mod})}(M, E[i]) \\
+  &\simeq H^i(\mathrm{Hom}^\cdot_{\hat{A}}(M, E))
+\end{aligned}
+$$
+
+$N$ の射影分解を特別なものに取り替える。射影的 $A$ 加群 $P_{n, i} \ (n < 0, i \ge 0)$ で $P^n = \bigoplus_{i \ge 0} L_i(P_{n, i}) \ (n < 0)$ と表せるとして良い
+
+$$
+\begin{aligned}
+  \mathrm{Hom}_{\hat{A}}(M, P^n) &= \bigoplus_{i \ge 0} \mathrm{Hom}_{\hat{A}}(M, L_i(P_{n, i})) \\
+  &= \bigoplus_{i \ge 0} \mathrm{Hom}_{\hat{A}}(M, R_{i + 1}(\nu(P_{n, i}))) \\
+  &= \bigoplus_{i \ge 0} \mathrm{Hom}_A(M_{i + 1}, \nu(P_{n, i})) \\
+  &= 0
+\end{aligned}
+$$
+
+だから
+
+$$
+\begin{aligned}
+  \underline{\mathrm{Hom}}_{\hat{A}}(M, N[i]) &\simeq H^i(\mathrm{Hom}^\cdot_{\hat{A}}(M, E)) \\
+  &\simeq H^i(\mathrm{Hom}^\cdot_{\hat{A}}(M, I)) \\
+  &(\simeq \mathrm{Ext}_{\hat{A}}^i(M, N))
+\end{aligned}
+$$
+
+ただし、$I \coloneqq (0 \to I^0 \to I^1 \to \cdots)$。さらに、$N$ の単射分解を特別なものに取り替える。単射的 $A$ 加群 $I_{n, i} \ (n \ge 0, i \le 0)$ で $I^n = \bigoplus_{i \le 0} R_i(I_{n, i}) \ (n \ge 0)$ と表せるとして良い
+
+$$
+\begin{aligned}
+  \mathrm{Hom}_{\hat{A}}(M, I^n) &= \bigoplus_{i \le 0} \mathrm{Hom}_{\hat{A}}(M, R_i(I_{n, i})) \\
+  &= \bigoplus_{i \le 0} \mathrm{Hom}_A(M_i, I_{n, i}) \\
+  &= \mathrm{Hom}_A(M, I_{n, 0})
+\end{aligned}
+$$
+
+$0 \to M \to I_{0, 0} \to I_{1, 0} \to \cdots$ は $A$ 加群 $N$ の単射分解だから
+
+$$
+\begin{aligned}
+  \underline{\mathrm{Hom}}_{\hat{A}}(M, N[i]) &\simeq H^i(\mathrm{Hom}^\cdot_{\hat{A}}(M, I)) \\
+  &\simeq H^i(\mathrm{Hom}^\cdot_A(M, I_{\cdot, 0})) \\
+  &\simeq \mathrm{Ext}_A^i(M, N) \\
+\end{aligned}
+$$
+
+# $T(A)$ との関係
+
+$A$: 体 $k$ 上の有限次元代数
+
+$T(A)$ は $k$ 線形空間 $T(A) \coloneqq A \oplus Q$ に
+
+$$
+(a, \varphi) \cdot (b, \psi) \coloneqq (ab, a\psi + \varphi b)
+$$
+
+で積を入れた単位的 $k$ 代数。$T(A)$ は $0$ 次を $A$ とし、$1$ 次を $Q$ とすると、$\mathbb{Z}$ 次数付き $k$ 代数になる。$\mathbb{Z}$ 次数付き有限 $T(A)$ 加群の圏を $T(A)\text{--}\mathrm{mod}^\mathbb{Z}$ で表す
+
+$\hat{A}\text{--}\mathrm{mod} \simeq T(A)\text{--}\mathrm{mod}^\mathbb{Z}$
+
+# one-point extension, one-point coextension
+
+$k$: 体
+$A$: 有限次元 $k$ 代数
+$S$: 有限次元単純 $k$ 代数
+$M$: 有限次元 $A$-$S$ 両側加群
+
+$$
+A[M] \coloneqq \left\{ \begin{pmatrix}
+  a & m \\
+  0 & s
+\end{pmatrix} \middle| a \in A, m \in M, s \in S \right\}
+$$
+
+は $k$ 代数になる
+
+$A_n$ を $k$ 上の $n \times n$ 上三角行列たちとすると、$k^n$ は $A_n$-$k$ 両側加群であり、$A_n[k^n] \simeq A_{n + 1}$
+
+[Lem]
+有限次元 $k$ 代数 $B$ に対して、$B$ が $A[M]$ と表せることと、$B$ が単純な単射加群を持つことは同値
+
+[$\Rightarrow$]
+$k$ 上の斜体 $D$ が存在して、$S \simeq M_n(D)$。横ベクトル $P \coloneqq D^n$ を右 $A[M]$ 加群とみなす。$P$ は単純かつ射影的な右 $A[M]$ 加群。よって、$D(P)$ は単純かつ射影的な左 $A[M]$ 加群
+
+[$\Leftarrow$]
+$P \coloneqq D(I)$ は単純かつ射影的な右 $B$ 加群。$B_B$ の PIM への分解を固定し、$P$ と同型な PIM の直和を $Q \subset B_B$ とする。$Q$ に対応する冪等元を $e \in B$ とし、$f \coloneqq 1 - e \in B$ とする。$eBf = 0$ を示す。$0 \ne x \in eBf$ とすると、$t: fB \xrightarrow{x \cdot} eB = Q$ は $0$ でない。よって、$\pi: Q \to P$ が存在して、$\pi \circ t: fB \to P$ は $0$ でない。$P$ は単純だから、$\pi \circ t$ は全射。$P$ は射影的だから、$P$ が $fB$ の直和因子になって矛盾する
+
+$$
+S \coloneqq eBe = \mathrm{End}_B(Q) \simeq M_r(\mathrm{End}_B(P))
+$$
+
+は単純 $k$ 代数。よって、$A \coloneqq fBf$, $M \coloneqq fBe$ とすれば良い
+
+$D(M)$ は $S$-$A$ 両側加群だが
+
+$$
+[M]A \coloneqq \left\{ \begin{pmatrix}
+  s & \varphi \\
+  0 & a
+\end{pmatrix} \middle| s \in S, \varphi \in D(M), a \in A \right\}
+$$
+
+も $k$ 代数になる
+
+$$
+([M]A)^\mathrm{op} \simeq A^\mathrm{op}[D(M)]
+$$
+
+[Lem]
+有限次元 $k$ 代数 $B$ に対して、$B$ が $[M]A$ と表せることと、$B$ が単純な射影加群を持つことは同値
+
+# $\hat{A}\text{--}\mathrm{mod}$ の t-構造
+
+$A$: 体 $k$ 上の有限次元代数
+
+$\hat{A}\text{--}\mathrm{mod}$ は t-構造を持ち、heart は $A\text{--}\mathrm{mod}$ と圏同値
