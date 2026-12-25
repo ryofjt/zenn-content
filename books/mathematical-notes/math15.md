@@ -940,7 +940,7 @@ $$
 $X$ は $D^b$ 内で直既約だから、前半か後半が $D^b$ 内で消える。前半が消える場合は、$D^b$ 内で $X \simeq (\cdots \to 0 \to B_0 \to X_0 \to 0 \to \cdots) \simeq H^0(X)[0]$。後者が消える場合は、同じ操作を帰納的に続ければ良い
 
 [Prop]
-有限次元 $k$ 代数が直前の命題の $\Rightarrow$ を満たせば、$A$ は左遺伝的
+有限次元 $k$ 代数 $A$ が直前の命題の $\Rightarrow$ を満たせば、$A$ は左遺伝的
 
 直既約分解を考えれば、任意の $X \in D^b(A\text{--}\mathrm{mod})$ に対して、$X \simeq H^\cdot(X)$ が成り立つ。ただし、$H^\cdot(X)$ は $0$ 射で複体とみす
 
@@ -1825,8 +1825,18 @@ $$
 [Lem]
 有限次元 $k$ 代数 $B$ に対して、$B$ が $[M]A$ と表せることと、$B$ が単純な射影加群を持つことは同値
 
+# 安定圏での同型
+
+$(B, S)$: Frobenius 圏
+
+$\underline{E}$ 内で $X \simeq Y$ $\Leftrightarrow$ ある $S$-単射的対象 $I, J$ が存在して、$E$ 内で $X \oplus I \simeq Y \oplus J$
+
+TODO
+
 # $\hat{A}\text{--}\mathrm{mod}$ の t-構造
 
 $A$: 体 $k$ 上の有限次元代数
 
 $\hat{A}\text{--}\mathrm{mod}$ は t-構造を持ち、heart は $A\text{--}\mathrm{mod}$ と圏同値
+
+TODO
