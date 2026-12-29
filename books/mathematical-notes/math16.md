@@ -555,16 +555,319 @@ $$
 
 # 安定圏での同型
 
+https://zenn.dev/ryoaq/books/mathematical-notes/viewer/math14#%E5%AE%8C%E5%85%A8%E9%96%A2%E6%89%8B
+
 $(B, S)$: Frobenius 圏
 
 $\underline{E}$ 内で $X \simeq Y$ $\Leftrightarrow$ ある $S$-単射的対象 $I, J$ が存在して、$E$ 内で $X \oplus I \simeq Y \oplus J$
 
-TODO
+$\Rightarrow$ を示す。$\underline{f}: X \to Y$, $\underline{g}: Y \to X$ は互いに逆写像だとする。$S$-射影的対象 $P$ からの $S$-全射 $p: P \to Y$ がある
 
-# $\hat{A}\text{--}\mathrm{mod}$ の t-構造
+$$
+(f, p): X \oplus P \to Y
+$$
+
+は $S$-全射。よって、$S$-完全列 $K \to X \oplus P \to Y$ がある。この $S$-完全列が分裂することを示す。$S$-単射的対象 $I$ と $v: Y \to I$, $u: I \to Y$ が存在して、$fg = 1 - uv$。$I$ は $S$-射影的だから、$w: I \to P$ が存在して
+
+$$
+\begin{array}{ccc}
+  P &\xrightarrow{p}& Y \\
+  \uparrow{\scriptsize{w}} & \nearrow{\scriptsize{u}} & \\
+  I &&
+\end{array}
+$$
+
+$s \coloneqq \begin{pmatrix} g \\ wv \end{pmatrix}: Y \to X \oplus P$ とおくと、$(f, p)s = fg + pwv = fg + uv = 1$。よって、$S$-完全列 $K \to X \oplus P \to Y$ は右分裂し、$X \oplus P \simeq Y \oplus K$。あとは、$K$ が $S$-単射的なことを示せば良い。$t: X \to K$ とおくと、$\begin{pmatrix} \underline{f} \\ \underline{t} \end{pmatrix}: X \to Y \oplus K$ は $\underline{E}$ 内の同型だから、逆射 $(\underline{a}, \underline{b}): Y \oplus K \to X$ が存在する。$\underline{f}$ は可逆だから、$\underline{b} = 0$ であり、$\underline{\mathrm{id}}_K = \underline{t}\underline{b} = 0$。よって、ある $S$-単射的対象 $J$ が存在して
+
+$$
+\begin{array}{ccc}
+  K &=& K \\
+  & \searrow & \uparrow \\
+  && J
+\end{array}
+$$
+
+簡単な議論で、$K$ も $S$-単射的なことがわかる
+
+# Generating subcategory
+
+$C$: 三角圏
+$a \subset C$: 充満部分圏
+
+充満部分圏 $a(i) \subset C \ (i \ge 0)$ を帰納的に定義する。まず、$a \subset a(0) \subset C$ を零対象を含み同型と整数シフトで閉じた最小の充満部分圏とする。$a(i)$ まで定義できたとする。$a(i + 1) \subset C$ を、$C$ の特三角 $X \to Y \to Z \to X[1]$ が $X, Y \in a(i)$ を満たせば $Z \in a(i + 1)$ となる最小の充満部分圏と定義する
+
+$a(i)$ は零対象を含み同型と整数シフトで閉じている
+
+$$
+a(0) \subset a(1) \subset a(2) \subset \cdots
+$$
+
+$a(\infty) \coloneqq \bigcup_{i \ge 0} a(i) \subset C$ は
+
+(0) $a$ を含む
+(1) 零対象を含み同型と整数シフトで閉じている
+(2) $\mathrm{cone}$ で閉じている
+
+を満たす最小の充満部分圏
+
+$a(\infty) = C$ のとき、$a$ を $C$ の generating subcategory という
+
+$a$: Abel 圏
+$a \subset D^b(a)$ は generating subcategory
+
+$X = (\cdots \to 0 \to X_p \to \cdots \to X_q \to 0 \to \cdots) \in D^b(a)$ に対して、$X \in a(\infty)$ を示す。$q - p$ に関する帰納法を使う。$p = q$ の場合は明らか。$p < q$ とする。短完全列
+
+$$
+0 \to X_q[-q] \to X \to X^{\le q - 1} \to 0
+$$
+
+から特三角 $X^{\le q - 1}[-1] \to X_q[-q] \to X \to X^{\le q - 1}$ が誘導されることから従う
+
+$R$: $\mathrm{gl. dim} R < \infty$ の環
+$\mathcal{P} \subset R\text{--}\mathrm{Mod}$: 射影加群たちがなす充満部分圏
+$\mathcal{P} \subset D^b(R\text{--}\mathrm{Mod})$ は generating subcategory
+
+射影加群からなる複体 $P \coloneqq (0 \to P^a \to \cdots \to P^b \to 0) \in D^b(R\text{--}\mathrm{Mod})$ が $\mathcal{P}(\infty)$ に入ることを示せば良い。$b - a$ に関する帰納法で従う
 
 $A$: 体 $k$ 上の有限次元代数
+$\mathrm{gl. dim} A < \infty$ ならば、$A\text{--}\mathrm{mod} \subset \hat{A}\text{--}\underline{\mathrm{mod}}$ は generating subcategory
 
-$\hat{A}\text{--}\mathrm{mod}$ は t-構造を持ち、heart は $A\text{--}\mathrm{mod}$ と圏同値
+$X \in A\text{--}\mathrm{mod}$ に対して、$i_k(X) \coloneqq (0 \sim \overset{k}{X} \sim 0) \in \hat{A}\text{--}\mathrm{mod}$ とおく。単射的な $I \in A\text{--}\mathrm{mod}$ に対して、$\hat{A}$ 加群の完全列
 
-TODO
+$$
+0 \to i_k(I) \to R_k(I) \to i_{k - 1}(\nu^{-1}(I)) \to 0
+$$
+
+があるが、$R_k(I)$ は単射的だから、$i_k(I)[1] = i_{k - 1}(\nu^{-1}(I))$
+
+$C \coloneqq (A\text{--}\mathrm{mod})(\infty) \subset \hat{A}\text{--}\underline{\mathrm{mod}}$ とする。まず、$X \in A\text{--}\mathrm{mod}$ に対して、$i_k(X) \in C$ を示す。$k = 0$ の場合は明らか。$k \ge 0$ まで示せたとする。単射分解 $0 \to X \to I^0 \to \cdots \to I^n \to 0$ を取る。$n$ に関する帰納法を使う。$n = 0$ なら $X$ は単射的で $i_{k + 1}(X) = i_k(\nu^{-1}(X))[-1] \in C$。$n \ge 1$ とする。完全列 $0 \to X \to I^0 \to C \to 0$, $0 \to C \to I^1 \to \cdots \to I^n \to 0$ に分解する。$\hat{A}$ 加群の完全列 $0 \to i_{k + 1}(X) \to i_{k + 1}(I^0) \to i_{k + 1}(C) \to 0$ から特三角
+
+$$
+i_{k + 1}(I^0)[-1] \to i_{k + 1}(C)[-1] \to i_{k + 1}(X) \to i_{k + 1}(I^0)
+$$
+
+が誘導される。よって、$i_{k + 1}(X) \in C$。次に、$k \le 0$ まで示せたとする。射影分解 $0 \to P^n \to \cdots \to P^0 \to X \to 0$ を取る。$n$ に関する帰納法を使う。$n = 0$ なら $X$ は射影的で $i_{k - 1}(X) = i_k(\nu(X))[1] \in C$。$n \ge 1$ とする。完全列 $0 \to K \to P^0 \to X \to 0$, $0 \to P^n \to \cdots \to P^1 \to K \to 0$ に分解する。$\hat{A}$ 加群の完全列 $0 \to i_{k - 1}(K) \to i_{k - 1}(P^0) \to i_{k - 1}(X) \to 0$ から特三角
+
+$$
+i_{k - 1}(K) \to i_{k - 1}(P^0) \to i_{k - 1}(X) \to i_{k - 1}(K)[1]
+$$
+
+が誘導される。よって、$i_{k - 1}(X) \in C$
+
+$M = (0 \sim M_a \sim \cdots \sim M_b \sim 0) \in \hat{A}\text{--}\mathrm{mod}$ に対して、$M \in C$ を示す。$b - a$ に関する帰納法を使う。$a = b$ の場合は示した。$\hat{A}$ 加群の完全列 $0 \to M_{\ge a + 1} \to M \to i_a(M) \to 0$ から特三角
+
+$$
+i_a(M)[-1] \to M_{\ge a + 1} \to M \to i_a(M)
+$$
+
+が誘導される。よって、$M \in C$
+
+# Generating subcategory の性質
+
+$F: C \to C'$: 三角圏間の三角関手
+$a \subset C$: generating subcategory
+
+(1) 任意の $X, Y \in a$ と $i \in \mathbb{Z}$ に対して、$\mathrm{Hom}_C(X, Y[i]) \to \mathrm{Hom}_{C'}(F(X), F(Y)[i])$ が同型ならば、$F$ は忠実充満
+(2) さらに $F(a) \subset C'$ が generating subcategory ならば、$F$ は三角圏の同値
+
+(1)
+$X \in a(r)$, $Y \in a(s)$ に対して、$\mathrm{Hom}_C(X, Y) \to \mathrm{Hom}_{C'}(F(X), F(Y))$ が全単射を示す。まず、$r = 0$ の場合を示す。$s$ に関する帰納法を使う。$s = 0$ の場合は明らか。$s > 0$ とする。$P, Q \in a(s - 1)$ と特三角 $P \to Q \to Y \to P[1]$ が存在する。$F(P) \to F(Q) \to F(Y) \to F(P)[1]$ も特三角だから、コホモロジー関手 $\mathrm{Hom}_C(X, -)$, $\mathrm{Hom}_{C'}(F(X), -)$ を適用して
+
+$$
+\begin{array}{ccccccccc}
+  \mathrm{Hom}_C(X, P) &\to& \mathrm{Hom}_C(X, Q) &\to& \mathrm{Hom}_C(X, Y) &\to& \mathrm{Hom}_C(X, P[1]) &\to& \mathrm{Hom}_C(X, Q[1]) \\
+  \downarrow{\scriptsize{\sim}} && \downarrow{\scriptsize{\sim}} && \downarrow && \downarrow{\scriptsize{\sim}} && \downarrow{\scriptsize{\sim}} \\
+  \mathrm{Hom}_{C'}(F(X), F(P)) &\to& \mathrm{Hom}_{C'}(F(X), F(Q)) &\to& \mathrm{Hom}_{C'}(F(X), F(Y)) &\to& \mathrm{Hom}_{C'}(F(X), F(P)[1]) &\to& \mathrm{Hom}_{C'}(F(X), F(Q)[1])
+\end{array}
+$$
+
+5 lemma から中央の射も全単射。$r > 0$ とする。$U, V \in a(r - 1)$ と特三角 $U \to V \to X \to U[1]$ が存在する。$F(U) \to F(V) \to F(X) \to F(U)[1]$ も特三角だから、コホモロジー関手 $\mathrm{Hom}_C(-, Y)$, $\mathrm{Hom}_{C'}(-, F(Y))$ を適用して
+
+$$
+\begin{array}{ccccccccc}
+  \mathrm{Hom}_C(V[1], Y) &\to& \mathrm{Hom}_C(U[1], Y) &\to& \mathrm{Hom}_C(X, Y) &\to& \mathrm{Hom}_C(V, Y) &\to& \mathrm{Hom}_C(U, Y) \\
+  \downarrow{\scriptsize{\sim}} && \downarrow{\scriptsize{\sim}} && \downarrow && \downarrow{\scriptsize{\sim}} && \downarrow{\scriptsize{\sim}} \\
+  \mathrm{Hom}_{C'}(F(V)[1], F(Y)) &\to& \mathrm{Hom}_{C'}(F(U)[1], F(Y)) &\to& \mathrm{Hom}_{C'}(F(X), F(Y)) &\to& \mathrm{Hom}_{C'}(F(V), F(Y)) &\to& \mathrm{Hom}_{C'}(F(U), F(Y))
+\end{array}
+$$
+
+5 lemma から中央の射も全単射
+
+(2)
+$F$ が本質的全射なことを示せば良い。$X \in F(a)(r)$ とする。$r$ に関する帰納法を使う。$r = 0$ の場合は明らか。$r > 0$ とする。$P, Q \in F(a)(r - 1)$ と特三角 $P \to Q \to X \to P[1]$ が存在する。$\tilde{P}, \tilde{Q} \in C$ が存在して、$P \simeq F(\tilde{P}), Q \simeq F(\tilde{Q})$。$F$ は充満関手だから $P \to Q$ に対応する $\tilde{P} \to \tilde{Q}$ がある。特三角 $\tilde{P} \to \tilde{Q} \to \tilde{X} \to \tilde{P}[1]$ に延長する。$P \to Q \to F(\tilde{X}) \to P[1]$ は特三角だから、$X \simeq F(\tilde{X})$
+
+# 加法圏の局所化
+
+https://zenn.dev/link/comments/8906eaea7a523b
+
+$C$: 加法圏
+積閉集合 $S \subset \mathrm{mor}(C)$ は right denominator set だとする。$C_S$ は加法圏で、$Q: C \to C_S$ は加法的関手
+
+$$
+Q(a_1)Q(s)^{-1} + Q(a_2)Q(s)^{-1} \coloneqq Q(a_1 + a_2)Q^{-1}(s)
+$$
+
+と定義する。Well-defined なことを確かめる。$Q(a_i)Q(s)^{-1} = Q(a_i')Q(s')^{-1}$ とする。$Q(s)^{-1}Q(s') = Q(b)Q(t)^{-1}$ と表せる。$Q(sb) = Q(s't)$ だから、$b, t$ を取り替えれば、$sb = s't$ として良い。$u \coloneqq sb = s't \in S$ とおく。$Q(s)Q(b)Q(u)^{-1} = 1$ だから、$Q(a_i)Q(s)^{-1} = Q(a_ib)Q(u)^{-1}$。また、$Q(a_i')Q(s')^{-1} = Q(a_i't)Q(u)^{-1}$。よって、$Q(a_ib) = Q(a_i't)$ だから、$v_i \in S$ が存在して、$a_ibv_i = a_i'tv_i$。$Q(v_1)^{-1}Q(v_2) = Q(c)Q(v)^{-1}$ と表せる。$w \coloneqq v_1c = v_2v \in S$ として良い
+
+$$
+\begin{aligned}
+  Q(a_1 + a_2)Q^{-1}(s) &= Q(a_1b + a_2b)Q^{-1}(u) \\
+  &= Q(a_1bv_1c + a_2bv_2v)Q^{-1}(uw) \\
+  &= Q(a_1'tv_1c + a_2'tv_2v)Q^{-1}(s'tw) \\
+  &= Q(a_1' + a_2')Q^{-1}(s')
+\end{aligned}
+$$
+
+# 三角圏の局所化
+
+https://stacks.math.columbia.edu/tag/05RA
+
+$C$: 三角圏
+$\mathcal{N} \subset C$: 零対象を含み同型と整数シフトと $\mathrm{cone}$ で閉じた充満部分圏
+
+$S_\mathcal{N} \coloneqq \{ f: X \to Y \mid \mathrm{cone}(f) \in \mathcal{N} \}$
+
+八面体公理から、$S_\mathcal{N}$ は積閉
+
+$S_\mathcal{N}$ は left and right denominator set
+
+Right denominator set になることのみ示す
+
+(D1)
+射 $a: X \to Z$ と $S_\mathcal{N}$ の射 $s: Y \to Z$ を考える。$N \in \mathcal{N}$ と特三角 $Y \xrightarrow{s} Z \xrightarrow{p} N \to Y[1]$ が存在する。特三角 $K \xrightarrow{t} X \xrightarrow{pa} N \to K[1]$ をとる。$t \in S_\mathcal{N}$ かつ $p(at) = 0$。$Y \xrightarrow{s} Z \xrightarrow{p} N \to Y[1]$ に $\mathrm{Hom}(K, -)$ を適用すると
+
+$$
+\mathrm{Hom}_C(K, Y) \xrightarrow{s_*} \mathrm{Hom}_C(K, Z) \xrightarrow{p_*} \mathrm{Hom}_C(K, N)
+$$
+
+は完全。よって、$b: K \to Y$ が存在して、$at = sb$
+
+(D2)
+射 $a: X \to Y$ と $S_\mathcal{N}$ の射 $s: Y \to Z$ は $sa = 0$ を満たすとする。$N \in \mathcal{N}$ と特三角 $Y \xrightarrow{s} Z \to N \xrightarrow{c} Y[1]$ が存在する。$\mathrm{Hom}_C(X, -)$ を適用すると
+
+$$
+\mathrm{Hom}_C(X, N[-1]) \xrightarrow{c[-1]_*} \mathrm{Hom}_C(X, Y) \xrightarrow{s_*} \mathrm{Hom}_C(X, Z)
+$$
+
+は完全。よって、$p: X \to N[-1]$ が存在して、$a = c[-1]p$。$K \xrightarrow{t} X \xrightarrow{p} N[-1] \to K[1]$ と延長すると、$t \in S_\mathcal{N}$ かつ $at = c[-1]pt = 0$
+
+加法圏 $C / \mathcal{N} \coloneqq C_{S_\mathcal{N}}$ と加法的関手 $Q: C \to C / \mathcal{N}$ ができる
+
+$C / \mathcal{N}$ は三角圏で、$Q: C \to C / \mathcal{N}$ は三角関手
+
+$\mathcal{N}$ は整数シフトで閉じているから、加法圏の圏同型 $T_{C / \mathcal{N}}: C / \mathcal{N} \to C / \mathcal{N}$ が誘導される。$C / \mathcal{N}$ の特三角を、$C$ の特三角の $Q$ による像と同型な三角と定義する
+
+(TR1)
+$S_\mathcal{N}$ の射 $s: Z \to X$ と射 $a: Z \to Y$ を考える。$C$ 内の特三角 $Z \xrightarrow{a} Y \xrightarrow{b} W \xrightarrow{c} Z[1]$ から $C / \mathcal{N}$ 内の図式
+
+$$
+\begin{array}{ccccccc}
+  Z &\xrightarrow{Q(a)}& Y &\xrightarrow{Q(b)}& W &\xrightarrow{Q(c)}& Z[1] \\
+  \downarrow{\scriptsize{Q(s)}} && \parallel && \parallel && \downarrow{\scriptsize{Q(s)[1]}} \\
+  X &\xrightarrow{Q(a)Q(s)^{-1}}& Y &\xrightarrow{Q(b)}& W &\xrightarrow{Q(s)[1] \circ Q(c)}& X[1]
+\end{array}
+$$
+
+ができる
+
+(TR2) 明らか
+
+(TR3)
+$C / \mathcal{N}$ の可換図式
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \uparrow{\scriptsize{s}} && \uparrow{\scriptsize{t}} &&&& \\
+  X'' && Y'' &&&& \\
+  \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{b}} &&&& \\
+  X' &\to& Y' &\to& Z' &\to& X'[1]
+\end{array}
+$$
+
+を考える。$s, a$ を取り替えると、左上は $C$ 内で可換な図式
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \uparrow{\scriptsize{s}} && \uparrow{\scriptsize{t}} &&&& \\
+  X'' &\xrightarrow{c}& Y'' &&&& \\
+  \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{b}} &&&& \\
+  X' &\to& Y' &\to& Z' &\to& X'[1]
+\end{array}
+$$
+
+ができる。さらに、$s, c, a$ を取り替えれば、右下も $C$ 内で可換として良い。$C$ 内で延長すれば
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z &\to& X[1] \\
+  \uparrow{\scriptsize{s}} && \uparrow{\scriptsize{t}} && \uparrow{\scriptsize{f}} && \uparrow{\scriptsize{s[1]}} \\
+  X'' &\xrightarrow{c}& Y'' &\to& Z'' &\to& X''[1] \\
+  \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{b}} && \downarrow{\scriptsize{g}} && \downarrow{\scriptsize{a[1]}} \\
+  X' &\to& Y' &\to& Z' &\to& X'[1]
+\end{array}
+$$
+
+ができる。任意の $M \in C$ に対して、$\mathrm{Hom}_{C / \mathcal{N}}(E, -): C \to \mathsf{Ab}$ がコホモロジー的なことを示せば、5 lemma と米田の補題から $f$ が $C / \mathcal{N}$ の同型になることがわかる。$L \xrightarrow{l} M \xrightarrow{m} N \to L[1]$ は $C$ の特三角だとする。$Q(p)Q(u)^{-1}: E \to M$ は $Q(m)Q(p)Q(u)^{-1} = 0$ を満たすとする。$Q(mp) = 0$ だから、$v \in S_\mathcal{N}$ が存在して $m(pv) = 0$。よって、$q$ が存在して $pv = lq$
+
+$$
+Q(p)Q(u)^{-1} = Q(pv)Q(uv)^{-1} = Q(lq)Q(uv)^{-1} = Q(l)(Q(q)Q(uv)^{-1})
+$$
+
+(MV)
+$X \xrightarrow{x} Y \xrightarrow{y} Z' \xrightarrow{z} X[1]$ を $C$ の特三角とし、射 $a: Y \to W$ と $S_\mathcal{N}$ の射 $s: Z \to W$ を考える。行が特三角の $C$ 内の図式
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{g}} && \parallel \\
+  X &\xrightarrow{ax}& W &\xrightarrow{y'}& Y' &\xrightarrow{z'}& X[1]
+\end{array}
+$$
+
+が存在して、$Y \to W \oplus Z' \xrightarrow{(y', -g)} Y' \xrightarrow{x[1] \circ z'} Y[1]$ は特三角。$C / \mathcal{N}$ 内で
+
+$$
+\begin{array}{ccccccc}
+  X &\to& Y &\to& Z' &\to& X[1] \\
+  \parallel && \downarrow && \downarrow && \parallel \\
+  X &\xrightarrow{Q(ax)}& W &\to& Y' &\to& X[1] \\
+  \parallel && \uparrow && \parallel && \parallel \\
+  X &\xrightarrow{Q(s)^{-1}Q(a)Q(x)}& Z &\xrightarrow{Q(y's)}& Y' &\to& X[1]
+\end{array}
+$$
+
+$$
+\begin{array}{ccccccc}
+  Y &\to& W \oplus Z' &\xrightarrow{(Q(y'), -Q(g))}& Y' &\xrightarrow{Q(x[1] \circ z')}& Y[1] \\
+  \parallel && \uparrow{\scriptsize{\begin{pmatrix}
+    Q(s) & 0 \\
+    0 & 1
+  \end{pmatrix}}} && \parallel && \parallel \\
+  Y &\xrightarrow{\begin{pmatrix}
+    Q(s)^{-1}Q(f) \\
+    Q(y)
+  \end{pmatrix}}& Z \oplus Z' &\xrightarrow{(Q(y's), -Q(g))}& Y' &\xrightarrow{Q(x[1] \circ z')}& Y[1]
+\end{array}
+$$
+
+$X \in C$ に対して、$C / \mathcal{N}$ 内で $X \simeq 0$ $\Leftrightarrow$ ある $N \in \mathcal{N}$ が存在して、$X$ は $N$ の直和因子
+
+$\Rightarrow$ を示す。$Q(\mathrm{id}_X) = 0$ だから、ある $W$ が存在して、$0: W \to X$ は $S_\mathcal{N}$ の射。$N \in \mathcal{N}$ と特三角 $W \xrightarrow{0} X \to N \to W[1]$ が存在する。よって、$N \simeq X \oplus W[1]$
+
+三角関手 $F: C \to E$ が任意の $N \in \mathcal{N}$ に対して $F(N) \simeq 0$ を満たせば、三角関手 $C / \mathcal{N} \to E$ が一意的に存在して
+
+$$
+\begin{array}{ccc}
+  C &\xrightarrow{Q}& C / \mathcal{N} \\
+  & \searrow{\scriptsize{F}} & \downarrow \\
+  && E
+\end{array}
+$$
+
+$F: C \to A$ をコホモロジー関手とする。$N_F \coloneqq \{ X \in C \mid F(X[i]) = 0 \ (i \in \mathbb{Z}) \} \subset C$ は零対象を含み同型と整数シフトと $\mathrm{cone}$ で閉じた充満部分圏
+
+# Rickard 同値
+
+a
