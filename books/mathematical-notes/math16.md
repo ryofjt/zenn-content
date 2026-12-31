@@ -615,13 +615,13 @@ $a(\infty) = C$ のとき、$a$ を $C$ の generating subcategory という
 $a$: Abel 圏
 $a \subset D^b(a)$ は generating subcategory
 
-$X = (\cdots \to 0 \to X_p \to \cdots \to X_q \to 0 \to \cdots) \in D^b(a)$ に対して、$X \in a(\infty)$ を示す。$q - p$ に関する帰納法を使う。$p = q$ の場合は明らか。$p < q$ とする。短完全列
+$X = (\cdots \to 0 \to X^p \to \cdots \to X^q \to 0 \to \cdots) \in D^b(a)$ に対して、$X \in a(\infty)$ を示す。$q - p$ に関する帰納法を使う。$p = q$ の場合は明らか。$p < q$ とする。短完全列
 
 $$
-0 \to X_q[-q] \to X \to X^{\le q - 1} \to 0
+0 \to X^q[-q] \to X \to X^{\le q - 1} \to 0
 $$
 
-から特三角 $X^{\le q - 1}[-1] \to X_q[-q] \to X \to X^{\le q - 1}$ が誘導されることから従う
+から特三角 $X^{\le q - 1}[-1] \to X^q[-q] \to X \to X^{\le q - 1}$ が誘導されることから従う
 
 $R$: $\mathrm{gl. dim} R < \infty$ の環
 $\mathcal{P} \subset R\text{--}\mathrm{Mod}$: 射影加群たちがなす充満部分圏
@@ -797,7 +797,7 @@ $$
 \end{array}
 $$
 
-ができる。さらに、$s, c, a$ を取り替えれば、右下も $C$ 内で可換として良い。$C$ 内で延長すれば
+ができる。さらに、$s, c, a$ を取り替えれば、左下も $C$ 内で可換として良い。$C$ 内で延長すれば
 
 $$
 \begin{array}{ccccccc}
@@ -809,7 +809,7 @@ $$
 \end{array}
 $$
 
-ができる。任意の $M \in C$ に対して、$\mathrm{Hom}_{C / \mathcal{N}}(E, -): C \to \mathsf{Ab}$ がコホモロジー的なことを示せば、5 lemma と米田の補題から $f$ が $C / \mathcal{N}$ の同型になることがわかる。$L \xrightarrow{l} M \xrightarrow{m} N \to L[1]$ は $C$ の特三角だとする。$Q(p)Q(u)^{-1}: E \to M$ は $Q(m)Q(p)Q(u)^{-1} = 0$ を満たすとする。$Q(mp) = 0$ だから、$v \in S_\mathcal{N}$ が存在して $m(pv) = 0$。よって、$q$ が存在して $pv = lq$
+ができる。任意の $E \in C$ に対して、$\mathrm{Hom}_{C / \mathcal{N}}(E, -): C \to \mathsf{Ab}$ がコホモロジー的なことを示せば、5 lemma と米田の補題から $f$ が $C / \mathcal{N}$ の同型になることがわかる。$L \xrightarrow{l} M \xrightarrow{m} N \to L[1]$ は $C$ の特三角だとする。$Q(p)Q(u)^{-1}: E \to M$ は $Q(m)Q(p)Q(u)^{-1} = 0$ を満たすとする。$Q(mp) = 0$ だから、$v \in S_\mathcal{N}$ が存在して $m(pv) = 0$。よって、$q$ が存在して $pv = lq$
 
 $$
 Q(p)Q(u)^{-1} = Q(pv)Q(uv)^{-1} = Q(lq)Q(uv)^{-1} = Q(l)(Q(q)Q(uv)^{-1})
@@ -821,7 +821,7 @@ $X \xrightarrow{x} Y \xrightarrow{y} Z' \xrightarrow{z} X[1]$ を $C$ の特三�
 $$
 \begin{array}{ccccccc}
   X &\to& Y &\to& Z' &\to& X[1] \\
-  \parallel && \downarrow{\scriptsize{f}} && \downarrow{\scriptsize{g}} && \parallel \\
+  \parallel && \downarrow{\scriptsize{a}} && \downarrow{\scriptsize{g}} && \parallel \\
   X &\xrightarrow{ax}& W &\xrightarrow{y'}& Y' &\xrightarrow{z'}& X[1]
 \end{array}
 $$
@@ -846,7 +846,7 @@ $$
     0 & 1
   \end{pmatrix}}} && \parallel && \parallel \\
   Y &\xrightarrow{\begin{pmatrix}
-    Q(s)^{-1}Q(f) \\
+    Q(s)^{-1}Q(a) \\
     Q(y)
   \end{pmatrix}}& Z \oplus Z' &\xrightarrow{(Q(y's), -Q(g))}& Y' &\xrightarrow{Q(x[1] \circ z')}& Y[1]
 \end{array}
@@ -870,4 +870,233 @@ $F: C \to A$ をコホモロジー関手とする。$N_F \coloneqq \{ X \in C \m
 
 # Rickard 同値
 
-a
+$A$: Frobenius Abel 圏
+$\mathcal{I} \subset A$: 単射的対象がなす充満部分圏
+
+$$
+\Phi: \underline{A} \to D^b(A) / K^b(\mathcal{I})
+$$
+
+は三角圏の同値
+
+[$\Phi$ が三角関手になること]
+$\Phi$ が加法的関手として定まることは容易。$X \in A$ とする。$A$ の短完全列 $0 \to X \to I_X \to T_{\underline{A}}X \to 0$ から $D^b(A)$ の特三角 $X \to I_X \to T_{\underline{A}}X \xrightarrow{\alpha_X} X[1]$ が誘導される。$D^b(A) / K^b(\mathcal{I})$ 内では $I_X \simeq 0$ だから、$D^b(A) / K^b(\mathcal{I})$ 内で $-\alpha_X: T_{\underline{A}}X \xrightarrow{\sim} X[1]$。次に、$\Phi$ が特三角を保つことを示す。$f: X \to Y$ とする。押し出しによる図式
+
+$$
+\begin{array}{ccccccccc}
+  0 &\to& X &\to& I_X &\to& T_{\underline{A}}X &\to& 0 \\
+  && \downarrow{\scriptsize{f}} && \downarrow && \parallel && \\
+  0 &\to& Y &\to& C_f &\xrightarrow{p}& T_{\underline{A}}X &\to& 0
+\end{array}
+$$
+
+で $\underline{A}$ の特三角 $X \xrightarrow{f} Y \to C_f \xrightarrow{p} T_{\underline{A}}X$ を定義した。$X \xrightarrow{f} Y \to C_f \xrightarrow{-\alpha_X \circ p} X[1]$ が $D^b(A) / K^b(\mathcal{I})$ の特三角になることを示せば良い。まず、$D^b(A)$ 内で
+
+$$
+\begin{array}{ccccccc}
+  X &\to& I_X &\to& T_{\underline{A}}X &\xrightarrow{\alpha_X}& X[1] \\
+  \downarrow{\scriptsize{f}} && \downarrow && \parallel && \downarrow{\scriptsize{f[1]}} \\
+  Y &\to& C_f &\xrightarrow{p}& T_{\underline{A}}X &\to& Y[1]
+\end{array}
+$$
+
+回転した $Y \to C_f \xrightarrow{-\alpha_X \circ p} X[1] \xrightarrow{-f[1]} Y[1]$ が $D^b(A) / K^b(\mathcal{I})$ の特三角になることを示せば良い
+
+$$
+\begin{array}{ccccccc}
+  Y &\to& C_f &\xrightarrow{-\alpha_X \circ p}& X[1] &\xrightarrow{-f[1]}& Y[1] \\
+  \parallel && \parallel && \uparrow{\scriptsize{-\alpha_X}} && \parallel \\
+  Y &\to& C_f &\xrightarrow{p}& T_{\underline{A}}X &\to& Y[1]
+\end{array}
+$$
+
+において、下の三角は $D^b(A)$ の特三角
+
+[$\Phi$ の忠実性]
+$A$ の射 $f: X \to Y$ は、$D^b(A) / K^b(\mathcal{I})$ で $0$ だとする。$W \in D^b(A)$ と $S_{K^b(\mathcal{I})}$ の射 $s: W \to X$ が存在して、$fs = 0$。$I \in K^b(\mathcal{I})$ と特三角 $W \xrightarrow{s} X \to I \to W[1]$ が存在する。$\mathrm{Hom}_{D^b(A)}(-, Y)$ を考えれば、$f$ は $D^b(A)$ 内で $I$ を経由することがわかる。$I$ は単射的かつ射影的な対象からなるから、$f$ は $K^b(A)$ 内で $I$ を経由する。よって、$f$ は $A$ 内で $I^0$ を経由する
+
+[$\Phi$ の充満性]
+$X, Y \in A$ とする。$Z \in D^b(A)$ と $S_{K^b(\mathcal{I})}$ の射 $s: Z \to X$ と射 $a: Z \to Y$ を考える。$I \in K^b(\mathcal{I})$ と特三角 $Z \xrightarrow{s} X \xrightarrow{p} I \to Z[1]$ が存在する。まず、$I^n = 0 \ (n < 0)$ として良いことを示す。$I$ は単射的対象からなるから、$p$ は $K^b(A)$ の射として良い。$K^b(A)$ 内で
+
+$$
+\begin{array}{ccc}
+  X && \\
+  \downarrow{\scriptsize{p'}} & \searrow{\scriptsize{p}} & \\
+  I^{\ge 0} &\to& I
+\end{array}
+$$
+
+と分解する。よって、$D^b(A)$ 内で
+
+$$
+\begin{array}{ccccccc}
+  I[-1] &\to& Z &\xrightarrow{s}& X &\xrightarrow{p}& I \\
+  \uparrow && \uparrow{\scriptsize{f}} && \parallel && \uparrow \\
+  I^{\ge 0}[-1] &\to& Z' &\xrightarrow{s'}& X &\xrightarrow{p'}& I^{\ge 0}
+\end{array}
+$$
+
+$s'$ は $D^b(A) / K^b(\mathcal{I})$ 内で可逆だから、$Q(s)^{-1} = Q(f)Q(s')^{-1}$。よって、$I^n = 0 \ (n < 0)$ として良い。$Z \xrightarrow{s} X \to I \to Z[1]$ に $\mathrm{Hom}_{D^b(A)}(-, Y)$ を適用すると、$I$ は射影的対象からなるから
+
+$$
+\mathrm{Hom}_A(X, Y) \xrightarrow{s^*} \mathrm{Hom}_{D^b(A)}(Z, Y) \to \mathrm{Hom}_{D^b(A)}(I[-1], Y) = \mathrm{Hom}_{K^b(A)}(I[-1], Y) = 0
+$$
+
+よって、$A$ の射 $\tilde{a}: X \to Y$ が存在して、$\tilde{a}s = a$ であり、$Q(a)Q(s)^{-1} = Q(\tilde{a})$
+
+[$\Phi$ が本質的全射なこと]
+$A \subset D^b(A)$ が generating subcategory なことから従う
+
+# 主定理
+
+$A$: 体 $k$ 上の有限次元代数
+三角関手
+
+$$
+F: D^b(A\text{--}\mathrm{mod}) \to D^b(\hat{A}\text{--}\mathrm{mod}) \to D^b(\hat{A}\text{--}\mathrm{mod}) / K^b({}_{\hat{A}}\mathcal{I}) \xleftarrow{\sim} \hat{A}\text{--}\underline{\mathrm{mod}}
+$$
+
+は忠実充満。$\mathrm{gl. dim} A < \infty$ ならば、$F$ は三角圏の同値
+
+[$F$ の忠実充満性]
+$A\text{--}\mathrm{mod} \subset D^b(A\text{--}\mathrm{mod})$ は generating subcategory だから、任意の $X, Y \in A\text{--}\mathrm{mod}$ と $i \in \mathbb{Z}$ に対して、$\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y[i]) \to \underline{\mathrm{Hom}}_{\hat{A}}(X, T_{\hat{A}}^iY)$ が同型になることを示せば良い。$i < 0$ の場合は、両辺とも $0$ なことから従う。残りは帰納法で示す。$i = 0$ の場合は、$A\text{--}\mathrm{mod} \to \hat{A}\text{--}\underline{\mathrm{mod}}$ が忠実充満なことから従う。$i \ge 1$ とする。$A\text{--}\mathrm{mod}$ の完全列 $0 \to Y \to I \to C \to 0$ で $I$ が単射的なものを取る。$D^b(A\text{--}\mathrm{mod})$ の特三角 $Y \to I \to C \to Y[1]$ に $\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, -)$ を、$\hat{A}\text{--}\underline{\mathrm{mod}}$ の特三角 $Y \to I \to C \to T_{\hat{A}}Y$ に $\underline{\mathrm{Hom}}_{\hat{A}}(X, -)$ を適用すると
+
+$$
+\begin{array}{ccccccc}
+  \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, I[i - 1]) &\to& \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, C[i - 1]) &\to& \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y[i]) &\to& \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, I[i]) = 0 \\
+  \downarrow{\scriptsize{\sim}} && \downarrow{\scriptsize{\sim}} && \downarrow && \downarrow \\
+  \underline{\mathrm{Hom}}_{\hat{A}}(X, T_{\hat{A}}^{i - 1}I) &\to& \underline{\mathrm{Hom}}_{\hat{A}}(X, T_{\hat{A}}^{i - 1}C) &\to& \underline{\mathrm{Hom}}_{\hat{A}}(X, T_{\hat{A}}^iY) &\to& \underline{\mathrm{Hom}}_{\hat{A}}(X, T_{\hat{A}}^iI) = 0
+\end{array}
+$$
+
+よって、5 lemma から従う
+
+[$\mathrm{gl. dim} A < \infty$ ならば、$F$ が本質的全射なこと]
+$\mathrm{gl. dim} A < \infty$ だから、$A\text{--}\mathrm{mod} \subset \hat{A}\text{--}\underline{\mathrm{mod}}$ は generating subcategory
+
+# Grothendieck 群
+
+$a$: Abel 圏
+$a$ の同型類で生成される自由 Abel 群を関係式たち $[X] - [Y] + [Z]$ ($0 \to X \to Y \to Z \to 0$ は短完全列) で割った Abel 群を $K_0(a)$ で表す
+
+$C$: 三角圏
+$C$ の同型類で生成される自由 Abel 群を関係式たち $[X] - [Y] + [Z]$ ($X \to Y \to Z \to X[1]$ は特三角) で割った Abel 群を $K_0(C)$ で表す
+
+$[X] - [Y] + [Z] = 0$, $[Y] - [Z] + [X[1]] = 0$ だから、$[X[1]] = -[X]$
+
+[Lem]
+$a$: Abel 圏
+
+$$
+K_0(a) \xrightarrow{\sim} K_0(D^b(a))
+$$
+
+逆写像が $K_0(D^b(a)) \ni [X] \mapsto \sum_i (-1)^i[X^i] = \sum_i (-1)^i[H^i(X)] \in K_0(a)$ で与えられることを示す。$X = (0 \to X^p \to \cdots \to X^q \to 0) \in D^b(a)$ に対して、$[X] = \sum_i (-1)^i[X^i]$ が成り立つことを示す。$p = q$ の場合は明らか。$q > p$ とする。短完全列 $0 \to X^q[-q] \to X \to X^{\le q - 1} \to 0$ があることから従う
+
+$A$: 体 $k$ 上の有限次元代数
+$P(i) = Ae_i \ (1 \le i \le n)$: $A$ の PIM の完全代表系
+対応する単純加群を $S(i)$ とし、$I(i) \coloneqq D(e_iA)$ とする
+
+$$
+K_0(A\text{--}\mathrm{mod}) \simeq \bigoplus_{i = 1}^n \mathbb{Z}[S(i)]
+$$
+
+$d_i \coloneqq \mathrm{dim}_k \mathrm{End}_A(S(i))$ とし、$c_{ij} \coloneqq [P(j) : S(i)] = d_i^{-1} \mathrm{dim}_k \mathrm{Hom}_A(P(i), P(j)) = d_i^{-1} \mathrm{dim}_k e_iAe_j$
+
+$$
+\begin{aligned}
+  [I(i) : S(j)] &= [e_iA : \mathrm{top}(e_jA)] \\
+  &= d_j^{-1} \mathrm{dim}_k \mathrm{Hom}_A(e_jA, e_iA) \\
+  &= d_j^{-1} \mathrm{dim}_k e_iAe_j \\
+  &= d_i c_{ij} d_j^{-1}
+\end{aligned}
+$$
+
+[Lem]
+$\mathrm{gl. dim} A < \infty$ ならば、$(c_{ij}) \in GL_n(\mathbb{Z})$
+
+射影分解を考えれば、$K_0(A\text{--}\mathrm{mod})$ は $P(i) \ (1 \le i \le n)$ で生成されることがわかる
+
+$\mathrm{gl. dim} A < \infty$ のとき
+
+$$
+\langle [X], [Y] \rangle \coloneqq \sum_i (-1)^i \mathrm{dim}_k \mathrm{Ext}_A^i(X, Y) \quad (X, Y \in A\text{--}\mathrm{mod})
+$$
+
+と定義する
+
+$$
+\langle [S(i)], [S(j)] \rangle = [S(i) : P(j)] d_j = (c^{-1})_{ji} d_j
+$$
+
+$\langle [X], [Y] \rangle = \sum_l d_l [X : P(l)][Y : S(l)]$ を示せば良い。よって、$\langle [P(i)], [S(j)] \rangle = \delta_{ij} d_i$ を示せば良いが
+
+$$
+\langle [P(i)], [S(j)] \rangle = \mathrm{dim}_k \mathrm{Hom}_A(P(i), S(j)) = \delta_{ij} d_i
+$$
+
+から従う
+
+また、$K_0(A\text{--}\mathrm{mod}) \simeq K_0(D^b(A\text{--}\mathrm{mod}))$ で
+
+$$
+\sum_i (-1)^i \mathrm{dim}_k \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y[i]) \quad (X, Y \in D^b(A\text{--}\mathrm{mod}))
+$$
+
+とも整合的
+
+# 導来同値
+
+https://zenn.dev/link/comments/11750859e44014
+
+[Lem]
+$R$: 環
+$n \ge 0$
+
+(1) $\mathrm{gl. dim} R \le n$
+(2) 任意の有限 $R$ 加群 $M$ に対して、$\mathrm{proj. dim} M \le n$
+(3) 任意の有限 $R$ 加群 $M$ に対して、$\mathrm{inj. dim} M \le n$
+(4) 任意の有限 $R$ 加群 $M, N$ に対して、$\mathrm{Ext}^{n + 1}(M, N) = 0$
+
+(1) $\Leftrightarrow$ (2), (3) $\Leftrightarrow$ (4), (2) $\Rightarrow$ (4) が成り立つ。$R$ が Noether 環ならば、(4) $\Rightarrow$ (2) も成り立つ
+
+(1) $\Leftrightarrow$ (2) は示した。(3) $\Rightarrow$ (4), (2) $\Rightarrow$ (4) は明らか
+
+[(4) $\Rightarrow$ (3)]
+$0 \to M \to I^0 \xrightarrow{d^0} I^1 \to \cdots$ を単射的分解とする。$C \coloneqq \mathrm{Im} d_{n - 1} = \mathrm{Ker} d_n$ とする。任意のイデアル $I \subset R$ に対して、$\mathrm{Ext}^1_R(R / I, C) = \mathrm{Ext}^{n + 1}_R(R / I, M) = 0$。よって、$C$ は単射的
+
+[$R$ が Noether 環ならば、(4) $\Rightarrow$ (2)]
+射影分解 $\cdots \to P^{-1} \to P^0 \xrightarrow{d^0} M \to 0$ で、$P^i$ が有限生成なものが存在する。$K \coloneqq \mathrm{Ker} d_{-n + 1} = \mathrm{Im} d_{-n}$ とする。任意の有限 $R$ 加群 $N$ に対して、$\mathrm{Ext}^1_R(K, N) = \mathrm{Ext}^{n + 1}_R(M, N) = 0$。短完全列 $0 \to L \to Q \xrightarrow{s} K \to 0$ で、$Q$ が有限射影的なものを取る。$\mathrm{Hom}_A(K, -)$ を考えれば、$\mathrm{Hom}_A(K, Q) \xrightarrow{s_*} \mathrm{Hom}_A(K, K) \to \mathrm{Ext}_A^1(K, L) = 0$。よって、短完全列 $0 \to L \to Q \to K \to 0$ は分裂し、$K$ は射影的
+
+$k$: 体
+$A, B$: 有限次元 $k$ 代数
+$k$ 線形三角圏として
+
+$$
+D^b(A\text{--}\mathrm{mod}) \simeq D^b(B\text{--}\mathrm{mod})
+$$
+
+とする
+
+[Lem]
+$\mathrm{gl. dim} A < \infty$ ならば、$\mathrm{gl. dim} B < \infty$
+
+任意の単純 $B$ 加群 $S, T$ に対して、ある $n_{ST} \ge 0$ が存在して、$\mathrm{Ext}^{n + 1}(S, T) = 0 \ (n \ge n_{ST})$ が成り立つことを示せば良い。$G: D^b(B\text{--}\mathrm{mod}) \xrightarrow{\sim} D^b(A\text{--}\mathrm{mod})$ とおく。任意の $X, Y \in D^b(A\text{--}\mathrm{mod})$ に対して、ある $n_{XY} \ge 0$ が存在して、$\mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(X, Y[n + 1]) = 0 \ (n \ge n_{XY})$ が成り立つ。よって、$n \ge G(S)G(T)$ ならば
+
+$$
+\begin{aligned}
+  \mathrm{Ext}_B^{n + 1}(S, T) &\simeq \mathrm{Hom}_{D^b(B\text{--}\mathrm{mod})}(S, T[n + 1]) \\
+  &\simeq \mathrm{Hom}_{D^b(A\text{--}\mathrm{mod})}(G(S), G(T)[n + 1]) \\
+  &\simeq 0
+\end{aligned}
+$$
+
+[Lem]
+$\mathrm{gl. dim} A < \infty$ ならば、pairing も含めて
+
+$$
+K_0(A\text{--}\mathrm{mod}) \simeq K_0(B\text{--}\mathrm{mod})
+$$
+
+特に、単純 $A$ 加群の同型類の個数と単純 $B$ 加群の同型類の個数は一致する
+
