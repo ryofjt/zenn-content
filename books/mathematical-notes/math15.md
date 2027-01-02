@@ -753,7 +753,7 @@ $$
 \end{aligned}
 $$
 
-最後に $eRe$ が basic なことを示す。${}_{eRe}eRe = \bigoplus_j eRe_{i_j}$ は PIM への分解。$F(eRe_{i_j}) = Re_{i_j}$ だから、$eRe_{i_j}$ たちは互いに同型でない
+最後に $eRe$ が basic なことを示す。${}_{eRe}eRe = \bigoplus_j eRe_{i_j}$ は PIM への分解。$G(eRe_{i_j}) = Re_{i_j}$ だから、$eRe_{i_j}$ たちは互いに同型でない
 
 # 単位元の直交する原始的冪等元への分解の持ち上げ
 
